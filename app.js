@@ -183,7 +183,7 @@ function nextOfSplit() {
 }
 function vAccueil() {
   const w = weekStats(), nx = nextOfSplit(), last = S.seances[0];
-  const heroEx = nx ? nx.sp.seances[nx.nom][0][0] : "Barbell_Bench_Press_-_Medium_Grip";
+  const heroEx = nx ? (splitItems(nx.sp, nx.nom)[0]?.[0] || nx.sp.seances[nx.nom][0][0]) : "Barbell_Bench_Press_-_Medium_Grip";
   return `<section class="band"><div class="wrap hero">
     <div>
       <p class="mute">${esc(new Date().toLocaleDateString(LOC(), {weekday: "long", day: "numeric", month: "long"}))}</p>
@@ -288,15 +288,40 @@ function builder() {
 }
 
 // ---- Séance ----
-function newWorkout(nom, items, split) {
-  S.active = {id: uid(), nom, date: today(), debut: null, split: split || null, exos: items.map(([id, cible]) => ({...mkEx(choix(id), cible), orig: id}))};
+// Séance « par défaut » : la version perso d'une séance de split (prefs.perso) ou le programme lui-même.
+const persoKey = (sp, nom) => sp + "|" + nom;
+const splitItems = (sp, nom) => S.prefs.perso?.[persoKey(sp.id, nom)] || sp.seances[nom];
+function srcOf(nom, split, progId) {
+  if (progId) return {prog: progId};
+  const sp = SPLITS.find(x => x.id === split);
+  if (sp?.seances[nom]) return {key: persoKey(sp.id, nom)};
+  const p = S.programmes.find(x => x.nom.trim().toLowerCase() === String(nom).trim().toLowerCase());
+  return p ? {prog: p.id} : null;
+}
+function cibleOf(e) { const n = e.sets.length || 1, r = (e.cible || "").split("×")[1] || e.sets.find(x => x.ok)?.reps || e.sets[0]?.reps || ""; return n + "×" + r; }
+function newWorkout(nom, items, split, progId) {
+  const exos = items.map(([id, cible]) => ({...mkEx(choix(id), cible), orig: id}));
+  S.active = {id: uid(), nom, date: today(), debut: null, split: split || null, src: srcOf(nom, split, progId), base: JSON.stringify(exos.map(e => [e.id, cibleOf(e)])), exos};
   saveActive(); location.hash = "#seance"; render();
 }
 function mkEx(id, cible) {
   const h = histOf(id)[0];
   const n = Math.max(1, parseInt(cible) || (h ? h.sets.length : 3));
   const reps = (cible || "").split("×")[1] || "";
-  return {id, cible: cible || "", sets: Array.from({length: n}, (_, i) => ({kg: "", reps: "", ok: false, ph: {kg: h?.sets[i]?.kg ?? h?.sets.at(-1)?.kg ?? "", reps: h?.sets[i]?.reps ?? (parseInt(reps) || "")}}))};
+  // Les charges et reps de la dernière fois sont pré-remplies (modifiables) pour pouvoir les battre.
+  const last = i => h?.sets[i] || h?.sets.at(-1);
+  return {id, cible: cible || "", sets: Array.from({length: n}, (_, i) => ({kg: +last(i)?.kg ? String(last(i).kg) : "", reps: last(i)?.reps ? String(last(i).reps) : "", ok: false, ph: {kg: "", reps: parseInt(reps) || ""}}))};
+}
+// Enregistre la séance terminée comme séance par défaut. Renvoie le nom enregistré, ou "" si rien n'a changé.
+function saveDefault(a, force) {
+  const items = a.exos.map(e => [e.id, cibleOf(e)]);
+  if (!items.length || (!force && JSON.stringify(items) === a.base)) return "";
+  const src = a.src || srcOf(a.nom, a.split);
+  if (src?.key) { S.prefs.perso = {...S.prefs.perso, [src.key]: items}; saveLocal(); return T(src.key.split("|")[1]); }
+  const p = src?.prog && S.programmes.find(x => x.id === src.prog);
+  if (p) { put("programmes", {...p, exos: items}); return p.nom; }
+  if (!force) return "";
+  put("programmes", {id: uid(), nom: a.nom, exos: items}); return a.nom;
 }
 function vSeance() {
   const a = S.active;
@@ -304,7 +329,7 @@ function vSeance() {
     return `<section class="band"><div class="wrap"><h1>${T("Nouvelle séance")}</h1><p class="mute">${T("Choisis un point de départ. Tu pourras ajouter, retirer et réordonner les exercices pendant la séance.")}</p>
       <div class="row" style="margin-top:14px"><button class="btn" data-free>${T("Démarrer une séance libre")}</button><button class="btn ghost" data-bnew>${T("+ Créer mon programme")}</button></div><p class="note" style="color:#aab0bc">${T("Créer un programme ne lance pas de séance : tu le prépares, puis tu le démarres quand tu es à la salle.")}</p></div></section>
     <section class="wrap sec"><h2>${T("Depuis un split")}</h2>
-      ${SPLITS.map(sp => `<div style="margin:14px 0"><h3>${esc(T(sp.nom))}</h3><div class="row" style="margin-top:8px">${Object.keys(sp.seances).map(n => `<button class="btn sm ghost" data-start-split="${sp.id}" data-nom="${esc(n)}">${esc(T(n))}</button>`).join("")}</div></div>`).join("")}
+      ${SPLITS.map(sp => { const perso = Object.keys(sp.seances).some(n => S.prefs.perso?.[persoKey(sp.id, n)]); return `<div style="margin:14px 0"><h3>${esc(T(sp.nom))}</h3><div class="row" style="margin-top:8px">${Object.keys(sp.seances).map(n => `<button class="btn sm ghost" data-start-split="${sp.id}" data-nom="${esc(n)}">${esc(T(n))}${S.prefs.perso?.[persoKey(sp.id, n)] ? " ★" : ""}</button>`).join("")}${perso ? `<button class="btn sm ghost" data-resetperso="${sp.id}" style="border-style:dashed">${T("Rétablir l'original")}</button>` : ""}</div>${perso ? `<p class="note">${T("★ = ta version perso, enregistrée à la fin de ta dernière séance.")}</p>` : ""}</div>`; }).join("")}
     </section>
     <section class="wrap sec"><div class="row" style="justify-content:space-between"><h2>${T("Mes programmes")}</h2><button class="btn sm" data-bnew>${T("+ Créer mon programme")}</button></div>
       ${S.programmes.length ? `<div class="grid">${S.programmes.map(p => `<div class="card"><h3>${esc(p.nom)}</h3><p class="mute small">${p.exos.map(x => esc(name(x[0]))).join(", ")}</p><div class="row"><button class="btn sm" data-start-prog="${esc(p.id)}">${T("Démarrer")}</button><button class="btn sm ghost" data-bedit="${esc(p.id)}">${T("Modifier")}</button><button class="btn sm ghost" data-delprog="${esc(p.id)}">${T("Supprimer")}</button></div></div>`).join("")}</div>`
@@ -325,14 +350,14 @@ function vSeance() {
 function wexHtml(e, i) {
   const h = histOf(e.id)[0];
   return `<div class="wex" data-i="${i}">${GRP[e.id] ? `<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="tag">${esc(T(GRP[e.id].lab))}</span><button class="btn sm ghost" data-swap="${i}">${F("Changer d'exercice ({0} choix)", GRP[e.id].ids.length - 1)}</button></div>` : ""}<div class="hd">${ph(e.id)}<div style="flex:1"><h3><button style="all:unset;cursor:pointer" data-open="${esc(e.id)}">${esc(name(e.id))}</button></h3>
-    <div class="last">${e.cible ? T("Objectif") + " " + esc(T(e.cible)) + " · " : ""}${h ? F("Dernière fois ({0}) :", esc(fmtDate(h.date))) + " " + esc(setsTxt(h.sets)) : T("Première fois")}</div></div>
+    <div class="last">${e.cible ? T("Objectif") + " " + esc(T(e.cible)) + " · " : ""}${h ? F("Dernière fois ({0}) :", esc(fmtDate(h.date))) + " " + esc(setsTxt(h.sets)) + " · " + T("pré-rempli, essaie de faire mieux") : T("Première fois")}</div></div>
     <div><button class="x" title="${T("Monter")}" aria-label="${T("Monter")}" data-up="${i}">↑</button><button class="x" title="${T("Retirer")}" aria-label="${T("Retirer l'exercice")}" data-rmex="${i}">×</button></div></div>
     <table class="sets"><thead><tr><th>${T("Série")}</th><th>${T(isPdc(e.id) ? "Lest (kg)" : "Charge (kg)")}</th><th>${T("Reps")}</th><th>${T("Fait")}</th><th></th></tr></thead><tbody>
-    ${e.sets.map((s, j) => `<tr class="${s.ok ? "done" : ""}"><td>${j + 1}</td>
+    ${e.sets.map((s, j) => { const p = h?.sets[j], up = s.ok && p && (+s.kg > +p.kg || (+s.kg === +p.kg && +s.reps > +p.reps)); return `<tr class="${s.ok ? "done" : ""}"><td>${j + 1}${up ? `<b class="up" title="${T("Mieux que la dernière fois")}">▲</b>` : ""}</td>
       <td><input inputmode="decimal" id="kg-${i}-${j}" data-kg="${i}-${j}" value="${esc(s.kg)}" placeholder="${esc(s.ph?.kg || (isPdc(e.id) ? "0" : ""))}" aria-label="${F("Charge série {0}", j + 1)}"></td>
       <td><input inputmode="numeric" id="rp-${i}-${j}" data-reps="${i}-${j}" value="${esc(s.reps)}" placeholder="${esc(s.ph?.reps ?? "")}" aria-label="${F("Répétitions série {0}", j + 1)}"></td>
       <td><button class="chk" data-ok="${i}-${j}" aria-label="${T("Valider la série")}">✓</button></td>
-      <td><button class="x" data-rmset="${i}-${j}" aria-label="${T("Supprimer la série")}">×</button></td></tr>`).join("")}
+      <td><button class="x" data-rmset="${i}-${j}" aria-label="${T("Supprimer la série")}">×</button></td></tr>`; }).join("")}
     </tbody></table>
     <button class="btn sm ghost" style="margin-top:8px" data-addset="${i}">${T("+ Série")}</button></div>`;
 }
@@ -588,12 +613,14 @@ document.addEventListener("click", ev => {
   if (d.brm) { BLD.exos.splice(+d.brm, 1); return builder(); }
   if ("bsave" in d) { if (!BLD.exos.length) return toast(T("Ajoute au moins un exercice")); put("programmes", {id: BLD.id, nom: BLD.nom.trim() || T("Mon programme"), exos: BLD.exos}); BLD = null; closeSheet(); render(); return toast(T("Programme enregistré")); }
   if (d.open) { ev.preventDefault(); return exSheet(d.open); }
-  if (d.startSplit) { const sp = SPLITS.find(x => x.id === d.startSplit); const go = () => newWorkout(d.nom, sp.seances[d.nom], sp.id); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
+  if (d.startSplit) { const sp = SPLITS.find(x => x.id === d.startSplit); const go = () => newWorkout(d.nom, splitItems(sp, d.nom), sp.id); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
   if ("free" in d) return newWorkout(T("Séance du") + " " + new Date().toLocaleDateString(LOC(), {day: "numeric", month: "long"}), []);
-  if (d.startProg) { const p = S.programmes.find(x => x.id === d.startProg); const go = () => newWorkout(p.nom, p.exos); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
+  if (d.startProg) { const p = S.programmes.find(x => x.id === d.startProg); const go = () => newWorkout(p.nom, p.exos, null, p.id); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
   if (d.delprog) return confirmBox("Supprimer ce programme ?", () => { del("programmes", d.delprog); render(); }, "Supprimer");
   if (d.repeat) { const s = S.seances.find(x => x.id === d.repeat); const go = () => newWorkout(s.nom, s.exos.map(e => [e.id, e.sets.filter(x => x.ok).length + "×" + (e.sets.find(x => x.ok)?.reps || "")]), s.split); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
   if (d.saveprog) { const s = S.seances.find(x => x.id === d.saveprog); put("programmes", {id: uid(), nom: s.nom, exos: s.exos.map(e => [e.id, e.sets.filter(x => x.ok).length + "×" + (e.sets.find(x => x.ok)?.reps || "")])}); return toast(T("Programme enregistré dans Séance")); }
+  if (d.savedef) { const s = S.seances.find(x => x.id === d.savedef); if (s) { const n = saveDefault({nom: s.nom, split: s.split, exos: s.exos.map(e => ({...e, cible: ""}))}, true); t.remove(); toast(F("« {0} » enregistrée dans Mes programmes", n)); } return; }
+  if (d.resetperso) { const sp = d.resetperso; return confirmBox("Revenir aux séances d'origine de ce split ? Tes versions perso seront effacées.", () => { for (const k of Object.keys(S.prefs.perso || {})) if (k.startsWith(sp + "|")) delete S.prefs.perso[k]; saveLocal(); render(); }, "Rétablir"); }
   if (d.delseance) return confirmBox("Supprimer cette séance de l'historique ?", () => { del("seances", d.delseance); render(); }, "Supprimer");
   if ("addex" in d) { pickMode = "seance"; return openPicker(); }
   if (d.pickm !== undefined) { pickM = pickM === d.pickm ? "" : d.pickm; $("#sheetIn").querySelectorAll("[data-pickm]").forEach(c => c.classList.toggle("on", c.dataset.pickm === pickM)); return refreshPicker(); }
@@ -607,7 +634,7 @@ document.addEventListener("click", ev => {
   if (d.ok) { const [i, j] = d.ok.split("-").map(Number); const s = a.exos[i].sets[j];
     if (!s.ok) { if (s.kg === "") s.kg = s.ph?.kg ?? ""; if (s.reps === "") s.reps = s.ph?.reps ?? ""; if (!(+s.reps > 0)) { toast(T("Indique le nombre de répétitions")); document.getElementById("rp-" + i + "-" + j)?.focus(); return; } s.ok = true; if (!a.debut) a.debut = Date.now(); startRest(S.prefs.repos); } else s.ok = false;
     saveActive(); return rerenderWo(); }
-  if (d.addset) { const e = a.exos[+d.addset], l = e.sets.at(-1); e.sets.push({kg: "", reps: "", ok: false, ph: {kg: l?.kg || l?.ph?.kg || "", reps: l?.reps || l?.ph?.reps || ""}}); saveActive(); return rerenderWo(); }
+  if (d.addset) { const e = a.exos[+d.addset], l = e.sets.at(-1); e.sets.push({kg: l?.kg || "", reps: l?.reps || "", ok: false, ph: {kg: l?.ph?.kg || "", reps: l?.ph?.reps || ""}}); saveActive(); return rerenderWo(); }
   if (d.rmset) { const [i, j] = d.rmset.split("-").map(Number); a.exos[i].sets.splice(j, 1); saveActive(); return rerenderWo(); }
   if (d.rmex) { a.exos.splice(+d.rmex, 1); saveActive(); return rerenderWo(); }
   if (d.up) { const i = +d.up; if (i > 0) { [a.exos[i - 1], a.exos[i]] = [a.exos[i], a.exos[i - 1]]; saveActive(); rerenderWo(); } return; }
@@ -617,8 +644,9 @@ document.addEventListener("click", ev => {
     const prs = done.filter(e => { const h = histOf(e.id); const prev = h.length ? Math.max(...h.map(x => x.rm)) : 0; return h.length && Math.max(...e.sets.map(x => e1rm(x.kg, x.reps))) > prev; }).map(e => name(e.id));
     const s = {id: a.id, nom: a.nom, date: a.date, debut: a.debut || Date.now(), fin: Date.now(), split: a.split, notes: a.notes || "", exos: done};
     put("seances", s); S.seances.sort((x, y) => (y.date + y.debut).localeCompare(x.date + x.debut));
+    const defNom = saveDefault(a), free = !defNom && !(a.src || srcOf(a.nom, a.split));
     S.active = null; saveActive(); clearInterval(restT); $("#timer").innerHTML = "";
-    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${F("{0} min", Math.round((s.fin - s.debut) / 60000))}</div><div><b>${T("Volume")}</b>${fmtNum(volOf(s))}${KG}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}<button class="btn wide" data-close>${T("Fermer")}</button>`);
+    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${F("{0} min", Math.round((s.fin - s.debut) / 60000))}</div><div><b>${T("Volume")}</b>${fmtNum(volOf(s))}${KG}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}${defNom ? `<p class="small">${F("« {0} » est enregistrée comme ta séance par défaut : la prochaine fois, tu repars de cette version.", esc(defNom))}</p>` : ""}${free ? `<button class="btn ghost wide" data-savedef="${esc(s.id)}" style="margin-bottom:10px">${T("Enregistrer comme séance par défaut")}</button>` : ""}<button class="btn wide" data-close>${T("Fermer")}</button>`);
     location.hash = "#progres"; return; }
   if ("cancel" in d) return confirmBox("Abandonner la séance en cours ? Les séries non enregistrées seront perdues.", () => { S.active = null; saveActive(); $("#timer").innerHTML = ""; clearInterval(restT); render(); }, "Abandonner");
   if (d.muscle !== undefined) { S.muscle = d.muscle || null; render(); return scrollTo(0, 0); }
