@@ -217,8 +217,8 @@ function vAccueil() {
   </section>`;
 }
 function seanceCard(s, open) {
-  const dur = s.fin && s.debut ? Math.round((s.fin - s.debut) / 60000) : 0;
-  return `<details class="hist" ${open ? "open" : ""}><summary><span><b>${esc(T(s.nom))}</b><br><span class="mute small">${esc(fmtDate(s.date))}${dur ? " · " + F("{0} min", dur) : ""} · ${fmtNum(volOf(s))}${KG}</span></span><span class="tag">${F(s.exos.length > 1 ? "{0} exos" : "{0} exo", s.exos.length)}</span></summary>
+  const dur = s.fin && s.debut && s.fin - s.debut >= 30000 ? fmtDur(s.fin - s.debut) : "";
+  return `<details class="hist" ${open ? "open" : ""}><summary><span><b>${esc(T(s.nom))}</b><br><span class="mute small">${esc(fmtDate(s.date))}${dur ? " · " + esc(dur) : ""} · ${fmtNum(volOf(s))}${KG}</span></span><span class="tag">${F(s.exos.length > 1 ? "{0} exos" : "{0} exo", s.exos.length)}</span></summary>
   <div class="list" style="margin-top:8px">${s.exos.map(e => `<div><b>${esc(name(e.id))}</b><div class="mute small">${esc(setsTxt(e.sets.filter(x => x.ok))) || "—"}</div></div>`).join("")}</div>
   ${s.notes ? `<p class="mute small">${T("Note :")} ${esc(s.notes)}</p>` : ""}
   <div class="row" style="margin-top:10px"><button class="btn sm ghost" data-repeat="${esc(s.id)}">${T("Refaire cette séance")}</button><button class="btn sm ghost" data-saveprog="${esc(s.id)}">${T("Enregistrer comme programme")}</button><button class="btn sm ghost" data-delseance="${esc(s.id)}">${T("Supprimer")}</button></div></details>`;
@@ -583,6 +583,26 @@ function openPicker() {
 }
 function refreshPicker() { const l = $("#pickL"); if (!l) return; l.innerHTML = pickerHtml(); hydrate(l); }
 
+// ---- Fin de séance ----
+// Une séance oubliée (chrono jamais arrêté) s'arrête à la dernière série validée, pas au moment où on revient dans l'app.
+const IDLE = 60 * 60000, AUTO_END = 4 * 3600000;
+const lastAct = a => a.last || a.debut;
+function finOf(a) { const now = Date.now(); if (!a.debut || now - lastAct(a) < IDLE) return now; return a.last ? a.last + 2 * 60000 : Math.min(now, a.debut + AUTO_END); }
+function fmtDur(ms) { const m = Math.round(ms / 60000); if (m >= 240) return T("4 h ou plus"); return m >= 60 ? Math.floor(m / 60) + " h " + pad(m % 60) : F("{0} min", m); }
+function autoFinish() { const a = S.active; if (a?.debut && Date.now() - lastAct(a) > AUTO_END) finishWorkout(true); }
+function finishWorkout(auto) {
+  const a = S.active; const done = a.exos.map(e => ({id: e.id, sets: e.sets.filter(x => x.ok).map(({kg, reps, ok}) => ({kg: +kg || 0, reps: +reps || 0, ok}))})).filter(e => e.sets.length);
+    if (!done.length) { if (!auto) toast(T("Valide au moins une série avant de terminer")); return false; }
+    const prs = done.filter(e => { const h = histOf(e.id); const prev = h.length ? Math.max(...h.map(x => x.rm)) : 0; return h.length && Math.max(...e.sets.map(x => e1rm(x.kg, x.reps))) > prev; }).map(e => name(e.id));
+    const s = {id: a.id, nom: a.nom, date: a.date, debut: a.debut || Date.now(), fin: finOf(a), split: a.split, notes: a.notes || "", exos: done};
+    put("seances", s); S.seances.sort((x, y) => (y.date + y.debut).localeCompare(x.date + x.debut));
+    const defNom = saveDefault(a), free = !defNom && !(a.src || srcOf(a.nom, a.split));
+    S.active = null; saveActive(); clearInterval(restT); clearInterval(chronoT); $("#timer").innerHTML = "";
+    if (auto) { toast(F("Séance « {0} » oubliée : enregistrée automatiquement", T(s.nom))); render(); return true; }
+    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${fmtDur(s.fin - s.debut)}</div><div><b>${T("Volume")}</b>${fmtNum(volOf(s))}${KG}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}${defNom ? `<p class="small">${F("« {0} » est enregistrée comme ta séance par défaut : la prochaine fois, tu repars de cette version.", esc(defNom))}</p>` : ""}${free ? `<button class="btn ghost wide" data-savedef="${esc(s.id)}" style="margin-bottom:10px">${T("Enregistrer comme séance par défaut")}</button>` : ""}<button class="btn wide" data-close>${T("Fermer")}</button>`);
+    location.hash = "#progres"; return true;
+}
+
 // ---------- Boîte de confirmation intégrée ----------
 function confirmBox(msg, ok, okLabel = "Confirmer") {
   openSheet(`<h3 class="ttl" style="margin-top:8px;margin-bottom:12px">${esc(T(msg))}</h3><div class="row"><button class="btn" id="cfOk">${esc(T(okLabel))}</button><button class="btn ghost" data-close>${T("Annuler")}</button></div>`);
@@ -632,22 +652,14 @@ document.addEventListener("click", ev => {
   if ("export" in d) return exportData();
   if (d.prog) { S.progEx = d.prog; closeSheet(); return; }
   if (d.ok) { const [i, j] = d.ok.split("-").map(Number); const s = a.exos[i].sets[j];
-    if (!s.ok) { if (s.kg === "") s.kg = s.ph?.kg ?? ""; if (s.reps === "") s.reps = s.ph?.reps ?? ""; if (!(+s.reps > 0)) { toast(T("Indique le nombre de répétitions")); document.getElementById("rp-" + i + "-" + j)?.focus(); return; } s.ok = true; if (!a.debut) a.debut = Date.now(); startRest(S.prefs.repos); } else s.ok = false;
+    if (!s.ok) { if (s.kg === "") s.kg = s.ph?.kg ?? ""; if (s.reps === "") s.reps = s.ph?.reps ?? ""; if (!(+s.reps > 0)) { toast(T("Indique le nombre de répétitions")); document.getElementById("rp-" + i + "-" + j)?.focus(); return; } s.ok = true; a.last = Date.now(); if (!a.debut) a.debut = a.last; startRest(S.prefs.repos); } else s.ok = false;
     saveActive(); return rerenderWo(); }
   if (d.addset) { const e = a.exos[+d.addset], l = e.sets.at(-1); e.sets.push({kg: l?.kg || "", reps: l?.reps || "", ok: false, ph: {kg: l?.ph?.kg || "", reps: l?.ph?.reps || ""}}); saveActive(); return rerenderWo(); }
   if (d.rmset) { const [i, j] = d.rmset.split("-").map(Number); a.exos[i].sets.splice(j, 1); saveActive(); return rerenderWo(); }
   if (d.rmex) { a.exos.splice(+d.rmex, 1); saveActive(); return rerenderWo(); }
   if (d.up) { const i = +d.up; if (i > 0) { [a.exos[i - 1], a.exos[i]] = [a.exos[i], a.exos[i - 1]]; saveActive(); rerenderWo(); } return; }
   if (d.rest !== undefined) { const v = +d.rest; if (v === 0) restEnd = Date.now(); else { restEnd += v * 1000; restLen = Math.max(restLen, Math.round((restEnd - Date.now()) / 1000)); } return; }
-  if ("finish" in d) { const done = a.exos.map(e => ({id: e.id, sets: e.sets.filter(x => x.ok).map(({kg, reps, ok}) => ({kg: +kg || 0, reps: +reps || 0, ok}))})).filter(e => e.sets.length);
-    if (!done.length) return toast(T("Valide au moins une série avant de terminer"));
-    const prs = done.filter(e => { const h = histOf(e.id); const prev = h.length ? Math.max(...h.map(x => x.rm)) : 0; return h.length && Math.max(...e.sets.map(x => e1rm(x.kg, x.reps))) > prev; }).map(e => name(e.id));
-    const s = {id: a.id, nom: a.nom, date: a.date, debut: a.debut || Date.now(), fin: Date.now(), split: a.split, notes: a.notes || "", exos: done};
-    put("seances", s); S.seances.sort((x, y) => (y.date + y.debut).localeCompare(x.date + x.debut));
-    const defNom = saveDefault(a), free = !defNom && !(a.src || srcOf(a.nom, a.split));
-    S.active = null; saveActive(); clearInterval(restT); $("#timer").innerHTML = "";
-    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${F("{0} min", Math.round((s.fin - s.debut) / 60000))}</div><div><b>${T("Volume")}</b>${fmtNum(volOf(s))}${KG}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}${defNom ? `<p class="small">${F("« {0} » est enregistrée comme ta séance par défaut : la prochaine fois, tu repars de cette version.", esc(defNom))}</p>` : ""}${free ? `<button class="btn ghost wide" data-savedef="${esc(s.id)}" style="margin-bottom:10px">${T("Enregistrer comme séance par défaut")}</button>` : ""}<button class="btn wide" data-close>${T("Fermer")}</button>`);
-    location.hash = "#progres"; return; }
+  if ("finish" in d) return void finishWorkout();
   if ("cancel" in d) return confirmBox("Abandonner la séance en cours ? Les séries non enregistrées seront perdues.", () => { S.active = null; saveActive(); $("#timer").innerHTML = ""; clearInterval(restT); render(); }, "Abandonner");
   if (d.muscle !== undefined) { S.muscle = d.muscle || null; render(); return scrollTo(0, 0); }
   if (d.wu !== undefined) { openSheet(wuHtml(true)); return; }
@@ -710,7 +722,7 @@ applyLang();
 window.claude?.hot?.snapshot?.(() => ({active: S.active}));
 fetch("exercises.json").then(r => r.json()).then(list => {
   EX = list; list.forEach(e => BY[e.id] = e);
-  const boot = d => { if (d?.active && !S.active) { S.active = d.active; saveActive(); } render(); };
+  const boot = d => { if (d?.active && !S.active) { S.active = d.active; saveActive(); } autoFinish(); render(); setInterval(autoFinish, 60000); };
   window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
   setSync(T("Enregistré sur cet appareil"));
   initDb();
