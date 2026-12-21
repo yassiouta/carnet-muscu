@@ -167,9 +167,19 @@ function render() {
   const v = current();
   document.querySelectorAll("#tabs a, a.gear").forEach(a => a.classList.toggle("on", a.dataset.v === v));
   document.body.classList.toggle("onb", v === "depart");
-  $("#app").innerHTML = views[v]();
-  hydrate($("#app"));
-  after[v]?.();
+  try {
+    $("#app").innerHTML = views[v]();
+    hydrate($("#app"));
+    after[v]?.();
+  } catch (e) { showError(e); }
+}
+// Si un écran plante, on l'affiche au lieu d'une page vide ou figée, avec le détail à envoyer pour corriger.
+function showError(e) {
+  console.error(e);
+  $("#app").innerHTML = `<section class="wrap sec narrow"><div class="card set danger"><h3>${T("Oups, cet écran n'a pas pu s'afficher")}</h3>
+   <p class="small">${T("Recharge l'app. Si ça recommence, envoie une capture de ce message.")}</p>
+   <pre class="small" style="white-space:pre-wrap;word-break:break-word">${esc(String(e && (e.stack || e.message) || e).slice(0, 600))}</pre>
+   <div class="row"><button class="btn sm" onclick="location.reload()">${T("Recharger")}</button><a class="btn sm ghost" href="#accueil">${T("Accueil")}</a></div></div></section>`;
 }
 const after = {};
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
@@ -798,7 +808,7 @@ function vParametres() {
   const line = (k, v) => v ? `<div><b>${esc(T(k))}</b>${v}</div>` : "";
   return `<section class="band"><div class="wrap"><h1>${T("Paramètres")}</h1></div></section>
   <section class="wrap sec narrow">
-   <div class="card set"><div class="row" style="justify-content:space-between"><h3>${T("Mon profil")}</h3><button class="btn sm" data-depart="1">${T("Modifier mes réponses")}</button></div>
+   <div class="card set"><div class="row" style="justify-content:space-between"><h3>${T("Mon profil")}</h3>${p.objectif || p.niveau ? `<button class="btn sm" data-depart="1">${T("Modifier mes réponses")}</button>` : ""}</div>
     ${p.objectif || p.niveau ? `<div class="kpis">${line("Objectif", esc(T(OBJ[p.objectif]?.nom || "")))}${line("Niveau", esc(T(p.niveau || "")))}${line("Poids", S.poids.length ? W(S.poids.at(-1).kg) : "")}${line("Taille", p.taille ? p.taille + " cm" : "")}${line("Âge", p.age ? p.age + " " + T("ans") : "")}${line("Matériel", p.materiel ? esc(T(MATL[p.materiel][0])) : "")}${line("Durée", p.duree ? F("{0} min", p.duree) : "")}${line("Zones à ménager", (p.eviter || []).map(z => esc(T(ZONES[z]))).join(", "))}</div>` : `<p class="mute">${T("Réponds au questionnaire pour recevoir un programme adapté.")}</p><button class="btn" data-depart="0">${T("Répondre au questionnaire")}</button>`}
    </div>
    <div class="card set"><h3>${T("Programme et jours d'entraînement")}</h3><p class="small">${sp ? T("Split suivi :") + " <b>" + esc(T(sp.nom)) + "</b>" : T("Aucun split suivi.")} <a href="#splits">${T("Changer")}</a></p>
