@@ -229,6 +229,7 @@ function vAccueil() {
     ${ph(heroEx, "anim")}
   </div></section>
   ${EN.home()}
+  ${MO.home()}
   ${!S.prefs.onboarded && !S.active ? `<section class="wrap" style="padding-top:20px"><div class="card" style="border:2px solid var(--acc)"><h3>${T("Nouveau : ton programme personnalisé")}</h3><p class="small">${T("Réponds à quelques questions (poids, objectif, jours, matériel) : l'app te propose un split avec ses exercices. Tes séances et tes poids sont conservés.")}</p><div class="row"><button class="btn sm" data-depart="0">${T("Répondre au questionnaire")}</button><button class="btn sm ghost" data-qhide>${T("Plus tard")}</button></div></div></section>` : ""}
   <section class="wrap" style="padding-top:20px"><a class="card" href="#coach" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;border:2px solid var(--acc)">
     <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M8 8.5v3M16 8.5v3M8 10h8" stroke-linecap="round"/></svg>
@@ -303,8 +304,8 @@ function calHtml() {
   for (let i = 0; i < off; i++) cells += `<span></span>`;
   for (let d = 1; d <= nd; d++) {
     const ds = y + "-" + pad(m + 1) + "-" + pad(d), wd = (new Date(y, m, d).getDay() + 6) % 7;
-    const done = by[ds], plan = !done && sp && ds >= td && wk[wd] !== "Repos" ? wk[wd] : "";
-    cells += `<button class="cd ${done ? "done" : ""} ${plan ? "plan" : ""} ${ds === td ? "td" : ""}" ${done ? `data-day="${ds}"` : ""} title="${esc(done ? done.map(s => T(s.nom)).join(", ") : T(plan))}" aria-label="${d} ${MOIS[m]}${done ? ", " + T("séance faite") : plan ? ", " + T("prévu :") + " " + esc(T(plan)) : ""}">${d}</button>`;
+    const done = by[ds], pau = !done && MO.paused(ds), plan = !done && !pau && sp && ds >= td && wk[wd] !== "Repos" ? wk[wd] : "";
+    cells += `<button class="cd ${done ? "done" : ""} ${plan ? "plan" : ""} ${pau ? "pau" : ""} ${ds === td ? "td" : ""}" ${done ? `data-day="${ds}"` : ""} title="${esc(done ? done.map(s => T(s.nom)).join(", ") : T(plan))}" aria-label="${d} ${MOIS[m]}${done ? ", " + T("séance faite") : plan ? ", " + T("prévu :") + " " + esc(T(plan)) : pau ? ", " + T("pause") : ""}">${d}</button>`;
   }
   const nMonth = S.seances.filter(s => s.date.startsWith(y + "-" + pad(m + 1))).length;
   return `<div class="row" style="justify-content:space-between"><h3>${MOIS[m]} ${y}</h3><div><button class="x chev" data-cal="-1" aria-label="${T("Mois précédent")}">‹</button><button class="x chev" data-cal="1" aria-label="${T("Mois suivant")}">›</button></div></div>
@@ -599,7 +600,7 @@ function coachEngine() {
   return COACH = COACH || window.COACH({BY, EX, FR, GRP, TECH, MUS, MUSCLES, SPLITS, OBJ, ZONES, ALTS: window.ALTS, T, F, name, choix, okEx, prof, suggest, uid, repos: () => S.prefs.repos,
     cands: id => [...new Set([id, ...(SUBS[id] || []), ...(GRP[id]?.ids || []), ...simIds(id, true).slice(1).filter(x => FR[x])])],
     poids: () => S.poids.at(-1)?.kg, rec: recOf, lastTxt: id => setsTxt(histOf(id)[0].sets),
-    perso: window.COACH_PERSO({S, T, F, W, LOC, fromU, fmtNum, name, today, parseDay, prof, histOf, EN, NUT: () => NUT.coach, MUSCLES, OBJ, SPLITS, BY, ZONES, MATL, DEFJ, uid, suggest, planOf, adapt, splitItems, mkEx, repsRange, setsTxt, regul: PG.regul, next: coNext}),
+    perso: window.COACH_PERSO({S, T, F, W, LOC, fromU, fmtNum, name, today, parseDay, prof, histOf, EN, NUT: () => NUT.coach, MUSCLES, OBJ, SPLITS, BY, ZONES, MATL, DEFJ, uid, suggest, planOf, adapt, splitItems, mkEx, repsRange, setsTxt, regul: PG.regulJ, next: coNext}),
     next: coNext});
 }
 function coNext() { const nx = nextOfSplit(); return nx && {nom: nx.nom, split: nx.sp.id, items: splitItems(nx.sp, nx.nom).map(([id, c]) => [choix(id), c])}; }
@@ -658,7 +659,7 @@ function finishWorkout(auto) {
     const defNom = saveDefault(a), free = !a.dl && !defNom && !(a.src || srcOf(a.nom, a.split));
     S.active = null; saveActive(); clearInterval(restT); clearInterval(chronoT); $("#timer").innerHTML = "";
     if (auto) { toast(F("Séance « {0} » oubliée : enregistrée automatiquement", T(s.nom))); render(); return true; }
-    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${fmtDur(s.fin - s.debut)}</div><div><b>${T("Volume")}</b>${W(volOf(s))}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.filter(y => y.t !== "w").length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}${defNom ? `<p class="small">${F("« {0} » est enregistrée comme ta séance par défaut : la prochaine fois, tu repars de cette version.", esc(defNom))}</p>` : ""}${free ? `<button class="btn ghost wide" data-savedef="${esc(s.id)}" style="margin-bottom:10px">${T("Enregistrer comme séance par défaut")}</button>` : ""}${BE.finSeance(s)}${PA.btn("seance", s.id, "btn ghost wide", "Partager ma séance")}<div style="height:10px"></div><button class="btn wide" data-close>${T("Fermer")}</button>`);
+    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${fmtDur(s.fin - s.debut)}</div><div><b>${T("Volume")}</b>${W(volOf(s))}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.filter(y => y.t !== "w").length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}${MO.fin(s)}${defNom ? `<p class="small">${F("« {0} » est enregistrée comme ta séance par défaut : la prochaine fois, tu repars de cette version.", esc(defNom))}</p>` : ""}${free ? `<button class="btn ghost wide" data-savedef="${esc(s.id)}" style="margin-bottom:10px">${T("Enregistrer comme séance par défaut")}</button>` : ""}${BE.finSeance(s)}${PA.btn("seance", s.id, "btn ghost wide", "Partager ma séance")}<div style="height:10px"></div><button class="btn wide" data-close>${T("Fermer")}</button>`);
     location.hash = "#progres"; return true;
 }
 
@@ -875,9 +876,7 @@ function vParametres() {
     <label style="margin-top:14px;display:block"><b>${T("Incrément de charge conseillé")}</b></label>${segBtns("inc", (UL ? [2.5, 5, 10] : [1, 2.5, 5]).map(v => [v, "+" + fmtNum(v) + KG]), incU())}
     <p class="note">${T("Quand tu réussis toutes tes reps, l'app te propose cette charge en plus à la séance suivante.")}</p></div>
    <div class="card set"><h3>${T("Thème")}</h3>${segBtns("theme", [["", "Automatique"], ["light", "Clair"], ["dark", "Sombre"]], S.prefs.theme || "")}</div>
-   <div class="card set"><h3>${T("Rappels")}</h3><p class="small">${T("Une app web ne peut pas envoyer de notifications programmées sur iPhone. À la place, ajoute tes jours d'entraînement à l'app Calendrier : tu recevras une alerte avant chaque séance.")}</p>
-    <div class="row"><label><b>${T("Heure de la séance")}</b><input class="f" type="time" id="rapH" value="${esc(S.prefs.rappel || "18:00")}" style="max-width:160px"></label></div>
-    <button class="btn sm" data-ics style="margin-top:10px" ${js.length ? "" : "disabled"}>${T("Ajouter à mon calendrier")}</button>${js.length ? "" : `<p class="note">${T("Choisis d'abord tes jours d'entraînement ci-dessus.")}</p>`}<br>${BE.reglages()}</div>
+   <div class="card set"><h3>${T("Rappels")}</h3>${MO.rappelsHtml()}<br>${BE.reglages()}</div>
    <div class="card set"><h3>${T("Sauvegarde")}</h3><p class="small">${T("Tes données sont enregistrées seulement sur ce téléphone. Fais une sauvegarde de temps en temps : tu pourras la restaurer si tu changes de téléphone ou si tu effaces les données du navigateur.")}</p>
     <div class="row"><button class="btn sm" data-export>${T("Exporter mes données")}</button><label class="btn sm ghost" style="cursor:pointer">${T("Restaurer une sauvegarde")}<input type="file" id="importF" accept=".json,application/json" hidden></label></div></div>
    <div class="card set danger"><h3>${T("Réinitialiser l'application")}</h3><p class="small">${T("Efface toutes tes séances, programmes, poids et réglages de ce téléphone. Tu repars de zéro avec le questionnaire.")}</p><button class="btn sm red" data-reset>${T("Réinitialiser")}</button></div>
@@ -899,24 +898,23 @@ function setPref(k, v) {
 }
 function applyTheme() { const t = S.prefs.theme; if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
 // Rappels : un fichier calendrier (.ics) avec des événements répétés et une alerte.
-// Événement : {uid, d (Date de début), min (durée), titre, rrule, avant (minutes avant l'alerte), libre (n'occupe pas l'agenda)}
-function icsFile(evs, fichier) {
+// Événement : {uid, d (Date de début), min (durée), titre, msg (texte de l'alerte), rrule, avant (minutes avant l'alerte), libre (n'occupe pas l'agenda)}
+const icsTxt = s => s.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, " ");
+// Une ligne fait 75 octets au plus ; la suite commence par une espace.
+function icsFold(l) { const enc = new TextEncoder(); let out = "", n = 0; for (const c of l) { const k = enc.encode(c).length; if (n + k > 74) { out += "\r\n "; n = 1; } out += c; n += k; } return out; }
+async function icsFile(evs, fichier) {
   const st = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
-  const ev = evs.map(e => {
-    const ttl = e.titre.replace(/[,;]/g, " ");
-    return ["BEGIN:VEVENT", "UID:cm-" + e.uid + "-" + uid() + "@carnet-muscu", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART:" + st(e.d), "DTEND:" + st(new Date(e.d.getTime() + e.min * 60000)), "RRULE:" + e.rrule, "SUMMARY:" + ttl, "URL:" + location.href.split("#")[0], ...(e.libre ? ["TRANSP:TRANSPARENT"] : []), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + ttl, "TRIGGER:" + (e.avant ? "-PT" + e.avant + "M" : "PT0M"), "END:VALARM", "END:VEVENT"].join("\r\n");
+  const ev = evs.flatMap(e => {
+    const ttl = icsTxt(e.titre), msg = icsTxt(e.msg || "");
+    return ["BEGIN:VEVENT", "UID:cm-" + e.uid + "-" + uid() + "@carnet-muscu", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART:" + st(e.d), "DTEND:" + st(new Date(e.d.getTime() + e.min * 60000)), "RRULE:" + e.rrule, "SUMMARY:" + ttl, ...(msg ? ["DESCRIPTION:" + msg] : []), "URL:" + location.href.split("#")[0], ...(e.libre ? ["TRANSP:TRANSPARENT"] : []), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + (msg || ttl), "TRIGGER:" + (e.avant ? "-PT" + e.avant + "M" : "PT0M"), "END:VALARM", "END:VEVENT"];
   });
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Carnet de muscu//FR", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a"); a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); a.download = fichier; document.body.appendChild(a); a.click(); a.remove();
-}
-// Un événement par jour d'entraînement, répété chaque semaine, avec une alerte 30 min avant.
-function exportIcs() {
-  const js = S.prefs.joursSem || [], sp = SPLITS.find(x => x.id === S.prefs.split), plan = sp ? planOf(sp) : null;
-  const [hh, mm] = (S.prefs.rappel || "18:00").split(":").map(Number), BYD = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
-  icsFile(js.map(wd => {
-    const d = new Date(); d.setHours(hh, mm, 0, 0); d.setDate(d.getDate() + ((wd - wdOf(d) + 7) % 7));
-    return {uid: wd, d, min: 75, titre: T("Muscu") + (plan ? " : " + T(plan[wd]) : ""), rrule: "FREQ=WEEKLY;BYDAY=" + BYD[wd], avant: 30};
-  }), "rappels-muscu.ics");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Carnet de muscu//FR", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
+  // Dans l'app installée sur l'écran d'accueil d'un iPhone, un téléchargement peut ne rien faire : on passe d'abord par la feuille de partage.
+  const f = new File([ics], fichier, {type: "text/calendar"});
+  if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({files: [f]})) {
+    try { return await navigator.share({files: [f]}); } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"), url = URL.createObjectURL(f); a.href = url; a.download = fichier; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 function resetSheet() {
   openSheet(`<h2 class="ttl">${T("Réinitialiser l'application ?")}</h2><p>${F("Toutes tes données seront effacées de ce téléphone : {0} séances, tes programmes, ton poids et tes réglages. Cette action est définitive.", S.seances.length)}</p>
@@ -951,7 +949,7 @@ function confirmBox(msg, ok, okLabel = "Confirmer") {
 
 const keepScroll = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 // ---------- Progrès (progres.js) ----------
-const PG = window.PROGRES({$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra: () => EN.volHtml(), share: () => PA.btn("progres", "")});
+const PG = window.PROGRES({$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra: () => EN.volHtml(), share: () => PA.btn("progres", ""), objSem: () => MO.goalNow(), goalAt: w => MO.goalAt(w), joursActifs: (a, b) => MO.active(a, b)});
 views.progres = PG.view; after.progres = PG.after;
 
 // ---------- Événements ----------
@@ -978,7 +976,6 @@ document.addEventListener("click", ev => {
   if (d.unit) { if (S.q && d.unit !== UN) { const c = v => { const n = parseFloat(String(v).replace(",", ".")); return n ? String(Math.round((d.unit === "lb" ? n / LBK : n * LBK) * 2) / 2) : v; }; S.q.d.poids = c(S.q.d.poids); S.q.d.poidsCible = c(S.q.d.poidsCible); store.set("q", S.q); } return setPref("unit", d.unit); }
   if (d.pref) return setPref(d.pref, d.v);
   if (d.pday) { const i = +d.pday, js = S.prefs.joursSem || []; S.prefs.joursSem = js.includes(i) ? js.filter(x => x !== i) : [...js, i].sort((a, b) => a - b); saveLocal(); const y = scrollY; render(); return scrollTo(0, y); }
-  if ("ics" in d) return exportIcs();
   if ("reset" in d) return resetSheet();
   if ("resetgo" in d) { if (!$("#rstOk")?.checked) return toast(T("Coche la case pour confirmer")); return void resetAll(); }
   if (d.altpref) return altSheet(d.altpref, {type: "pref", key: d.altpref, cur: choix(d.altpref)});
@@ -1071,7 +1068,6 @@ document.addEventListener("change", ev => {
   if (BI.CHAMP[t.id]) { S.lib[BI.CHAMP[t.id]] = t.value; if (t.id === "libC" && t.value === "warmup") S.lib = {...BI.VIDE, cat: "warmup"}; S.lib.n = 30; libRefresh(); }
   if (t.id === "importF" && t.files?.[0]) { importData(t.files[0]); t.value = ""; }
   if (t.id === "restSel") { S.prefs.repos = +t.value; saveLocal(); }
-  if (t.id === "rapH") { S.prefs.rappel = t.value; saveLocal(); }
   if (t.id === "progSel") { S.progEx = t.value; const y = scrollY; render(); scrollTo(0, y); }
   if (t.id === "wJ" || t.id === "wN") { S.wiz = {j: +$("#wJ").value, n: $("#wN").value}; const y = scrollY; render(); scrollTo(0, y); }
 });
@@ -1128,6 +1124,10 @@ views.recup = BE.view;
 // ---------- Profil et partage (partage.js) ----------
 const PA = window.PARTAGE({$, S, T, F, W, TN, LANG, LOC, esc, uid, today, parseDay, fmtNum, prof, put, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, histOf, volOf, BY, MUS, EQ, OBJ, SPLITS, splitItems, STANDALONE, register: () => EN.register()});
 views.profil = PA.view;
+
+// ---------- Motivation (motivation.js) ----------
+const MO = window.MOTIVATION({$, S, T, F, W, TN, UN, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, fromU, roundU, prof, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, histOf, volOf, recOf, e1rm, isPdc, weekStart, wdOf, planOf, SPLITS, BY, JOURS, MOIS, icsFile, regul: PG.regul, calHtml, dlOn: EN.dlOn, reposVoulu: BE.reposVoulu});
+views.motivation = MO.view; after.motivation = MO.after;
 
 // ---------- Démarrage ----------
 window.claude?.hot?.snapshot?.(() => ({active: S.active}));
