@@ -545,6 +545,22 @@ window.OBJECTIFS = {
       "Ajoute un peu de charge chaque semaine tant que la technique reste propre.",
       "Mange à ta faim, avec assez de protéines (1,6 à 2,2 g par kg)."
     ]},
+  recomp: { nom: "Recomposition corporelle", court: "Recomposition",
+    conseils: [
+      "La recomposition, c'est prendre du muscle et perdre du gras en même temps. Elle marche surtout si tu débutes, si tu reprends après une pause ou si tu as du gras à perdre.",
+      "Mange autour de tes besoins, ou un peu en dessous : 0 à 200 kcal de moins par jour.",
+      "Protéines élevées : 1,8 à 2,2 g par kg de poids de corps par jour.",
+      "Garde des séances de musculation lourdes et cherche à progresser : c'est le signe que tu prends du muscle.",
+      "La balance bouge peu : regarde plutôt ton tour de taille, tes photos et tes charges, une fois par mois."
+    ]},
+  endurance: { nom: "Gagner en endurance", court: "Endurance",
+    conseils: [
+      "Travaille avec des séries longues : 12 à 20 répétitions, avec 45 à 60 secondes de repos.",
+      "Les supersets et les circuits font gagner du temps et gardent le cœur actif.",
+      "Garde un exercice lourd par séance pour conserver ta force.",
+      "Ajoute 2 à 3 séances de cardio par semaine, surtout à une allure où tu peux encore parler.",
+      "Mange assez de glucides autour de tes séances et bois régulièrement."
+    ]},
   forme: { nom: "Être en forme", court: "Forme et santé",
     conseils: [
       "2 à 3 séances full body par semaine suffisent pour de très bons résultats.",
@@ -620,6 +636,8 @@ window.GUIDE = [
   ["Lance ta séance à la salle", "Appuie sur « Démarrer » (depuis l'Accueil, Splits ou Mes programmes). Pour chaque série, écris la charge et les reps, puis appuie sur ✓. Les chiffres en gris sont ceux de ta dernière fois : essaie de faire un peu mieux. Le chrono démarre à ta première série validée.", "seance"],
   ["Pendant la séance", "Après chaque série validée, un minuteur de repos se lance (tu peux le passer ou changer sa durée en bas de la page). « + Série » ajoute une série, « Changer d'exercice » remplace un exercice si la machine est prise, « + Ajouter un exercice » en ajoute un. Pour les exos au poids du corps (tractions, dips), note seulement les reps, et un lest si tu en mets un.", "seance"],
   ["Termine et enregistre", "Appuie sur « Terminer et enregistrer ». L'app t'affiche la durée, le volume soulevé et tes nouveaux records. Seules les séries validées avec ✓ sont enregistrées.", "seance"],
+  ["Équilibre tes muscles et récupère", "Dans Progrès, « Volume par muscle » compare tes séries de la semaine au volume conseillé et te signale les muscles oubliés. Après plusieurs semaines d'affilée, l'app te conseille une semaine de décharge, plus légère, pour récupérer. Tu règles sa fréquence dans Paramètres.", "progres"],
+  ["Ajoute tes propres exercices", "Dans Exercices, appuie sur « + Créer mon exercice » : nom, muscle, matériel, notes et photo si tu veux. Il se suit ensuite comme les autres.", "exercices"],
   ["Suis tes progrès", "Dans Progrès : tes records par exercice, un graphique de progression pour chaque exo, le nombre de séances par semaine, ton poids de corps et l'historique complet. Depuis l'historique, tu peux refaire une séance ou l'enregistrer comme programme.", "progres"],
   ["Apprends la technique", "Exercices : près de 900 exercices avec photos, filtrables par muscle et par matériel. Muscles : pour chaque muscle, comment il fonctionne, comment le travailler et la technique pas à pas des meilleurs exercices, avec les erreurs à éviter.", "muscles"],
   ["Bon à savoir", "Tes données sont enregistrées sur ton compte et sur ton téléphone. Pour l'avoir comme une app sur iPhone : ouvre le lien dans Safari, appuie sur Partager puis « Sur l'écran d'accueil ».", "accueil"]
