@@ -250,7 +250,7 @@ const semaine = sr => sr.weeks.at(-1) || {n: 0, g: need(wk(today()))};
 function home() {
   syncGoal(); checkObjs(); if (M().cache || S.active) return "";
   const sr = serie(), w = semaine(sr), nv = neufs(badges(sr)).length;
-  return `<section class="wrap" style="padding-top:20px"><a class="card moC" href="#motivation">${anneau(w.n, w.g)}<span class="moX"><b class="moS">${sr.len ? F("Série : {0}", jrs(sr.len)) : T("Ma motivation")}</b><span class="mute small">${message(sr)}</span>${nv ? `<span class="tag">${pl(nv, "{0} nouveau badge", "{0} nouveaux badges")}</span>` : ""}</span><span aria-hidden="true" class="chev" style="font-size:22px">›</span></a></section>`;
+  return `${sr.len ? F("Série : {0}", jrs(sr.len)) + " · " : ""}${F("{0} sur {1} cette semaine", w.n, w.g)}${nv ? ` <span class="tag">${pl(nv, "{0} nouveau badge", "{0} nouveaux badges")}</span>` : ""}`;
 }
 const ETAT = {ok: "objectif tenu", joker: "joker utilisé", no: "objectif manqué", pause: "pause", cur: "en cours"};
 function hebdoHtml() {
