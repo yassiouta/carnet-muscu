@@ -261,8 +261,8 @@ const ACT = {
   addw: v => { const e = S.active.exos[+v], n = e.sets.filter(isW).length, done = e.sets.filter(x => isW(x) && x.ok); e.sets = [...done, ...wuSets(n ? n + 1 : 2).slice(done.length), ...e.sets.filter(x => !isW(x))]; wo(); },
   addd: v => { const e = S.active.exos[+v]; e.sets.push(dropSet(e.sets.filter(isD).length, e.sets.filter(x => !x.t).at(-1)?.reps)); wo(); },
   ss: v => { const e = S.active.exos[+v]; if (e.ss) delete e.ss; else e.ss = true; wo(); },
-  bopt: v => { const [k, i] = v.split("-"), it = ctx.getBuilder().exos[+i], o = {...it[2]}; if (o[k]) delete o[k]; else o[k] = k === "w" ? 2 : 1; it.length = 2; if (Object.keys(o).length) it.push(o); const y = $("#sheetIn").scrollTop; builder(); $("#sheetIn").scrollTop = y; },
-  bgo: () => { const b = ctx.getBuilder(); if (!b.exos.length) return toast(T("Ajoute au moins un exercice")); const saved = S.programmes.find(p => p.id === b.id); go(() => { if (saved) put("programmes", {id: b.id, nom: b.nom.trim() || saved.nom, exos: b.exos}); ctx.setBuilder(null); closeSheet(); newWorkout(b.nom.trim() || T("Ma séance"), b.exos, null, saved ? b.id : null); }); },
+  bopt: v => { const [k, i] = v.split("-"), o = ctx.getBuilder().exos[+i][2]; if (o[k]) delete o[k]; else o[k] = 1; builder(true); },
+  bgo: () => ctx.bldGo(),
   xnew: () => exForm(null, null), xpick: () => exForm(null, ctx.pickerState()),
   xedit: v => exForm(v), xdel: v => confirmBox("Supprimer cet exercice ? Tes séances passées le gardent.", () => delEx(v), "Supprimer"),
   xs: v => { FRM.s = FRM.s.includes(v) ? FRM.s.filter(x => x !== v) : [...FRM.s, v]; markS(); }, xpdel: () => { FRM.photo = ""; $("#xP").innerHTML = ""; },
@@ -285,5 +285,5 @@ document.addEventListener("change", ev => {
 });
 document.addEventListener("submit", ev => { if (ev.target.id === "xF") { ev.preventDefault(); saveEx(); } });
 
-return {home, volHtml, dlOn, dlSettings, register, exBtns, editAdd, typeBtn, wuSets, dropSet, phKg, rnd, reposDe, reposSel, ssOf, apresSerie, CIBLE, mNom, cibleM, volume, oublies, weeksOn, dlEvery, dlWhy, genItems};
+return {home, volHtml, dlOn, dlSettings, register, exBtns, editAdd, typeBtn, nextType, wuSets, dropSet, phKg, rnd, reposDe, reposSel, ssOf, apresSerie, CIBLE, mNom, cibleM, volume, oublies, weeksOn, dlEvery, dlWhy, genItems};
 };

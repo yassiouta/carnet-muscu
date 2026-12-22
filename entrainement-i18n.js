@@ -118,5 +118,19 @@
 ["Équilibre tes muscles et récupère", "Balance your muscles and recover", "وازن عضلاتك واستعد عافيتك"],
 ["Dans Progrès, « Volume par muscle » compare tes séries de la semaine au volume conseillé et te signale les muscles oubliés. Après plusieurs semaines d'affilée, l'app te conseille une semaine de décharge, plus légère, pour récupérer. Tu règles sa fréquence dans Paramètres.", "In Progress, “Volume per muscle” compares your weekly sets with the recommended volume and flags neglected muscles. After several weeks in a row, the app recommends a lighter deload week to recover. Set how often in Settings.", "في صفحة التقدم، يقارن «الحجم لكل عضلة» مجموعاتك الأسبوعية بالحجم الموصى به وينبّهك إلى العضلات المهملة. وبعد عدة أسابيع متتالية، ينصحك التطبيق بأسبوع تخفيف لاستعادة عافيتك. يمكنك ضبط تكراره في الإعدادات."],
 ["Ajoute tes propres exercices", "Add your own exercises", "أضف تمارينك الخاصة"],
-["Dans Exercices, appuie sur « + Créer mon exercice » : nom, muscle, matériel, notes et photo si tu veux. Il se suit ensuite comme les autres.", "In Exercises, tap “+ Create my exercise”: name, muscle, equipment, notes and a photo if you like. It is then tracked like the others.", "في صفحة التمارين، اضغط على «+ إنشاء تمريني»: الاسم والعضلة والمعدات والملاحظات وصورة إن أردت. ثم تتابعه مثل بقية التمارين."]
+["Dans Exercices, appuie sur « + Créer mon exercice » : nom, muscle, matériel, notes et photo si tu veux. Il se suit ensuite comme les autres.", "In Exercises, tap “+ Create my exercise”: name, muscle, equipment, notes and a photo if you like. It is then tracked like the others.", "في صفحة التمارين، اضغط على «+ إنشاء تمريني»: الاسم والعضلة والمعدات والملاحظات وصورة إن أردت. ثم تتابعه مثل بقية التمارين."],
+// Éditeur de séances
+["Modifie tes séances sans les lancer", "Edit your workouts without starting them", "عدّل حصصك دون بدئها"],
+["Dans Séance ou sur l'Accueil, appuie sur « Modifier » à côté d'une séance. Change les exercices, les séries, les charges et les reps, puis « Enregistrer » : c'est ta séance par défaut. Elle se met ensuite à jour avec ce que tu fais à la salle.", "In Workout or on Home, tap “Edit” next to a workout. Change the exercises, sets, weights and reps, then tap “Save”: it becomes your default workout. It then updates with what you do at the gym.", "في الحصة أو في الرئيسية، اضغط «تعديل» بجانب الحصة. غيّر التمارين والمجموعات والأوزان والتكرارات ثم اضغط «حفظ»: تصبح حصتك الافتراضية. وبعدها تتحدّث بما تنجزه في الصالة."],
+["Tes changements deviennent ta séance par défaut, avec tes charges et tes répétitions. Pas besoin de la démarrer.", "Your changes become your default workout, with your weights and reps. No need to start it.", "تصبح تغييراتك حصتك الافتراضية بأوزانك وتكراراتك. لا حاجة إلى بدئها."],
+["Objectif de reps", "Target reps", "التكرارات المستهدفة"],
+["auto", "auto", "تلقائي"],
+["Mon split :", "My split:", "تقسيمي:"],
+["Modifie tes séances quand tu veux, sans les démarrer : exercices, séries, charges et répétitions.", "Edit your workouts whenever you like, without starting them: exercises, sets, weights and reps.", "عدّل حصصك متى شئت دون بدئها: التمارين والمجموعات والأوزان والتكرارات."],
+["Aucune série validée", "No sets completed", "لم تُنجز أي مجموعة"],
+["Tu peux garder tes changements (exercices, séries, charges, reps) comme séance par défaut, sans rien ajouter à ton historique.", "You can keep your changes (exercises, sets, weights, reps) as your default workout, without adding anything to your history.", "يمكنك الاحتفاظ بتغييراتك (التمارين والمجموعات والأوزان والتكرارات) كحصة افتراضية دون إضافة أي شيء إلى سجلك."],
+["Enregistrer mes changements et quitter", "Save my changes and exit", "حفظ تغييراتي والخروج"],
+["Continuer la séance", "Continue workout", "متابعة الحصة"],
+["« {0} » enregistrée par défaut", "“{0}” saved as default", "تم حفظ «{0}» كحصة افتراضية"],
+["Revenir à la séance d'origine ? Ta version perso sera effacée.", "Go back to the original workout? Your custom version will be deleted.", "العودة إلى الحصة الأصلية؟ ستُحذف نسختك المخصصة."]
 ].forEach(([fr, en, ar]) => { window.I18N.en[fr] ??= en; window.I18N.ar[fr] ??= ar; });

@@ -167,7 +167,7 @@ window.COACH_PERSO = ctx => {
   }
 
   // ---------- Charges conseillées (mêmes règles que le remplissage d'une séance) ----------
-  const charge = (id, cible) => { const e = ctx.mkEx(id, cible), l = e.sets.filter(x => !x.t), kg = Math.max(0, ...l.map(x => +x.kg || 0)); return {...e, l, kg, txt: LRI(W(ctx.fromU(kg)))}; };
+  const charge = (id, cible, o) => { const e = ctx.mkEx(id, cible, o), l = e.sets.filter(x => !x.t), kg = Math.max(0, ...l.map(x => +x.kg || 0)); return {...e, l, kg, txt: LRI(W(ctx.fromU(kg)))}; };
   const cibleDe = (id, H) => { const l = [...(ctx.next()?.items || []), ...S.programmes.flatMap(p => p.exos), ...SPLITS.filter(s => s.id === S.prefs.split).flatMap(s => Object.keys(s.seances).flatMap(n => ctx.splitItems(s, n)))]; const c = l.find(x => x[0] === id)?.[1]; if (c) return c;
     // Exercice hors programme : on garde les séries et la fourchette de reps de la dernière fois.
     const h = histOf(id).find(x => !x.dl); if (!h) return H.cible(id, 0, prof()); const n = h.sets.filter(x => !x.t).length || h.sets.length, b = [[6, 8], [8, 10], [10, 12], [12, 15], [15, 20]].find(y => y[1] >= h.reps); return n + "×" + (b && h.reps >= 5 ? b.join("–") : h.reps); };
@@ -185,7 +185,7 @@ window.COACH_PERSO = ctx => {
   }
   function chargesSeance() {
     const nx = ctx.next(); if (!nx) return {t: [T("De quel exercice veux-tu connaître la charge ? Écris par exemple « quelle charge au développé couché ».")]};
-    return {t: [F("Charges conseillées pour ta prochaine séance ({0}) :", T(nx.nom))], steps: nx.items.map(([id, c]) => { const e = charge(id, c), h = histOf(id).length, r = e.l[0]?.reps || String(c).split("×")[1]; return F("{0} : {1}", name(id), !h ? LRI(c) + ", " + T("charge à trouver") : LRI(e.l.length + "×" + r + (e.kg ? " × " + W(ctx.fromU(e.kg)) : ""))) + (e.prog ? " " + T("↑ on augmente") : e.down ? " " + T("↓ on allège") : ""); }), end: T("Ces charges sont déjà remplies quand tu démarres la séance."), chips: [T("Montre ma prochaine séance"), T("Analyse mes progrès")]};
+    return {t: [F("Charges conseillées pour ta prochaine séance ({0}) :", T(nx.nom))], steps: nx.items.map(([id, c], i) => { const e = charge(id, c, nx.opts?.[i]), h = histOf(id).length, r = e.l[0]?.reps || String(c).split("×")[1]; return F("{0} : {1}", name(id), !h ? LRI(c) + ", " + T("charge à trouver") : LRI(e.l.length + "×" + r + (e.kg ? " × " + W(ctx.fromU(e.kg)) : ""))) + (e.prog ? " " + T("↑ on augmente") : e.down ? " " + T("↓ on allège") : ""); }), end: T("Ces charges sont déjà remplies quand tu démarres la séance."), chips: [T("Montre ma prochaine séance"), T("Analyse mes progrès")]};
   }
 
   // ---------- Volume par muscle ----------

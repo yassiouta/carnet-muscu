@@ -212,7 +212,8 @@ async function avap() {
 const code = id => { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64 = s => new TextDecoder("utf-8", {fatal: true}).decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)));
-const pack = ([id, c, o]) => { const e = BY[id], k = e?.perso ? ["=" + e.n, e.p[0], e.q, e.m] : code(id); return o && Object.keys(o).length ? [k, c, o] : [k, c]; };
+const pack = ([id, c, op]) => { const {s, ...o} = op || {}; // s : charges de la personne, jamais partagées
+  const e = BY[id], k = e?.perso ? ["=" + e.n, e.p[0], e.q, e.m] : code(id); return o && Object.keys(o).length ? [k, c, o] : [k, c]; };
 const lien = (titre, l, qui) => (STANDALONE ? location.origin + location.pathname : "https://yassiouta.github.io/carnet-muscu/") + "#p=" + b64(JSON.stringify([1, titre, qui ? sp().pseudo || "" : "", l.map(([n, it]) => [n, it.filter(x => BY[x[0]]).map(pack)])]));
 const clean = (s, n) => typeof s === "string" ? s.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n) : "";
 // Le lien vient de quelqu'un d'autre : tout est vérifié, et ce qui est inconnu est ignoré.
