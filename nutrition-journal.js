@@ -4,6 +4,7 @@
 // S.nutri contient trois sortes de fiches :
 //   {id: "j-2026-12-22", t: "j", d, e: [entrées], eau: ml}   un jour
 //   {id, t: "a", n, v, u, code, src}                          un aliment perso (src "moi") ou scanné (src "off"), v pour 100 g
+//   (les fiches t: "s" et "sp" sont les compléments et leurs prises : complements.js)
 //   {id, t: "r", n, parts, i: [entrées], note}                un repas ou une recette perso
 // Une entrée : {i, r, k, n, q, u, b}. r : repas, k : clé de l'aliment, n : nom de secours, q : quantité,
 // u : "g" (b pour 100 g) ou "p" (b pour 1 portion), b : [kcal, protéines, glucides, lipides, fibres].
@@ -11,7 +12,7 @@
 //
 // Les produits Open Food Facts (licence ODbL) restent à part de notre base d'aliments : ils sont demandés un par un
 // et gardés seulement sur le téléphone, avec leur source. Ne pas les fusionner dans nutrition-aliments.js.
-window.NUTRITION_JOURNAL = ({$, S, T, F, LANG, LOC, esc, uid, today, parseDay, fmtNum, prof, put, del, current, openSheet, closeSheet, toast, nut, besoins, nutRefresh, L3, ALI, PLAT, REPAS, nbRepas, slotNom, portions, menuDe, jourPlus, kc, gr, mbar, mleg, appelInfos}) => {
+window.NUTRITION_JOURNAL = ({$, S, T, F, LANG, LOC, esc, uid, today, parseDay, fmtNum, prof, put, del, current, openSheet, closeSheet, toast, nut, besoins, nutRefresh, L3, ALI, PLAT, REPAS, nbRepas, slotNom, portions, menuDe, jourPlus, kc, gr, mbar, mleg, appelInfos, comp}) => {
 const IL = {fr: 1, en: 2, ar: 3}[LANG] || 1;
 const REP = [["m", "Petit-déjeuner"], ["d", "Déjeuner"], ["s", "Dîner"], ["c", "Collations"]], REPN = Object.fromEntries(REP);
 const nb = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
@@ -73,6 +74,7 @@ function vue() {
       <div class="ngrille">${barre("Protéines", m[1], b?.prot, "#ff4b2b")}${barre("Glucides", m[2], b?.glu, "#e0a020")}${barre("Lipides", m[3], b?.lip, "#3f86c9")}${barre("Fibres", m[4], b?.fib || 25, "#1fa463")}</div></div>
     <div class="card neau"><div class="row" style="justify-content:space-between"><h3>${T("Eau")}</h3><b><bdi>${litres(j.eau || 0)}${wb ? " / " + litres(wb) : ""}</bdi></b></div><div class="nprog"><i style="width:${Math.min(100, (j.eau || 0) / (wb || 2000) * 100)}%;background:#3f9fd9"></i></div>
       <div class="row" style="margin-top:10px"><button class="btn sm ghost" data-nu="j-eau" data-v="250"><bdi>+ 250 ml</bdi></button><button class="btn sm ghost" data-nu="j-eau" data-v="500"><bdi>+ 500 ml</bdi></button><button class="btn sm ghost" data-nu="j-eau" data-v="-250" ${j.eau ? "" : "disabled"}><bdi>− 250 ml</bdi></button></div></div>
+    ${comp(d)}
     ${REP.map(([r, nom]) => { const l = j.e.filter(e => e.r === r), s = somme(l), pv = l.length ? [] : prevus(d, r), y = l.length ? [] : jour(hier).e.filter(e => e.r === r);
       return `<div class="card nrepas"><div class="row" style="justify-content:space-between"><h3>${T(nom)}</h3>${l.length ? `<span class="mute small">${kc(s[0])} · ${F("{0} g de protéines", Math.round(s[1]))}</span>` : ""}</div>
        ${l.map(e => { const v = total(e); return `<button class="nlig" data-nu="j-edit" data-id="${e.i}"><span><b>${esc(nomDe(e))}</b><br><span class="mute small"><bdi>${e.u === "g" ? gr(e.q) : pt(e.q)}</bdi> · ${F("P {0} · G {1} · L {2}", Math.round(v[1]), Math.round(v[2]), Math.round(v[3]))}</span></span><b>${kc(v[0])}</b></button>`; }).join("")}
@@ -322,5 +324,9 @@ document.addEventListener("submit", ev => {
   ev.preventDefault(); f();
 });
 
-return {vue, clic, mange, eauBut, eauDe, boire};
+// Entrées créées par le suivi des compléments (whey) : même i que la prise.
+function ajouter(d, k, q, i, r) { const a = aliment(k), j = jour(d); if (!a) return; j.e.push({i, r, k, n: a.n, q, u: "g", b: [...a.v]}); garder(j); }
+function retirer(d, i) { const j = jour(d); if (!j.e.some(e => e.i === i)) return; j.e = j.e.filter(e => e.i !== i); garder(j); }
+
+return {vue, clic, mange, eauBut, eauDe, boire, ajouter, retirer};
 };

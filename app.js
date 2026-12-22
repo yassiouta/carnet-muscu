@@ -1110,6 +1110,7 @@ const EN = window.ENTRAINEMENT({$, S, T, F, W, UL, UN, KG, UT, esc, uid, today, 
 // ---------- Nutrition (nutrition.js) ----------
 const NUT = window.NUTRITION({$, S, T, F, W, UN, LANG, LOC, OBJ, esc, uid, today, parseDay, fmtNum, fromU, roundU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, toast});
 views.nutrition = NUT.view;
+views.complements = NUT.complements;
 
 // ---------- Bibliothèque d'exercices (biblio.js) ----------
 const BI = window.BIBLIOTHEQUE({S, T, F, LANG, esc, name, ph, okEx, prof, rang, simIds, BY, EX: () => EX, GRP, TECH, FR, MUS, EQ, LVL, CAT, WU});

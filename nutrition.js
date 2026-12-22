@@ -280,7 +280,8 @@ function infosSheet() {
 }
 
 const nutRefresh = () => { saveLocal(); const y = scrollY; render(); scrollTo(0, y); };
-const JR = window.NUTRITION_JOURNAL({$, S, T, F, LANG, LOC, esc, uid, today, parseDay, fmtNum, prof, put, del, current, openSheet, closeSheet, toast, nut, besoins, nutRefresh, L3, ALI, PLAT, REPAS, nbRepas, slotNom, portions, menuDe, jourPlus, kc, gr, mbar, mleg, appelInfos});
+const JR = window.NUTRITION_JOURNAL({$, S, T, F, LANG, LOC, esc, uid, today, parseDay, fmtNum, prof, put, del, current, openSheet, closeSheet, toast, nut, besoins, nutRefresh, L3, ALI, PLAT, REPAS, nbRepas, slotNom, portions, menuDe, jourPlus, kc, gr, mbar, mleg, appelInfos, comp: d => COMP.carte(d)});
+const COMP = window.COMPLEMENTS({$, S, T, F, LOC, esc, uid, today, parseDay, prof, put, del, openSheet, closeSheet, toast, besoins, nutRefresh, L3, jourPlus, journal: () => JR});
 document.addEventListener("click", ev => {
   const t = ev.target.closest("[data-nu]"); if (!t) return;
   const d = t.dataset, n = nut(), i = d.i === undefined || d.i === "" ? undefined : +d.i;
@@ -338,5 +339,5 @@ function idees(t, o) {
   return r.map(p => { const k = ids.indexOf(p.id), x = k >= 0 ? portions(ids, slots, b?.kcal)[k] : portion(p, part ? facteur(p.id, part, b) : 1); return {id: p.id, nom: L3(p.n), kcal: Math.round(x.kcal / 10) * 10, prot: x.prot, min: p.min}; });
 }
 // L'eau est notée ici ou dans Récupération : un seul compteur, dans le journal.
-return {view: vNutrition, home: nutHome, eau: {get: JR.eauDe, but: d => JR.eauBut(besoins(), d), add: JR.boire}, coach: {besoins, mange: () => JR.mange(today()), idees}};
+return {view: vNutrition, home: nutHome, eau: {get: JR.eauDe, but: d => JR.eauBut(besoins(), d), add: JR.boire}, coach: {besoins, mange: () => JR.mange(today()), idees}, complements: COMP.vue};
 };
