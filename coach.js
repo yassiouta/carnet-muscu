@@ -232,9 +232,54 @@ const stem = w => /^[؀-ۿ]/.test(w) ? (w.length > 4 ? w.replace(/^(وال|با�
 const words = s => base(s).replace(/[^a-z0-9؀-ۿ#@!%|]+/g, " ").trim().split(" ").filter(Boolean).map(stem).filter(w => !DROP.has(w));
 const lev = (a, b, max) => { if (Math.abs(a.length - b.length) > max) return 9; let p = Array.from({length: b.length + 1}, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
 
+for (const [fr, en, ar] of [...TR, ...QA.map(q => q.slice(2))]) { window.I18N.en[fr] ??= en; window.I18N.ar[fr] ??= ar; }
+
+// ---------- Langues ajoutées (langues/) ----------
+// Prépare la phrase avant l'analyse. Un nom d'exercice cité en entier devient un mot de passage (jeton) : sa virgule ou
+// ses parenthèses ne coupent plus la phrase. Le coach lit le français, l'anglais et l'arabe ; dans une autre langue, la phrase
+// est ensuite ramenée au français : suggestions du coach (traduction inverse), noms d'exercices, vocabulaire de langues/coach-xx.js.
+function lecteur(ctx, jeton) {
+  const lu = ["fr", "en", "ar"].includes(ctx.LANG), mots = lu ? x => x : versFrancais(ctx, jeton), tr = ctx.LANG === "fr" ? null : window.I18N[ctx.LANG];
+  const plat = s => base(s).replace(/[^a-z0-9{}\u0080-\uffff]+/g, " ").trim(), noms = new Map(ctx.EX.map((e, i) => [plat(ctx.name(e.id)), jeton(i)]));
+  const longs = ctx.EX.map((e, i) => [base(ctx.name(e.id)), jeton(i)]).filter(x => /[,(/]/.test(x[0])).sort((a, b) => b[0].length - a[0].length);
+  const cites = s => { let b = base(s), ok = false; for (const [n, j] of longs) { const i = b.indexOf(n); if (i >= 0 && !/[a-z0-9]/.test(b[i - 1] || " ") && !/[a-z0-9]/.test(b[i + n.length] || " ")) { b = b.slice(0, i) + " " + j + " " + b.slice(i + n.length); ok = true; } } return ok ? b : s; };
+  // Suggestions du coach dans la langue choisie → phrase française, avec son {0}.
+  const inv = new Map(), mod = [];
+  for (const fr of [...TR.map(x => x[0]), ...(window.COACH_PHRASES || [])]) { const s = tr ? tr[fr] : fr; if (!s || s.length > 60) continue; if (!s.includes("{")) inv.set(plat(s), fr); else if (s.replace(/\{\d\}/g, "").trim().length > 4 && !s.includes("{1}")) mod.push([...s.split("{0}").map(x => base(x).trim()), fr]); }
+  return texte => {
+    if (!lu && inv.has(plat(texte))) return inv.get(plat(texte));
+    const b = base(texte).trim();
+    for (const [a, z, fr] of mod) if (b.length > a.length + z.length && b.startsWith(a) && b.endsWith(z)) { const x = b.slice(a.length, b.length - z.length), j = noms.get(plat(x)); if (j || !lu) return (lu ? a + " {0} " + z : fr).replace("{0}", j || mots(cites(x))); }
+    return mots(cites(texte));
+  };
+}
+function versFrancais(ctx, jeton) {
+  const D = window.COACH_MOTS || {}, rac = D.racine || stem;
+  const vides = new Map((D.vides || "").split(/\s+/).filter(Boolean).map(x => { const [a, b] = x.split("="); return [a, b || ""]; }));
+  const dic = new Map(), voc = new Set(), fautes = new Set(); let max = 1;
+  const cle = s => base(s).replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(w => w && !vides.has(w)).map(rac);
+  const add = (s, fr, mot) => { const w = cle(s), k = w.join(" "); if (!w.length || dic.has(k)) return; dic.set(k, fr); max = Math.max(max, w.length); w.forEach(x => { voc.add(x); if (mot && x.length >= 5) fautes.add(x); }); };
+  for (const l of (D.mots || "").split("\n")) { const [a, b] = l.split(" = "); if (b) a.split("|").forEach(x => add(x, b, true)); }
+  ctx.EX.forEach((e, i) => { const n = ctx.nomLoc(e.id); if (n) [n, n.replace(/\([^)]*\)/g, " ")].forEach(x => add(x, jeton(i))); });
+  const fix = w => { if (w.length < 5 || voc.has(w) || /\d|^zq/.test(w)) return w; const mx = w.length >= 8 ? 2 : 1; let best = w, bd = mx + 1; for (const v of fautes) { if (v[0] !== w[0]) continue; const d = lev(w, v, mx); if (d < bd) { bd = d; best = v; } } return best; };
+  return texte => {
+    // Une expression ne passe pas par-dessus une ponctuation ; les petits mots entre deux mots reconnus sont ignorés.
+    return (base(texte).match(/[a-z0-9]+|[^a-z0-9]+/g) || []).reduce((l, x) => { if (/[a-z0-9]/.test(x)) l.at(-1).push(x); else if (x.trim()) l.push(x, []); return l; }, [[]]).map(seg => {
+      if (typeof seg === "string") return seg;
+      const w = seg.map(x => fix(rac(x))), out = [];
+      for (let i = 0; i < seg.length;) {
+        if (vides.has(seg[i])) { out.push(vides.get(seg[i++])); continue; }
+        let hit = null, fin = i;
+        for (let j = i, k = []; j < seg.length && k.length < max; j++) { if (vides.has(seg[j])) continue; k.push(w[j]); const v = dic.get(k.join(" ")); if (v != null) { hit = v; fin = j + 1; } }
+        if (hit == null) out.push(seg[i++]); else { out.push(hit); i = fin; }
+      }
+      return out.join(" ");
+    }).join(" ");
+  };
+}
+
 window.COACH = function (ctx) {
   const {BY, EX, T, F, name, okEx, cands, prof, GRP, TECH, MUS} = ctx;
-  for (const [fr, en, ar] of [...TR, ...QA.map(q => q.slice(2))]) { window.I18N.en[fr] ??= en; window.I18N.ar[fr] ??= ar; }
   // Lexique : phrase (mots normalisés) → {k: genre, v: valeur}. Les expressions ci-dessus passent avant les noms de la base.
   const LEX = new Map(), VOC = new Set(), WORDS = {};
   let maxLen = 1;
@@ -246,6 +291,9 @@ window.COACH = function (ctx) {
   for (const [k, v] of Object.entries(TG)) { v[5].split("|").forEach(a => add(a, {k: "mu", v: k})); }
   for (const id of Object.keys(ctx.FR)) if (BY[id]) [ctx.FR[id], ...ctx.FR[id].replace(/\([^)]*\)/g, " ").split(" / ")].forEach(a => { if (words(a).length > 1) add(a, {k: "id", v: id}); });
   for (const e of EX) add(e.n, {k: "id", v: e.id}, false);
+  // Noms dans la langue choisie, et mots de passage de lecteur().
+  const jeton = i => "zq" + [...String(i)].map(c => "bcdfghjklm"[c]).join(""), lire = lecteur(ctx, jeton);
+  EX.forEach((e, i) => { const n = ctx.nomLoc(e.id); add(jeton(i), {k: "id", v: e.id}, false); if (n && ctx.LANG === "fr") [n, n.replace(/\([^)]*\)/g, " ")].forEach(a => { if (words(a).length > 1) add(a, {k: "id", v: e.id}, false); }); });
   // Fautes de frappe : on ne corrige que vers les mots d'exercices et de muscles, et quelques mots clés (sinon « avoir » deviendrait « avoid »).
   const FIXV = new Set([...VOC, ..."seance ajoute enleve remplace entrainement echauffement proteine creatine".split(" ")]);
   for (const [k, v] of Object.entries(SW)) { WORDS[k] = new Set(); v.split("|").forEach(p => { const w = words(p); w.forEach(x => VOC.add(x)); if (w.length === 1) WORDS[k].add(w[0]); }); }
@@ -392,7 +440,7 @@ window.COACH = function (ctx) {
     return {t, draft: true, chips: [T("Une autre version"), T("Plus courte"), T(own.length && extra.length ? "Garde seulement mes exercices" : own.length ? "Complète la séance" : "Ajoute des abdos")]};
   }
   // Recherche libre dans toute la base : tous les mots doivent être dans le nom.
-  function search(u) { const w = words(u).filter(x => x.length > 2); if (!w.length || (w.length === 1 && w[0].length < 5)) return null; return EX.filter(e => e.c !== "stretching" && e.c !== "cardio").map(e => ({e, n: words((ctx.FR[e.id] || "") + " " + e.n)})).filter(x => w.every(y => x.n.includes(y))).sort((a, b) => a.n.length - b.n.length)[0]?.e.id || null; }
+  function search(u) { const w = words(u).filter(x => x.length > 2); if (!w.length || (w.length === 1 && w[0].length < 5)) return null; return EX.filter(e => e.c !== "stretching" && e.c !== "cardio").map(e => ({e, n: words((ctx.FR[e.id] || "") + " " + (ctx.nomLoc(e.id) || "") + " " + e.n)})).filter(x => w.every(y => x.n.includes(y))).sort((a, b) => a.n.length - b.n.length)[0]?.e.id || null; }
 
   // ---------- Modifier la séance en préparation ----------
   const inDraft = (x, d) => { const e = d.items.filter(i => x.ids.includes(i[0])); if (e.length) return e; const g = lab(x.ids[0]); return d.items.filter(i => g && lab(i[0]) === g); };
@@ -474,8 +522,8 @@ window.COACH = function (ctx) {
   }
   const START = () => ["Séance pecs et triceps", "Développé incliné, écarté poulie et dips", "Programme 4 jours prise de masse", "Adapte ma séance avec haltères", "Analyse mes progrès", "Quelles charges pour ma prochaine séance ?", "Que manger ce soir ?", "Combien de repos entre les séries ?"].map(T);
 
-  function reply(text, st) {
-    const P = parse(text); let has = P.ex.length || P.mu.length || P.se.length; const hard = P.is("hard"), noun = P.is("noun"), t = topic(P), d = st.draft, c0 = cons(P, null);
+  function reply(brut, st) {
+    const text = lire(brut), P = parse(text); let has = P.ex.length || P.mu.length || P.se.length; const hard = P.is("hard"), noun = P.is("noun"), t = topic(P), d = st.draft, c0 = cons(P, null);
     // Noms de la base qui ne sont pas dans le lexique (ex : « kettlebell swing »)
     if (noun || has || P.is("verb") || P.is("add")) P.unk = P.unk.filter(u => { const id = search(u); if (id) { P.ex.push({ids: [id], id, v: null}); has = 1; } return !id; });
     const w = P.set0, all = s => words(s).every(x => w.has(x));
@@ -535,6 +583,6 @@ window.COACH = function (ctx) {
     const found = w.size <= 5 && search([...w].join(" ")); if (found) return aboutEx([found], st);
     return {t: [T("Je n'ai pas compris, ou ce n'est pas de la musculation. Je m'occupe seulement de l'entraînement : préparer ta séance, la technique d'un exercice, les muscles, les splits, la récupération et la nutrition du sportif.")], chips: START(), off: true};
   }
-  return {reply, parse, start: START, cible: (id, i) => cible(id, i, prof()), minutes};
+  return {reply, parse, lire, start: START, cible: (id, i) => cible(id, i, prof()), minutes};
 };
 }

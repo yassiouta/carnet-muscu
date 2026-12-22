@@ -2,7 +2,7 @@
 // Données : nutrition-data.js (aliments, plats, conseils), nutrition-aliments.js, nutrition-i18n.js. Journal, recettes et code-barres : nutrition-journal.js.
 window.NUTRITION = ({$, S, T, F, W, UN, LANG, LOC, OBJ, esc, uid, today, parseDay, fmtNum, fromU, roundU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, toast}) => {
 const ALI = window.ALIMENTS, PLATS = window.PLATS, PLAT = Object.fromEntries(PLATS.map(p => [p.id, p]));
-const L3 = a => a[{fr: 0, en: 1, ar: 2}[LANG]] || a[0];
+const L3 = window.TRI;
 
 // ---- Réglages (dans prefs, donc inclus dans la sauvegarde) ----
 const SANS = {V: "Sans viande", P: "Sans poisson ni crustacés", L: "Sans lait", G: "Sans gluten", O: "Sans œufs", N: "Sans arachide ni fruits à coque", S: "Sans soja", T: "Sans sésame"};

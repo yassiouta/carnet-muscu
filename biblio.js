@@ -1,8 +1,8 @@
 // Bibliothèque d'exercices : famille de mouvement, matériel, difficulté, schéma des muscles,
 // variantes, alternatives, vidéo et filtres. Les textes sont dans biblio-data.js ; app.js fournit l'état (ctx).
 window.BIBLIOTHEQUE = ctx => {
-const {S, T, F, LANG, esc, name, ph, okEx, prof, rang, simIds, BY, EX, GRP, TECH, FR, MUS, EQ, LVL, CAT, WU} = ctx;
-const D = window.BIBLIO, LI = {fr: 0, en: 1, ar: 2}[LANG] ?? 0, L = t => t[LI];
+const {S, T, F, LANG, esc, name, nomLoc, ph, okEx, prof, rang, simIds, BY, EX, GRP, TECH, FR, MUS, EQ, LVL, CAT, WU} = ctx;
+const D = window.BIBLIO, L = window.TRI;
 
 // ---------- Famille ----------
 // Première règle qui correspond à l'identifiant ; l'ordre compte (du plus précis au plus général).
@@ -112,7 +112,8 @@ function alternatives(id, sauf) {
 const liste = ids => `<div class="list" style="margin:8px 0">${ids.map(y => `<button class="pick" data-open="${esc(y)}">${ph(y)}<span><b>${esc(name(y))}</b><br><span class="mute small">${esc(materiel(BY[y]).join(" · "))}${niveau(BY[y]) ? " · " + esc(T(LVL[niveau(BY[y])])) : ""}</span></span></button>`).join("")}</div>`;
 
 // ---------- Fiche ----------
-const videoUrl = e => "https://www.youtube.com/results?search_query=" + encodeURIComponent(LANG === "fr" && (FR[e.id] || e.perso) ? name(e.id) + " musculation technique" : e.n + (LANG === "fr" ? " exercice technique" : " exercise proper form"));
+const VIDEO = {fr: " musculation technique", es: " técnica gimnasio"}; // mots ajoutés au nom pour trouver des vidéos dans la langue
+const videoUrl = e => "https://www.youtube.com/results?search_query=" + encodeURIComponent((nomLoc(e.id) || e.perso) && VIDEO[LANG] ? name(e.id) + VIDEO[LANG] : e.n + " exercise proper form");
 const video = e => `<a class="btn ghost wide" data-video href="${esc(videoUrl(e))}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${T("Voir des vidéos de démonstration")}</a><p class="note" style="margin:6px 0 0">${T("Ouvre une recherche YouTube, avec internet. Le reste de la fiche marche hors ligne.")}</p>`;
 function resume(e) {
   const lignes = [["Matériel", materiel(e).join(", ")], ["Difficulté", niveau(e) ? T(LVL[niveau(e)]) : ""], ["Mouvement", [type(e.id) ? L(D.G[type(e.id)]) : "", e.m ? T(e.m === "compound" ? "Polyarticulaire" : "Isolation") : ""].filter(Boolean).join(" · ")]];
@@ -125,10 +126,10 @@ function technique(e, tr, bouton) {
   const t = TECH[e.id], f = fiche(e.id), g = !t && LANG !== "en" && f.st.length;
   const etapes = t ? ol(t.etapes.map(T)) : g ? ol(f.st.map(L)) : "", detail = tr ? ol(tr) : ol(e.i, `lang="en" dir="ltr"`) + bouton;
   const erreurs = t ? t.erreurs.map(T) : f.er.map(L);
-  return `<h3 class="bh">${T("Étapes")}</h3>${etapes || `<div id="instr">${detail}</div>`}
+  return `<h3 class="bh">${T("Étapes")}</h3>${etapes || `<div id="instr" data-id="${esc(e.id)}">${detail}</div>`}
     ${!etapes && LANG !== "en" && !tr && !bouton ? `<p class="note">${T("(texte d'origine en anglais)")}</p>` : ""}
     ${g ? `<p class="note">${T("Repères communs à ce type de mouvement.")}</p>` : ""}
-    ${etapes && e.i.length ? `<details class="card det"><summary>${T(LANG === "en" || tr ? "Instructions détaillées" : "Instructions détaillées (en anglais)")}</summary><div id="instr">${detail}</div></details>` : ""}
+    ${etapes && e.i.length ? `<details class="card det"><summary>${T(LANG === "en" || tr ? "Instructions détaillées" : "Instructions détaillées (en anglais)")}</summary><div id="instr" data-id="${esc(e.id)}">${detail}</div></details>` : ""}
     <h3 class="bh">${T("Respiration")}</h3><p class="card resp">${esc(L(D.B[f.b]))}</p>
     <h3 class="bh">${T("Erreurs fréquentes")}</h3>${ul(erreurs, "err")}
     <h3 class="bh">${T("Conseils")}</h3>${ul(f.ti.map(L), "ticks")}`;
@@ -142,14 +143,14 @@ function liens(e) {
 // ---------- Recherche et filtres ----------
 const plat = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/gi, "oe").toLowerCase();
 const PLAT = {};
-const cherche = (e, t) => { const s = PLAT[e.id] && !e.perso ? PLAT[e.id] : PLAT[e.id] = plat(e.n + " " + (FR[e.id] || "") + " " + (window.AR_NAMES?.[e.id] || "")); return plat(t).split(/\s+/).every(m => s.includes(m)); };
+const cherche = (e, t) => { const s = PLAT[e.id] && !e.perso ? PLAT[e.id] : PLAT[e.id] = plat(e.n + " " + (FR[e.id] || "") + " " + (nomLoc(e.id) || "") + " " + (window.AR_NAMES?.[e.id] || "")); return plat(t).split(/\s+/).every(m => s.includes(m)); };
 const barre = q => q === "barbell" || q === "e-z curl bar";
 const VIDE = {q: "", m: "", eq: "", cat: "", lvl: "", mv: "", n: 30};
 function filtered() {
   const l = S.lib, t = l.q.trim();
   return EX().filter(e => (l.cat === "warmup" ? WU.has(e.id) : !l.cat || e.c === l.cat) && (!l.m || e.p.includes(l.m)) && (!l.eq || e.q === l.eq || (l.eq === "barbell" && barre(e.q)))
     && (!l.lvl || niveau(e) === l.lvl) && (!l.mv || (l.mv === "compound" || l.mv === "isolation" ? e.m === l.mv : type(e.id) === l.mv)) && (!t || cherche(e, t)))
-    .sort((a, b) => rang(b) - rang(a) || a.n.localeCompare(b.n));
+    .sort((a, b) => rang(b) - rang(a) || name(a.id).localeCompare(name(b.id)));
 }
 const RAPIDE = [["machine", "Machine"], ["dumbbell", "Haltères"], ["barbell", "Barre"], ["body only", "Poids du corps"], ["cable", "Poulie"]];
 function filtres() {
@@ -167,5 +168,5 @@ function filtres() {
     <button class="btn ghost" data-libreset ${n || l.q ? "" : "disabled"}>${n ? F("Tout effacer ({0})", n) : T("Tout effacer")}</button></div>`;
 }
 const CHAMP = {libM: "m", libE: "eq", libL: "lvl", libV: "mv", libC: "cat"};
-return {fam, type, fiche, niveau, materiel, second, corps, resume, video, technique, liens, variantes, alternatives, filtered, filtres, cherche, VIDE, CHAMP};
+return {fam, type, fiche, niveau, materiel, second, corps, resume, video, technique, etapes: ol, liens, variantes, alternatives, filtered, filtres, cherche, VIDE, CHAMP};
 };
