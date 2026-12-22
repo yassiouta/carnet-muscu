@@ -327,5 +327,6 @@ document.addEventListener("submit", ev => {
   closeSheet(); nutRefresh();
 });
 
-return {view: vNutrition, home: nutHome};
+// L'eau est notée ici ou dans Récupération : un seul compteur, dans le journal.
+return {view: vNutrition, home: nutHome, eau: {get: JR.eauDe, but: d => JR.eauBut(besoins(), d), add: JR.boire}};
 };

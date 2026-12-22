@@ -55,6 +55,8 @@ const repasActuel = () => { const h = new Date().getHours(); return h < 11 ? "m"
 // ---- Écran ----
 const barre = (l, v, but, col) => `<div class="nobj"><div class="row" style="justify-content:space-between"><span>${T(l)}</span><b><bdi>${gr(v)}${but ? " / " + gr(but) : ""}</bdi></b></div><div class="nprog"><i style="width:${but ? Math.min(100, v / but * 100) : 0}%;background:${col}"></i></div></div>`;
 function eauBut(b, d) { return b ? b.eau + ((S.prefs.joursSem || []).includes((parseDay(d).getDay() + 6) % 7) ? 500 : 0) : 0; }
+function boire(d, ml) { const j = {...jour(d)}; j.eau = Math.max(0, Math.min(10000, (j.eau || 0) + ml)); garder(j); }
+const eauDe = d => jour(d).eau || 0;
 const litres = ml => F("{0} L", (ml / 1000).toLocaleString(LOC(), {maximumFractionDigits: 2}));
 function prevus(d, r) {
   const ids = menuDe(d); if (!ids) return [];
@@ -274,7 +276,7 @@ function clic(a, d, i) {
   switch (a) {
     case "jour": S.nutD = d.v; S.nutV = "journal"; nutRefresh(); return scrollTo(0, 0);
     case "plus": S.nutH = (S.nutH || 7) + 14; return nutRefresh();
-    case "eau": j.eau = Math.max(0, Math.min(10000, (j.eau || 0) + +d.v)); garder(j); return nutRefresh();
+    case "eau": boire(dateJ(), +d.v); return nutRefresh();
     case "ajout": CTX = {vers: "jour", r: d.r, q: ""}; return ajoutSheet();
     case "hier": j.e.push(...copie(jour(jourPlus(dateJ(), -1)).e.filter(e => e.r === d.r))); garder(j); return nutRefresh();
     case "prevu": { const p = prevus(dateJ(), d.r).find(x => x.id === d.id); return p && platVers(d.id, d.r, p.x); }
@@ -320,5 +322,5 @@ document.addEventListener("submit", ev => {
   ev.preventDefault(); f();
 });
 
-return {vue, clic, mange};
+return {vue, clic, mange, eauBut, eauDe, boire};
 };

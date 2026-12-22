@@ -280,6 +280,17 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 .pgthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:10px}.pgthumbs button{border:0;padding:0;background:none;border-radius:10px;overflow:hidden}.pgthumbs img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .pgbig{display:block;max-width:100%;max-height:55vh;margin:auto;border-radius:12px}.pghide{position:absolute;width:1px;height:1px;opacity:0}
 .pgchk label{display:flex;gap:12px;align-items:center;min-height:44px}.pgchk input{width:22px;height:22px;flex:none}
+/* récupération et bien-être */
+.beq{margin-top:14px}.be5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+.be5 button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:17px;padding:0}.be5 button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bec{border-inline-start:5px solid var(--line)}.bec.ok{border-inline-start-color:var(--ok)}.bec.moy{border-inline-start-color:#e0a020}.bec.bas{border-inline-start-color:var(--acc)}
+.bewarn{background:light-dark(#fdf1d6,#33280f);color:light-dark(#6a4700,#f0c465);border-radius:10px;padding:8px 12px;margin-top:8px}
+.beweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}.beweek div{border-radius:10px;padding:8px 1px;text-align:center;border:1.5px solid var(--line);min-height:58px}.beweek b,.beweek span{display:block}.beweek b{font-size:14px}.beweek span{font-size:11px;line-height:1.25;margin-top:3px}
+.beweek .s{background:var(--acc);border-color:var(--acc);color:#fff}.beweek .r,.beweek .a{background:light-dark(#e7f6ee,#12271c);border-color:var(--ok)}.beweek .p{border:1.5px dashed var(--acc)}.beweek .l{color:var(--mute)}.beweek .td{outline:2px solid var(--ink);outline-offset:1px}
+.berg{display:block}.berg input{width:100%;height:36px;accent-color:var(--acc)}
+.bemal{border-inline-start:5px solid #e0a020}.bemini{display:flex;align-items:flex-end;gap:3px;height:40px;margin:8px 0}.bemini i{flex:0 1 16px;background:#e0a020;border-radius:3px 3px 0 0}
+.bectl{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px}.bectl .btn{padding:0 6px}
+.beair{width:120px;height:120px;border-radius:50%;margin:24px auto;background:var(--acc);animation:beair 10s ease-in-out infinite}@keyframes beair{0%,100%{transform:scale(.6)}40%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.beair{animation:none}}
 </style>
 </head>
 <body>
@@ -316,6 +327,9 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 <script src="nutrition.js"></script>
 <script src="progres-i18n.js"></script>
 <script src="progres.js"></script>
+<script src="bienetre-data.js"></script>
+<script src="bienetre-i18n.js"></script>
+<script src="bienetre.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!r) { r = true; location.reload(); } }); }</script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage("warm")).catch(() => {}));</script>
