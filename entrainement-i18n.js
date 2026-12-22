@@ -121,7 +121,7 @@
 ["Dans Exercices, appuie sur « + Créer mon exercice » : nom, muscle, matériel, notes et photo si tu veux. Il se suit ensuite comme les autres.", "In Exercises, tap “+ Create my exercise”: name, muscle, equipment, notes and a photo if you like. It is then tracked like the others.", "في صفحة التمارين، اضغط على «+ إنشاء تمريني»: الاسم والعضلة والمعدات والملاحظات وصورة إن أردت. ثم تتابعه مثل بقية التمارين."],
 // Éditeur de séances
 ["Modifie tes séances sans les lancer", "Edit your workouts without starting them", "عدّل حصصك دون بدئها"],
-["Dans Séance ou sur l'Accueil, appuie sur « Modifier » à côté d'une séance. Change les exercices, les séries, les charges et les reps, puis « Enregistrer » : c'est ta séance par défaut. Elle se met ensuite à jour avec ce que tu fais à la salle.", "In Workout or on Home, tap “Edit” next to a workout. Change the exercises, sets, weights and reps, then tap “Save”: it becomes your default workout. It then updates with what you do at the gym.", "في الحصة أو في الرئيسية، اضغط «تعديل» بجانب الحصة. غيّر التمارين والمجموعات والأوزان والتكرارات ثم اضغط «حفظ»: تصبح حصتك الافتراضية. وبعدها تتحدّث بما تنجزه في الصالة."],
+["Dans Séance ou sur l'Accueil, appuie sur « Modifier » à côté d'une séance. Change les exercices, les séries, les charges et les reps, puis « Enregistrer » : c'est ta séance par défaut. Elle se met ensuite à jour avec ce que tu fais à la salle. Tu peux aussi supprimer une séance de ton split, ou en ajouter une avec « + Ajouter une séance » et la nommer comme tu veux.", "In Workout or on Home, tap “Edit” next to a workout. Change the exercises, sets, weights and reps, then tap “Save”: it becomes your default workout. It then updates with what you do at the gym. You can also remove a workout from your split, or add one with “+ Add a workout” and name it as you like.", "في الحصة أو في الرئيسية، اضغط «تعديل» بجانب الحصة. غيّر التمارين والمجموعات والأوزان والتكرارات ثم اضغط «حفظ»: تصبح حصتك الافتراضية. وبعدها تتحدّث بما تنجزه في الصالة. يمكنك أيضًا حذف حصة من تقسيمك أو إضافة حصة بزر «+ إضافة حصة» وتسميتها كما تريد."],
 ["Tes changements deviennent ta séance par défaut, avec tes charges et tes répétitions. Pas besoin de la démarrer.", "Your changes become your default workout, with your weights and reps. No need to start it.", "تصبح تغييراتك حصتك الافتراضية بأوزانك وتكراراتك. لا حاجة إلى بدئها."],
 ["Objectif de reps", "Target reps", "التكرارات المستهدفة"],
 ["auto", "auto", "تلقائي"],
@@ -132,5 +132,18 @@
 ["Enregistrer mes changements et quitter", "Save my changes and exit", "حفظ تغييراتي والخروج"],
 ["Continuer la séance", "Continue workout", "متابعة الحصة"],
 ["« {0} » enregistrée par défaut", "“{0}” saved as default", "تم حفظ «{0}» كحصة افتراضية"],
-["Revenir à la séance d'origine ? Ta version perso sera effacée.", "Go back to the original workout? Your custom version will be deleted.", "العودة إلى الحصة الأصلية؟ ستُحذف نسختك المخصصة."]
+["Revenir à la séance d'origine ? Ta version perso sera effacée.", "Go back to the original workout? Your custom version will be deleted.", "العودة إلى الحصة الأصلية؟ ستُحذف نسختك المخصصة."],
+["Ajouter une séance", "Add a workout", "إضافة حصة"],
+["+ Ajouter une séance", "+ Add a workout", "+ إضافة حصة"],
+["Donne-lui le nom que tu veux et choisis ses exercices. Elle rejoint ton split après les autres séances.", "Give it any name you like and pick its exercises. It joins your split after the other workouts.", "أعطها الاسم الذي تريده واختر تمارينها. ستنضم إلى تقسيمك بعد الحصص الأخرى."],
+["Ou remets une séance supprimée :", "Or bring back a removed workout:", "أو أعد حصة محذوفة:"],
+["Supprimer la séance", "Remove workout", "حذف الحصة"],
+["Donne un nom à ta séance", "Give your workout a name", "أدخل اسمًا لحصتك"],
+["Ce nom est déjà pris", "This name is already taken", "هذا الاسم مستخدم"],
+["« {0} » ajoutée à ton split", "“{0}” added to your split", "تمت إضافة «{0}» إلى تقسيمك"],
+["Garde au moins une séance dans ton split", "Keep at least one workout in your split", "أبقِ حصة واحدة على الأقل في تقسيمك"],
+["Supprimer « {0} » de ton split ? Ton historique est gardé, et tu pourras remettre la séance.", "Remove “{0}” from your split? Your history is kept, and you can bring the workout back.", "حذف «{0}» من تقسيمك؟ يبقى سجلك محفوظًا ويمكنك إعادة الحصة لاحقًا."],
+["Séance supprimée", "Workout removed", "تم حذف الحصة"],
+["Tu as {0} jours d'entraînement par semaine pour {1} séances : elles s'enchaînent d'une semaine à l'autre.", "You have {0} training days a week for {1} workouts: they carry over from one week to the next.", "لديك {0} أيام تدريب في الأسبوع مقابل {1} حصص: تتتابع من أسبوع إلى آخر."],
+["Changer mes jours", "Change my days", "تغيير أيامي"]
 ].forEach(([fr, en, ar]) => { window.I18N.en[fr] ??= en; window.I18N.ar[fr] ??= ar; });
