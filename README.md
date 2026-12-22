@@ -7,3 +7,5 @@ Photos et exercices : [free-exercise-db](https://github.com/yuhonas/free-exercis
 Produits de marque et codes-barres : [Open Food Facts](https://world.openfoodfacts.org/) (licence ODbL). C'est la seule partie de la nutrition qui demande internet : chaque produit est lu à la demande et gardé sur le téléphone. Ne pas recopier ces données dans nutrition-aliments.js, sinon la licence s'étend à toute la base. Lecture des codes-barres : voir lib/LICENCES.txt.
 
 Valeurs nutritionnelles : [USDA FoodData Central](https://fdc.nal.usda.gov/) (domaine public).
+
+Profil sportif, partage et confidentialité dans `partage.js` : aucun serveur, une image ou un lien est préparé sur le téléphone puis envoyé par la personne. Un lien de programme (`#p=…`) ne contient ni charges ni données personnelles, sauf le pseudo si la personne le laisse coché. Le poids, les mensurations et les photos du corps sont désactivés par défaut.
