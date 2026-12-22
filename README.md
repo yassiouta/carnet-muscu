@@ -23,4 +23,5 @@ Ajouter une langue, par exemple l'allemand (`de`) :
 1. `node outils/langues.js de --liste` écrit dans `outils/a-traduire-de.json` tous les textes, noms d'exercices et étapes à traduire.
 2. Créer `langues/de.js` (`window.I18N.de`), `langues/exercices-de.js` (`window.EX_NOMS`, `window.EX_ETAPES`) et `langues/coach-de.js` (`window.COACH_MOTS`), sur le modèle des fichiers espagnols. Le vocabulaire du coach ne lit que l'alphabet latin : le japonais et le chinois, écrits sans espaces, demanderont une adaptation de `versFrancais` dans `coach.js`.
 3. Ajouter une ligne dans `langues/langues.js`, et les trois fichiers dans `CORE` de `sw.js` (changer aussi `V`).
-4. `node outils/langues.js de` doit finir sans rien signaler. Lancer cette commande aussi pour `es` après chaque nouveau texte dans l'app.
+4. Instructions détaillées : traduire `outils/instructions/en.txt` ligne à ligne dans `outils/instructions/de.txt`, puis `node outils/instructions.js de` écrit `langues/instructions-de.json`. Mettre `instructions: true` sur la ligne de `langues/langues.js`. Ce fichier (environ 400 Ko) est lu après le démarrage et gardé hors ligne pour la langue choisie seulement, il ne va donc pas dans `CORE`.
+5. `node outils/langues.js de` doit finir sans rien signaler. Lancer cette commande aussi pour `es` après chaque nouveau texte dans l'app.

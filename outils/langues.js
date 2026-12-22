@@ -17,6 +17,8 @@ for (const k of [...Object.keys(w.EX_NOMS || {}), ...Object.keys(etapes)]) if (!
 // Exercices sans étapes communes à une famille : la liste est celle des étapes françaises.
 const ref = textes("fr").w.EX_ETAPES;
 for (const [id, l] of Object.entries(ref)) if (!etapes[id]) manque.etapes[id] = EX.find(e => e.id === id).i; else if (!fr && etapes[id].length !== l.length) soucis.push(`Nombre d'étapes différent : ${id}`);
+const ins = require("./instructions.js"), r = ins.controle(langue);
+soucis.push(...r.soucis); if (!r.soucis.length && (!fs.existsSync(ins.fichier(langue)) || fs.readFileSync(ins.fichier(langue), "utf8") !== r.sortie)) soucis.push(`Fichier à refaire : node outils/instructions.js ${langue}`);
 const n = Object.fromEntries(Object.entries(manque).map(([k, o]) => [k, Object.keys(o).length]));
 console.log(`${langue} : ${dico ? src.size - n.textes + "/" + src.size + " textes, " : ""}${EX.length - n.exercices}/${EX.length} noms d'exercices, ${Object.keys(ref).length - n.etapes}/${Object.keys(ref).length} exercices avec étapes à part.`);
 soucis.forEach(s => console.log("- " + s));

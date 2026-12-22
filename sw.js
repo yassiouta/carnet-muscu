@@ -5,6 +5,8 @@ const V = "cm-202612222300", CORE = ["./", "index.html", "app.js", "content.js",
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== "cm-img").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("message", e => { if (e.data === "warm") e.waitUntil(caches.open("cm-img").then(async c => { for (const u of IMGS) if (!(await c.match(u))) await c.add(u).catch(() => {}); })); });
+// Fichier de la langue choisie, trop gros pour être gardé dans toutes les langues.
+self.addEventListener("message", e => { const u = e.data?.garder; if (u) e.waitUntil(caches.open(V).then(async c => { if (!(await c.match(u))) await c.add(u).catch(() => {}); })); });
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin) return;
   if (u.pathname.includes("/img/")) { e.respondWith(caches.open("cm-img").then(async c => (await c.match(e.request)) || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }))); return; }

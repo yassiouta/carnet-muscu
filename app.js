@@ -473,9 +473,16 @@ function libRefresh() { const keep = document.activeElement?.id; $("#app").inner
 // ---- Fiche exercice ----
 function openSheet(html) { $("#sheetIn").innerHTML = `<button class="close" data-close aria-label="${T("Fermer")}">×</button>` + html; $("#sheet").hidden = false; hydrate($("#sheetIn")); document.body.style.overflow = "hidden"; $("#sheetIn").scrollTop = 0; }
 function closeSheet() { $("#sheet").hidden = true; $("#sheetIn").innerHTML = ""; document.body.style.overflow = ""; }
+// Instructions détaillées traduites : gros fichier, lu après le démarrage. En attendant, ou s'il manque, la fiche montre l'anglais.
+let INSTR = null, instrEnCours = null;
+function chargerInstr() {
+  if (INSTR || !LANGUES[LANG].instructions) return Promise.resolve();
+  return instrEnCours ??= fetch(`langues/instructions-${LANG}.json`).then(r => r.ok ? r.json() : Promise.reject()).then(j => { INSTR = j; }).catch(() => {}).finally(() => { instrEnCours = null; });
+}
+const instrDe = id => window.EX_ETAPES?.[id] || INSTR?.e[id]?.map(l => l.map(n => INSTR.p[n]).join(" "));
 function exSheet(id) {
   const e = BY[id]; if (!e) return;
-  const h = histOf(id), tr = LANG === "en" ? null : window.EX_ETAPES?.[id] || store.get(LANG === "fr" ? "trad:" + id : "trad:" + LANG + ":" + id, null);
+  const h = histOf(id), tr = LANG === "en" ? null : instrDe(id) || store.get(LANG === "fr" ? "trad:" + id : "trad:" + LANG + ":" + id, null);
   const best = h.length ? Math.max(...h.map(x => x.rm)) : 0;
   openSheet(`<h2 class="ttl">${esc(name(id))}</h2>${name(id) !== e.n ? `<p class="mute small" dir="ltr" style="text-align:start">${esc(e.n)}</p>` : ""}
    <div class="ph anim" data-ex="${esc(id)}" style="margin:12px 0"></div>
@@ -486,6 +493,10 @@ function exSheet(id) {
    ${BI.resume(e)}${BI.corps(e)}
    ${BI.technique(e, tr, LANG === "en" || STANDALONE ? "" : `<button class="btn sm ghost" data-trad="${esc(id)}">${T("Traduire en français")}</button> <span class="note" id="tradMsg">${T("(texte d'origine en anglais)")}</span>`)}
    ${BI.liens(e)}`);
+  if (!tr) chargerInstr().then(() => {
+    const l = instrDe(id), box = $("#sheetIn #instr"); if (!l || !box || box.dataset.id !== id) return;
+    box.innerHTML = BI.etapes(l); const s = box.closest("details")?.querySelector("summary"); if (s) s.textContent = T("Instructions détaillées");
+  });
 }
 async function traduire(id) {
   const msg = $("#tradMsg"); if (msg) msg.textContent = T("Traduction en cours…");
@@ -1139,7 +1150,7 @@ fetch("exercises.json").then(r => r.json()).then(list => {
   const boot = d => { if (d?.active && !S.active) { S.active = d.active; saveActive(); } autoFinish();
     // Première ouverture : questionnaire de départ (jamais imposé à quelqu'un qui a déjà des données).
     if (!S.prefs.onboarded && !S.seances.length && !S.profil.length && !S.programmes.length && !S.active && !location.hash) history.replaceState(null, "", "#depart");
-    render(); PA.ouvrir(); setInterval(autoFinish, 60000); };
+    render(); PA.ouvrir(); setInterval(autoFinish, 60000); setTimeout(chargerInstr, 1500); };
   window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
   setSync(T("Enregistré sur cet appareil"));
   initDb();

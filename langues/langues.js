@@ -3,10 +3,11 @@
 //   nom : dans les paramètres. court : dans la barre du haut. loc : format des dates et des nombres.
 //   en : nom anglais de la langue. dir : "rtl" pour une écriture de droite à gauche.
 //   fichiers : à charger dans l'ordre. Sans « exercices-… », les noms d'exercices restent en anglais (choix fait pour l'arabe).
+//   instructions : true si « instructions-….json » existe (instructions détaillées, lues après le démarrage).
 window.LANGUES = {
   en: {nom: "English", court: "EN", loc: "en-GB", en: "English", fichiers: []},
-  fr: {nom: "Français", court: "FR", loc: "fr-FR", en: "French", fichiers: ["exercices-fr"]},
-  es: {nom: "Español", court: "ES", loc: "es-ES", en: "Spanish", fichiers: ["es", "exercices-es", "coach-es"]},
+  fr: {nom: "Français", court: "FR", loc: "fr-FR", en: "French", fichiers: ["exercices-fr"], instructions: true},
+  es: {nom: "Español", court: "ES", loc: "es-ES", en: "Spanish", fichiers: ["es", "exercices-es", "coach-es"], instructions: true},
   ar: {nom: "العربية", court: "عربي", loc: "ar-u-nu-latn", en: "Modern Standard Arabic", dir: "rtl", fichiers: []}
 };
 window.LANGUE = (() => { try { const l = JSON.parse(localStorage.getItem("cm:prefs") || "{}").lang; return Object.hasOwn(window.LANGUES, l) ? l : "fr"; } catch { return "fr"; } })();
