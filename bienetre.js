@@ -8,7 +8,6 @@
 //   {id, t: "m", d, r, s}                                                            une routine faite (r : clé, s : secondes)
 window.BIENETRE = ctx => {
 const {$, S, T, F, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, ph, BY, EVITER, rerenderWo, weekStart, icsFile, beep, unlockAudio, eau, dlOn, eviterZone} = ctx;
-const IL = {fr: 1, en: 2, ar: 3}[LANG] || 1;
 const MVT = window.BIENETRE_MVT, ROUT = window.BIENETRE_ROUTINES, RT = Object.fromEntries(ROUT.map(r => [r[0], r]));
 const keepY = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 const refresh = () => keepY(render);
@@ -203,7 +202,7 @@ function routSheet(k) {
   const r = RT[k];
   openSheet(`<h2 class="ttl">${T(r[2])}</h2><p class="mute">${T(r[3])} · ${F("{0} min", minutes(r))}</p>
    <button class="btn wide" data-be="go" data-v="${k}" style="margin:10px 0">${T("Commencer")}</button>
-   <div class="list">${r[4].map(([id, s, c]) => `<div class="pick" style="align-items:flex-start">${BY[id] ? ph(id) : ""}<span style="flex:1"><b><bdi>${esc(mvNom(id))}</bdi></b> <span class="tag g">${c ? F("{0} s de chaque côté", s) : F("{0} s", s)}</span><br><span class="mute small">${esc(MVT[id][IL])}</span></span></div>`).join("")}</div>
+   <div class="list">${r[4].map(([id, s, c]) => `<div class="pick" style="align-items:flex-start">${BY[id] ? ph(id) : ""}<span style="flex:1"><b><bdi>${esc(mvNom(id))}</bdi></b> <span class="tag g">${c ? F("{0} s de chaque côté", s) : F("{0} s", s)}</span><br><span class="mute small">${esc(window.TRI(MVT[id].slice(1)))}</span></span></div>`).join("")}</div>
    <p class="note">${T("Arrête un mouvement qui fait mal.")}</p>`);
 }
 // Lecteur : chaque étape commence par quelques secondes pour se placer. Le temps est calculé sur l'horloge, pas sur les tics.
@@ -217,7 +216,7 @@ function etape(i) {
   openSheet(`<div id="bePlay"><p class="mute small ttl">${T(RT[P.k][2])} · ${bdi(i + 1 + "/" + P.l.length)}</p>
    ${BY[x.id] ? `<div style="max-width:420px;margin:0 auto">${ph(x.id, "anim")}</div>` : `<div class="beair" aria-hidden="true"></div>`}
    <h2 style="margin-top:12px"><bdi>${esc(mvNom(x.id))}</bdi></h2>${x.c ? `<span class="tag">${T(x.c)}</span>` : ""}
-   <p class="small">${esc(MVT[x.id][IL])}</p>
+   <p class="small">${esc(window.TRI(MVT[x.id].slice(1)))}</p>
    <div style="text-align:center"><span class="mute small" id="beE"></span><div class="big" id="beT" style="font-size:72px"></div></div>
    <div class="nprog gros"><i id="beB" style="background:var(--acc)"></i></div>
    <div class="bectl"><button class="btn ghost" data-be="prec" ${i ? "" : "disabled"}>${T("Précédent")}</button><button class="btn" data-be="pause" id="beP">${T("Pause")}</button><button class="btn ghost" data-be="suiv">${T(n ? "Suivant" : "Terminer")}</button></div>

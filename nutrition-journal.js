@@ -13,7 +13,6 @@
 // Les produits Open Food Facts (licence ODbL) restent à part de notre base d'aliments : ils sont demandés un par un
 // et gardés seulement sur le téléphone, avec leur source. Ne pas les fusionner dans nutrition-aliments.js.
 window.NUTRITION_JOURNAL = ({$, S, T, F, LANG, LOC, esc, uid, today, parseDay, fmtNum, prof, put, del, current, openSheet, closeSheet, toast, nut, besoins, nutRefresh, L3, ALI, PLAT, REPAS, nbRepas, slotNom, portions, menuDe, jourPlus, kc, gr, mbar, mleg, appelInfos, comp}) => {
-const IL = {fr: 1, en: 2, ar: 3}[LANG] || 1;
 const REP = [["m", "Petit-déjeuner"], ["d", "Déjeuner"], ["s", "Dîner"], ["c", "Collations"]], REPN = Object.fromEntries(REP);
 const nb = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
 const fiches = t => S.nutri.filter(x => x.t === t);
@@ -22,8 +21,8 @@ const fiche = id => S.nutri.find(x => x.id === id);
 // ---- Aliments ----
 // {k, n, v (pour 100 g), u (grammes d'une pièce), src}
 const BASEF = {};
-for (const [k, a] of Object.entries(ALI)) BASEF[k] = {k, n: L3(a[0]), v: a.slice(1, 6), u: a[7] || 0, s: a[0].join(" ")};
-for (const a of window.ALIMENTS_PLUS) BASEF[a[0]] = {k: a[0], n: a[IL], v: a.slice(4, 9), u: a[9] || 0, s: a.slice(1, 4).join(" ")};
+for (const [k, a] of Object.entries(ALI)) BASEF[k] = {k, n: L3(a[0]), v: a.slice(1, 6), u: a[7] || 0, s: a[0].join(" ") + " " + L3(a[0])};
+for (const a of window.ALIMENTS_PLUS) BASEF[a[0]] = {k: a[0], n: L3(a.slice(1, 4)), v: a.slice(4, 9), u: a[9] || 0, s: a.slice(1, 4).join(" ") + " " + L3(a.slice(1, 4))};
 const perso = x => ({k: x.id, n: x.n, v: x.v, u: x.u || 0, s: x.n + " " + (x.code || ""), src: x.src, code: x.code, perso: true});
 const aliment = k => { if (BASEF[k]) return BASEF[k]; const x = fiche(k); return x?.t === "a" ? perso(x) : null; };
 const total = e => e.b.map(v => v * (e.u === "g" ? e.q / 100 : e.q));
@@ -33,7 +32,7 @@ const pt = v => F(v >= 2 ? "{0} portions" : "{0} portion", fmtNum(v));
 const obj = v => ({kcal: v[0], prot: v[1], glu: v[2], lip: v[3]});
 const parPart = r => somme(r.i).map(v => v / (r.parts || 1));
 
-// Recherche : sans accents ni majuscules, dans les trois langues, chaque mot tapé doit commencer un mot du nom.
+// Recherche : sans accents ni majuscules, en français, en anglais, en arabe et dans la langue choisie, chaque mot tapé doit commencer un mot du nom.
 const norm = s => String(s).toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0655\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim();
 let INDEX = null;
 function chercher(q) {
@@ -114,7 +113,7 @@ function resultats() {
   if (!q) { const r = recents(), rec = CTX.vers === "jour" ? recettesHtml() : "";
     return `${rec ? `<h3>${T("Mes repas et recettes")}</h3><div class="list">${rec}</div>` : ""}${r.length ? `<h3>${T("Récents")}</h3><div class="list">${r.map(ligneAli).join("")}</div>` : rec ? "" : `<p class="mute">${T("Tape un aliment : poulet, riz, yaourt…")}</p>`}`; }
   const l = chercher(q), w = norm(q).split(" "), va = s => { const t = " " + norm(s); return w.every(x => t.includes(" " + x)); };
-  const rec = CTX.vers === "jour" ? fiches("r").filter(r => va(r.n)) : [], pl = CTX.vers === "jour" ? Object.values(PLAT).filter(p => va(p.n.join(" "))).slice(0, 5) : [];
+  const rec = CTX.vers === "jour" ? fiches("r").filter(r => va(r.n)) : [], pl = CTX.vers === "jour" ? Object.values(PLAT).filter(p => va(p.n.join(" ") + " " + L3(p.n))).slice(0, 5) : [];
   return `<div class="list">${rec.map(r => `<button class="pick nlib" data-nu="j-rec" data-id="${esc(r.id)}"><span style="flex:1"><b>${esc(r.n)}</b><br><span class="mute small">${T("Ma recette")} · ${kc(parPart(r)[0])}</span></span></button>`).join("")}${l.map(ligneAli).join("")}${pl.map(p => `<button class="pick nlib" data-nu="plat" data-id="${p.id}"><span style="flex:1"><b>${esc(L3(p.n))}</b><br><span class="mute small">${T("Plat de l'app")}</span></span><span class="chev">›</span></button>`).join("")}</div>
     ${rec.length + l.length + pl.length ? "" : `<p class="mute">${T("Rien trouvé dans l'app. Cherche les produits de marque sur internet, ou crée l'aliment.")}</p>`}
     <button class="btn ghost wide" style="margin-top:12px" data-nu="j-off">${T("Chercher un produit de marque (internet)")}</button><div id="jOff"></div>`;

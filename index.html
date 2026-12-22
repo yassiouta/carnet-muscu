@@ -338,7 +338,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
  <span class="sync" id="sync">…</span>
  <a class="coachb" href="#coach" data-v="coach" aria-label="Coach" data-ta="Coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M8 8.5v3M16 8.5v3M8 10h8"/></svg></a>
  <a class="gear" href="#parametres" data-v="parametres" aria-label="Paramètres" data-ta="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
- <select class="lang" id="langSel" aria-label="Langue / Language / اللغة"><option value="fr">FR</option><option value="en">EN</option><option value="ar">عربي</option></select>
+ <select class="lang" id="langSel" aria-label="Langue / Language / Idioma / اللغة"></select>
 </div></header>
 <main id="app"><div class="wrap sec"><p class="mute">Chargement des exercices…</p></div></main>
 <div id="timer"></div>
@@ -368,6 +368,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 <script src="partage.js"></script>
 <script src="motivation-i18n.js"></script>
 <script src="motivation.js"></script>
+<script src="langues/langues.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!r) { r = true; location.reload(); } }); }</script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage("warm")).catch(() => {}));</script>

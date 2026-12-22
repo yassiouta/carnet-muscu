@@ -1,6 +1,6 @@
 # Carnet de muscu
 
-App de musculation (FR / EN / AR) : suivi des séances et des progrès (poids, mensurations, photos, charges, régularité), ~900 exercices avec photos, guide par muscle, splits, échauffement, volume par muscle, décharge, supersets et exercices perso (`entrainement.js`). Fiches complètes, variantes, alternatives et filtres dans `biblio.js` (textes : `biblio-data.js`). Nutrition (besoins, journal alimentaire, code-barres, plats selon l'objectif, plan de la semaine et liste de courses). Récupération (`bienetre.js`) : sommeil, eau, repos, fatigue, douleurs, routines guidées d'échauffement, de mobilité, d'étirements et de retour au calme. Coach intégré (`coach.js`, et `coach-perso.js` pour les réponses tirées des données de la personne : progrès, charges, programme, planning, repas ; sans service externe). Motivation (`motivation.js`) : série qui respecte les jours de repos, objectifs, défis du mois, badges et rappels par le calendrier du téléphone. Marche hors ligne et s'installe sur l'écran d'accueil.
+App de musculation (EN / FR / ES / AR) : suivi des séances et des progrès (poids, mensurations, photos, charges, régularité), ~900 exercices avec photos, guide par muscle, splits, échauffement, volume par muscle, décharge, supersets et exercices perso (`entrainement.js`). Fiches complètes, variantes, alternatives et filtres dans `biblio.js` (textes : `biblio-data.js`). Nutrition (besoins, journal alimentaire, code-barres, plats selon l'objectif, plan de la semaine et liste de courses). Récupération (`bienetre.js`) : sommeil, eau, repos, fatigue, douleurs, routines guidées d'échauffement, de mobilité, d'étirements et de retour au calme. Coach intégré (`coach.js`, et `coach-perso.js` pour les réponses tirées des données de la personne : progrès, charges, programme, planning, repas ; sans service externe). Motivation (`motivation.js`) : série qui respecte les jours de repos, objectifs, défis du mois, badges et rappels par le calendrier du téléphone. Marche hors ligne et s'installe sur l'écran d'accueil.
 
 Photos et exercices : [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (domaine public). Détail des licences : [LICENCES.md](LICENCES.md).
 
@@ -11,3 +11,16 @@ Compléments alimentaires : doses, limites et effets viennent des sources citée
 Valeurs nutritionnelles : [USDA FoodData Central](https://fdc.nal.usda.gov/) (domaine public).
 
 Profil sportif, partage et confidentialité dans `partage.js` : aucun serveur, une image ou un lien est préparé sur le téléphone puis envoyé par la personne. Un lien de programme (`#p=…`) ne contient ni charges ni données personnelles, sauf le pseudo si la personne le laisse coché. Le poids, les mensurations et les photos du corps sont désactivés par défaut.
+
+## Langues
+
+Version 1 : anglais, français, espagnol, arabe. Version 2 prévue : allemand, portugais (Brésil), italien, japonais, chinois simplifié. Les exercices sont traduits dans chaque langue, sauf en arabe où leurs noms restent en anglais.
+
+Le français est la langue de départ : chaque texte français est la clé de sa traduction. L'anglais et l'arabe sont dans les fichiers `*-i18n.js` et les fichiers de données. Les autres langues sont dans `langues/`, et seuls les fichiers de la langue choisie sont chargés.
+
+Ajouter une langue, par exemple l'allemand (`de`) :
+
+1. `node outils/langues.js de --liste` écrit dans `outils/a-traduire-de.json` tous les textes, noms d'exercices et étapes à traduire.
+2. Créer `langues/de.js` (`window.I18N.de`), `langues/exercices-de.js` (`window.EX_NOMS`, `window.EX_ETAPES`) et `langues/coach-de.js` (`window.COACH_MOTS`), sur le modèle des fichiers espagnols. Le vocabulaire du coach ne lit que l'alphabet latin : le japonais et le chinois, écrits sans espaces, demanderont une adaptation de `versFrancais` dans `coach.js`.
+3. Ajouter une ligne dans `langues/langues.js`, et les trois fichiers dans `CORE` de `sw.js` (changer aussi `V`).
+4. `node outils/langues.js de` doit finir sans rien signaler. Lancer cette commande aussi pour `es` après chaque nouveau texte dans l'app.

@@ -6,8 +6,8 @@ const LVL = {beginner:"Débutant",intermediate:"Intermédiaire",expert:"Expert"}
 const CAT = {warmup:"Échauffement",strength:"Musculation",stretching:"Étirement",plyometrics:"Pliométrie",powerlifting:"Force athlétique","olympic weightlifting":"Haltérophilie",cardio:"Cardio",strongman:"Strongman"};
 const MUSCLES = window.MUSCLES, SPLITS = window.SPLITS, CONSEILS = window.CONSEILS, OBJ = window.OBJECTIFS;
 // ---------- Langues ----------
-let LANG = (() => { try { return JSON.parse(localStorage.getItem("cm:prefs") || "{}").lang || "fr"; } catch { return "fr"; } })();
-const LOC = () => ({fr: "fr-FR", en: "en-GB", ar: "ar-u-nu-latn"})[LANG];
+const LANG = window.LANGUE, LANGUES = window.LANGUES; // langues/langues.js
+const LOC = () => LANGUES[LANG].loc;
 const T = s => (LANG === "fr" ? s : window.I18N?.[LANG]?.[s]) || s;
 const F = (s, ...a) => T(s).replace(/\{(\d)\}/g, (_, i) => a[i]);
 const LBL = (o, k) => T(o[k] ?? "") ;
@@ -44,7 +44,9 @@ function wuHtml(inSheet) {
 }
 const choix = id => S.prefs.choix?.[id] || id;
 const EQC = {machine: "Machine", cable: "Poulie", "body only": "Poids du corps", barbell: "Barre", dumbbell: "Haltères", "e-z curl bar": "Barre EZ"};
-const name = id => (LANG === "fr" ? FR[id] : null) || BY[id]?.n || id;
+// FR : noms français des exercices essentiels et courants (ils passent en tête des listes). EX_NOMS : noms de tous les autres, dans la langue choisie.
+const nomLoc = id => (LANG === "fr" ? FR[id] : null) || window.EX_NOMS?.[id];
+const name = id => nomLoc(id) || BY[id]?.n || id;
 const S = {
   seances: store.get("seances", []),
   poids: store.get("poids", []),
@@ -473,7 +475,7 @@ function openSheet(html) { $("#sheetIn").innerHTML = `<button class="close" data
 function closeSheet() { $("#sheet").hidden = true; $("#sheetIn").innerHTML = ""; document.body.style.overflow = ""; }
 function exSheet(id) {
   const e = BY[id]; if (!e) return;
-  const h = histOf(id), tr = LANG === "en" ? null : store.get(LANG === "fr" ? "trad:" + id : "trad:" + LANG + ":" + id, null);
+  const h = histOf(id), tr = LANG === "en" ? null : window.EX_ETAPES?.[id] || store.get(LANG === "fr" ? "trad:" + id : "trad:" + LANG + ":" + id, null);
   const best = h.length ? Math.max(...h.map(x => x.rm)) : 0;
   openSheet(`<h2 class="ttl">${esc(name(id))}</h2>${name(id) !== e.n ? `<p class="mute small" dir="ltr" style="text-align:start">${esc(e.n)}</p>` : ""}
    <div class="ph anim" data-ex="${esc(id)}" style="margin:12px 0"></div>
@@ -490,7 +492,7 @@ async function traduire(id) {
   try {
     const sample = await window.claude?.use?.("sample");
     if (!sample) throw 0;
-    const r = await sample.json((LANG === "ar" ? "Translate these weightlifting exercise instructions into clear, natural Modern Standard Arabic, addressing the reader directly." : "Traduis en français ces instructions d'exercice de musculation, de façon claire et naturelle, en tutoyant.") + " Reply only with a JSON array of strings, one per step, in the same order.\n\n" + JSON.stringify(BY[id].i));
+    const r = await sample.json((LANG !== "fr" ? `Translate these weightlifting exercise instructions into clear, natural ${LANGUES[LANG].en}, addressing the reader directly and informally.` : "Traduis en français ces instructions d'exercice de musculation, de façon claire et naturelle, en tutoyant.") + " Reply only with a JSON array of strings, one per step, in the same order.\n\n" + JSON.stringify(BY[id].i));
     if (!Array.isArray(r) || !r.length) throw 0;
     const arr = r.map(String); store.set(LANG === "fr" ? "trad:" + id : "trad:" + LANG + ":" + id, arr);
     const box = $("#instr"); if (box) box.innerHTML = `<ol class="steps">${arr.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
@@ -578,7 +580,7 @@ let pickM = "chest", pickQ = "", pickSel = new Set();
 function pickerHtml() {
   const t = pickQ.trim().toLowerCase();
   const list = EX.filter(e => (!pickM || e.p.includes(pickM)) && (t || e.c === "strength" || e.c === "powerlifting") && (!t || BI.cherche(e, t)))
-    .sort((a, b) => rang(b) - rang(a) || a.n.localeCompare(b.n)).slice(0, 60);
+    .sort((a, b) => rang(b) - rang(a) || name(a.id).localeCompare(name(b.id))).slice(0, 60);
   return list.map(e => `<button class="pick ${pickSel.has(e.id) ? "sel" : ""}" data-pick="${esc(e.id)}">${ph(e.id)}<span><b>${esc(name(e.id))}</b><br><span class="mute small">${esc(T(EQ[e.q] || "Sans matériel"))}</span></span></button>`).join("") || `<p class="mute">${T("Aucun exercice trouvé.")}</p>`;
 }
 function openPicker(keep) {
@@ -597,7 +599,7 @@ let COACH = null;
 const CO = store.get("coach", {msgs: [], draft: null, last: []});
 const saveCoach = () => { CO.msgs = CO.msgs.slice(-40); store.set("coach", CO); };
 function coachEngine() {
-  return COACH = COACH || window.COACH({BY, EX, FR, GRP, TECH, MUS, MUSCLES, SPLITS, OBJ, ZONES, ALTS: window.ALTS, T, F, name, choix, okEx, prof, suggest, uid, repos: () => S.prefs.repos,
+  return COACH = COACH || window.COACH({BY, EX, LANG, nomLoc, FR, GRP, TECH, MUS, MUSCLES, SPLITS, OBJ, ZONES, ALTS: window.ALTS, T, F, name, choix, okEx, prof, suggest, uid, repos: () => S.prefs.repos,
     cands: id => [...new Set([id, ...(SUBS[id] || []), ...(GRP[id]?.ids || []), ...simIds(id, true).slice(1).filter(x => FR[x])])],
     poids: () => S.poids.at(-1)?.kg, rec: recOf, lastTxt: id => setsTxt(histOf(id)[0].sets),
     perso: window.COACH_PERSO({S, T, F, W, LOC, fromU, fmtNum, name, today, parseDay, prof, histOf, EN, NUT: () => NUT.coach, MUSCLES, OBJ, SPLITS, BY, ZONES, MATL, DEFJ, uid, suggest, planOf, adapt, splitItems, mkEx, repsRange, setsTxt, regul: PG.regulJ, next: coNext}),
@@ -867,7 +869,7 @@ function vParametres() {
     <div class="days">${JOURS.map((j, i) => `<button class="${js.includes(i) ? "on" : ""}" data-pday="${i}" aria-pressed="${js.includes(i)}">${esc(j)}</button>`).join("")}</div>
     <p class="note">${js.length ? F("{0} jours par semaine", js.length) + (sp ? " · " + planOf(sp).map((x, i) => x !== "Repos" ? JOURS[i] + " " + T(x) : "").filter(Boolean).map(esc).join(", ") : "") : T("Touche les jours où tu t'entraînes : ils s'affichent dans le calendrier et sur l'accueil.")}</p></div>
    ${EN.dlSettings()}
-   <div class="card set"><h3>${T("Langue")}</h3>${segBtns("lang", [["fr", "Français"], ["en", "English"], ["ar", "العربية"]], LANG)}</div>
+   <div class="card set"><h3>${T("Langue")}</h3>${segBtns("lang", Object.entries(LANGUES).map(([k, l]) => [k, l.nom]), LANG)}</div>
    <div class="card set"><h3>${T("Unités")}</h3>${segBtns("unit", [["kg", "Kilogrammes (kg)"], ["lb", "Livres (lb)"]], UN)}</div>
    <div class="card set"><h3>${T("Séance")}</h3>
     <label><b>${T("Temps de repos par défaut")}</b></label>${segBtns("repos", [60, 90, 120, 150, 180, 240].map(s => [s, Math.floor(s / 60) + ":" + pad(s % 60)]), S.prefs.repos)}
@@ -1095,10 +1097,10 @@ $("#sheet").addEventListener("click", ev => { if (ev.target.id === "sheet") clos
 
 // ---------- Langue : sélecteur, sens d'écriture, menu ----------
 function applyLang() {
-  document.documentElement.lang = LANG; document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  document.documentElement.lang = LANG; document.documentElement.dir = LANGUES[LANG].dir || "ltr";
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = T(el.dataset.t));
   document.querySelectorAll("[data-ta]").forEach(el => el.setAttribute("aria-label", T(el.dataset.ta)));
-  const sel = $("#langSel"); if (sel) sel.value = LANG;
+  const sel = $("#langSel"); if (sel) { sel.innerHTML = Object.entries(LANGUES).map(([k, l]) => `<option value="${k}">${l.court}</option>`).join(""); sel.value = LANG; }
 }
 $("#langSel")?.addEventListener("change", ev => { S.prefs.lang = ev.target.value; saveLocal(); location.reload(); });
 applyLang(); applyTheme();
@@ -1113,7 +1115,7 @@ views.nutrition = NUT.view;
 views.complements = NUT.complements;
 
 // ---------- Bibliothèque d'exercices (biblio.js) ----------
-const BI = window.BIBLIOTHEQUE({S, T, F, LANG, esc, name, ph, okEx, prof, rang, simIds, BY, EX: () => EX, GRP, TECH, FR, MUS, EQ, LVL, CAT, WU});
+const BI = window.BIBLIOTHEQUE({S, T, F, LANG, esc, name, nomLoc, ph, okEx, prof, rang, simIds, BY, EX: () => EX, GRP, TECH, FR, MUS, EQ, LVL, CAT, WU});
 
 // ---------- Récupération et bien-être (bienetre.js) ----------
 const BE = window.BIENETRE({$, S, T, F, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, ph, BY, EVITER, rerenderWo, weekStart, icsFile, beep, unlockAudio, eau: NUT.eau, dlOn: EN.dlOn,

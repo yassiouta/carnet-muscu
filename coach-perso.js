@@ -101,9 +101,11 @@ const NEGJ = /^(pas|sauf|sans|except|not|no|cant|cannot|don.?t|can.?t|ماعدا
 const dureeQ = m => [90, 75, 60, 45].find(x => x <= m) || 45;
 const LRI = s => "\u2066" + s + "\u2069"; // garde « 3×8–10 » dans le bon sens en arabe
 
+window.COACH_PHRASES = TP.map(x => x[0]);
+for (const [fr, en, ar] of TP) { window.I18N.en[fr] ??= en; window.I18N.ar[fr] ??= ar; }
+
 window.COACH_PERSO = ctx => {
   const {S, T, F, W, LOC, fmtNum, name, today, parseDay, prof, histOf, EN, MUSCLES, OBJ, SPLITS} = ctx;
-  for (const [fr, en, ar] of TP) { window.I18N.en[fr] ??= en; window.I18N.ar[fr] ??= ar; }
   const ago = d => Math.round((parseDay(today()) - parseDay(d)) / 864e5);
   const dCourt = d => parseDay(d).toLocaleDateString(LOC(), {day: "numeric", month: "short"});
   const jourNom = i => new Date(2024, 0, 1 + i).toLocaleDateString(LOC(), {weekday: "long"});
