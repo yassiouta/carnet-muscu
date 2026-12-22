@@ -126,10 +126,10 @@ function technique(e, tr, bouton) {
   const t = TECH[e.id], f = fiche(e.id), g = !t && LANG !== "en" && f.st.length;
   const etapes = t ? ol(t.etapes.map(T)) : g ? ol(f.st.map(L)) : "", detail = tr ? ol(tr) : ol(e.i, `lang="en" dir="ltr"`) + bouton;
   const erreurs = t ? t.erreurs.map(T) : f.er.map(L);
-  return `<h3 class="bh">${T("Étapes")}</h3>${etapes || `<div id="instr">${detail}</div>`}
+  return `<h3 class="bh">${T("Étapes")}</h3>${etapes || `<div id="instr" data-id="${esc(e.id)}">${detail}</div>`}
     ${!etapes && LANG !== "en" && !tr && !bouton ? `<p class="note">${T("(texte d'origine en anglais)")}</p>` : ""}
     ${g ? `<p class="note">${T("Repères communs à ce type de mouvement.")}</p>` : ""}
-    ${etapes && e.i.length ? `<details class="card det"><summary>${T(LANG === "en" || tr ? "Instructions détaillées" : "Instructions détaillées (en anglais)")}</summary><div id="instr">${detail}</div></details>` : ""}
+    ${etapes && e.i.length ? `<details class="card det"><summary>${T(LANG === "en" || tr ? "Instructions détaillées" : "Instructions détaillées (en anglais)")}</summary><div id="instr" data-id="${esc(e.id)}">${detail}</div></details>` : ""}
     <h3 class="bh">${T("Respiration")}</h3><p class="card resp">${esc(L(D.B[f.b]))}</p>
     <h3 class="bh">${T("Erreurs fréquentes")}</h3>${ul(erreurs, "err")}
     <h3 class="bh">${T("Conseils")}</h3>${ul(f.ti.map(L), "ticks")}`;
@@ -168,5 +168,5 @@ function filtres() {
     <button class="btn ghost" data-libreset ${n || l.q ? "" : "disabled"}>${n ? F("Tout effacer ({0})", n) : T("Tout effacer")}</button></div>`;
 }
 const CHAMP = {libM: "m", libE: "eq", libL: "lvl", libV: "mv", libC: "cat"};
-return {fam, type, fiche, niveau, materiel, second, corps, resume, video, technique, liens, variantes, alternatives, filtered, filtres, cherche, VIDE, CHAMP};
+return {fam, type, fiche, niveau, materiel, second, corps, resume, video, technique, etapes: ol, liens, variantes, alternatives, filtered, filtres, cherche, VIDE, CHAMP};
 };

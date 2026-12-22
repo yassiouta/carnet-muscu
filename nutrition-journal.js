@@ -116,7 +116,7 @@ function resultats() {
   const rec = CTX.vers === "jour" ? fiches("r").filter(r => va(r.n)) : [], pl = CTX.vers === "jour" ? Object.values(PLAT).filter(p => va(p.n.join(" ") + " " + L3(p.n))).slice(0, 5) : [];
   return `<div class="list">${rec.map(r => `<button class="pick nlib" data-nu="j-rec" data-id="${esc(r.id)}"><span style="flex:1"><b>${esc(r.n)}</b><br><span class="mute small">${T("Ma recette")} · ${kc(parPart(r)[0])}</span></span></button>`).join("")}${l.map(ligneAli).join("")}${pl.map(p => `<button class="pick nlib" data-nu="plat" data-id="${p.id}"><span style="flex:1"><b>${esc(L3(p.n))}</b><br><span class="mute small">${T("Plat de l'app")}</span></span><span class="chev">›</span></button>`).join("")}</div>
     ${rec.length + l.length + pl.length ? "" : `<p class="mute">${T("Rien trouvé dans l'app. Cherche les produits de marque sur internet, ou crée l'aliment.")}</p>`}
-    <button class="btn ghost wide" style="margin-top:12px" data-nu="j-off">${T("Chercher un produit de marque (internet)")}</button><div id="jOff"></div>`;
+    <button class="btn ghost wide" style="margin-top:12px" data-nu="j-off">${T("Chercher par marque (internet)")}</button><div id="jOff"></div>`;
 }
 function ajoutSheet() {
   openSheet(`<h2 class="ttl">${CTX.vers === "rec" ? T("Ajouter un ingrédient") : T("Ajouter") + " : " + T(REPN[CTX.r])}</h2>
@@ -200,13 +200,14 @@ function voirRecette(r) {
 const OFFU = "https://world.openfoodfacts.org", CHAMPS = "code,product_name,product_name_" + LANG + ",brands,nutriments,serving_quantity";
 async function off(url) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
-  try { const r = await fetch(OFFU + url, {signal: c.signal}); if (r.status === 404) return {}; if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); } finally { clearTimeout(t); }
+  try { const r = await fetch(OFFU + url, {signal: c.signal}); if (r.status === 404) return {}; if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), {code: r.status}); return await r.json(); } finally { clearTimeout(t); }
 }
 // Produit Open Food Facts → fiche aliment. v est null si le tableau nutritionnel est incomplet.
 function lireOff(p, code) {
   const m = p.nutriments || {}, x = k => { const v = nb(m[k + "_100g"]); return v === null || v < 0 ? null : Math.round(v * 10) / 10; };
   const kj = x("energy-kj") ?? x("energy"), v = [x("energy-kcal") ?? (kj === null ? null : Math.round(kj / 4.184)), x("proteins"), x("carbohydrates"), x("fat"), x("fiber") ?? 0];
-  const marque = String(p.brands || "").split(",")[0].trim(), n = String(p["product_name_" + LANG] || p.product_name || "").trim();
+  const txt = t => String(t || "").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const marque = txt(p.brands).split(",")[0].trim(), n = txt(p["product_name_" + LANG] || p.product_name).trim();
   const ok = n && v.every(y => y !== null) && v[0] <= 950 && v[1] + v[2] + v[3] <= 105;
   return {id: "a-" + uid(), t: "a", n: [n, marque && !n.toLowerCase().includes(marque.toLowerCase()) ? marque : ""].filter(Boolean).join(" · ").slice(0, 80), v, u: Math.min(1000, nb(p.serving_quantity) || 0), code: String(p.code || code || ""), src: "off", ok};
 }
@@ -229,10 +230,14 @@ async function chercherOff() {
   const z = $("#jOff"), q = CTX.q.trim(); if (!z || !q) return;
   z.innerHTML = `<p class="mute">${T("Recherche…")}</p>`;
   try {
-    const r = await off(`/cgi/search.pl?search_simple=1&action=process&json=1&page_size=20&lc=${LANG}&search_terms=${encodeURIComponent(q)}&fields=${CHAMPS}`);
-    TROUVES = (r.products || []).map(p => lireOff(p)).filter(x => x.ok).map(x => { delete x.ok; return x; });
-    if (z.isConnected) z.innerHTML = TROUVES.length ? `<div class="list" style="margin-top:12px">${TROUVES.map(x => ligneAli(perso(x)).replace('data-nu="j-choix"', 'data-nu="j-choixoff"')).join("")}</div><p class="note">${T("Données : Open Food Facts, remplies par des bénévoles (licence ODbL). Compare avec l'étiquette.")}</p>` : `<p class="mute">${T("Aucun produit trouvé.")}</p>`;
-  } catch { if (z.isConnected) z.innerHTML = `<p class="mute">${T("Pas de réponse. Cette recherche a besoin d'internet : réessaie dans un moment.")}</p>`; }
+    // La recherche par texte d'Open Food Facts demande un compte. On cherche donc par marque, en une seule requête :
+    // chaque mot tapé, ou tous ensemble (« la vache qui rit »), puis les produits qui contiennent le plus de mots d'abord.
+    const mots = norm(q).split(" ").filter(m => m.length > 1).slice(0, 6), marques = [...new Set([mots.join("-"), ...mots.filter(m => m.length > 2)])];
+    const r = await off(`/api/v2/search?brands_tags=${encodeURIComponent(marques.join("|"))}&sort_by=unique_scans_n&page_size=50&fields=${CHAMPS}`);
+    const pts = x => { const n = norm(x.n); return mots.filter(m => n.includes(m)).length; };
+    TROUVES = (r.products || []).map(p => lireOff(p)).filter(x => x.ok).map(x => { delete x.ok; return x; }).sort((x, y) => pts(y) - pts(x)).slice(0, 20);
+    if (z.isConnected) z.innerHTML = TROUVES.length ? `<div class="list" style="margin-top:12px">${TROUVES.map(x => ligneAli(perso(x)).replace('data-nu="j-choix"', 'data-nu="j-choixoff"')).join("")}</div><p class="note">${T("Données : Open Food Facts, remplies par des bénévoles (licence ODbL). Compare avec l'étiquette.")}</p>` : `<p class="mute">${T("Aucun produit trouvé. Écris la marque (ex : Danone) ou scanne le code-barres.")}</p>`;
+  } catch (e) { if (z.isConnected) z.innerHTML = `<p class="mute">${T(e.code ? "Open Food Facts limite les recherches en ce moment. Scanne plutôt le code-barres du produit." : "Pas de réponse. Cette recherche a besoin d'internet : réessaie dans un moment.")}</p>`; }
 }
 
 // ---- Lecture du code-barres ----

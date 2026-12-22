@@ -373,6 +373,6 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 <script src="langues/langues.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!r) { r = true; location.reload(); } }); }</script>
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage("warm")).catch(() => {}));</script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => { r.active?.postMessage("warm"); if (LANGUES[LANGUE].instructions) r.active?.postMessage({garder: `langues/instructions-${LANGUE}.json`}); }).catch(() => {}));</script>
 </body>
 </html>
