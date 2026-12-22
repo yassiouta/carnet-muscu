@@ -182,7 +182,7 @@ function vNutrition() {
 }
 function platSheet(id, i) {
   const p = PLAT[id], b = besoins(), slots = REPAS[nbRepas()], ids = menu();
-  if (i === undefined) { i = slots.findIndex(s => s[0] === p.t); if (i < 0) i = undefined; }
+  if (i === undefined) { i = ids.includes(id) ? ids.indexOf(id) : slots.findIndex(s => s[0] === p.t); if (i < 0) i = undefined; }
   const dans = i !== undefined && ids[i] === id;
   const x = dans ? portions(ids, slots, b?.kcal)[i] : portion(p, b && i !== undefined ? Math.max(.4, Math.min(2.4, b.kcal * slots[i][1] / BASE[id].kcal)) : 1);
   openSheet(`<h2 class="ttl">${esc(L3(p.n))}</h2><p class="mute">${kc(x.kcal)} · ${temps(p)}${p.eco ? " · " + T("Petit budget") : ""}</p>
