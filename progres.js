@@ -2,7 +2,7 @@
 // app.js fournit l'état et les outils (ctx). Les boutons de ce fichier portent data-pg="action" (et data-v), les champs data-pgi.
 // Tout est en kg et en cm dans les données. Les photos sont dans IndexedDB : localStorage est trop petit pour elles.
 window.PROGRES = ctx => {
-const {$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra} = ctx;
+const {$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra, objSem, goalAt, joursActifs} = ctx;
 const num = v => parseFloat(String(v ?? "").replace(",", ".")) || 0;
 const keepY = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 const ms = d => parseDay(d).getTime();
@@ -140,17 +140,16 @@ function dash() {
   return own.length ? own : [...BASE.filter(id => ids.includes(id)), ...ids.filter(id => !BASE.includes(id))].slice(0, 3);
 }
 const seancesIn = r => S.seances.filter(s => inR(s.date, r));
-const objSem = () => S.prefs.joursSem?.length || +prof().jours || 3;
 // Régularité : chaque semaine compte au plus son objectif, donc une grosse semaine ne rattrape pas une semaine vide.
-// Les semaines coupées par la période comptent au prorata des jours.
+// Les semaines coupées par la période ou par une pause comptent au prorata des jours. L'objectif est celui de l'époque.
 function regul([a, b]) {
   const f = firstSeance(); if (!f || f > b) return null; if (f > a) a = f;
-  const g = objSem(); let done = 0, prevu = 0;
+  let done = 0, prevu = 0;
   for (let w = today(weekStart(parseDay(a))); w <= b; w = addD(w, 7)) {
-    const x = w < a ? a : w, end = addD(w, 6), y = end > b ? b : end, t = g * nDays(x, y) / 7;
+    const x = w < a ? a : w, end = addD(w, 6), y = end > b ? b : end, t = goalAt(w) * joursActifs(x, y) / 7;
     prevu += t; done += Math.min(seancesIn([x, y]).length, Math.ceil(t));
   }
-  return Math.min(100, Math.round(done / prevu * 100));
+  return prevu ? Math.min(100, Math.round(done / prevu * 100)) : null;
 }
 function progCharge(r) {
   const l = practiced().ids.map(serie).filter(s => !s.pdc).map(s => span(s.l, r)).filter(s => s?.a).map(s => (s.b.v - s.a.v) / s.a.v * 100);
@@ -353,5 +352,5 @@ document.addEventListener("submit", ev => {
   if (ev.target.id === "phF") { ev.preventDefault(); savePhoto(); }
 });
 loadPhotos();
-return {view, after, askExport, importPhotos, wipe, nPhotos: () => PH.length};
+return {view, after, regul, askExport, importPhotos, wipe, nPhotos: () => PH.length};
 };

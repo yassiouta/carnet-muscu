@@ -641,6 +641,7 @@ window.GUIDE = [
   ["Récupère bien", "Sur l'Accueil, ouvre Récupération et bien-être. Jour : note ton sommeil, ta fatigue, ton eau et tes repos. Douleurs : suis ce qui te gêne. Routines : échauffements, mobilité, étirements et retour au calme, guidés avec un minuteur.", "recup"],
   ["Ajoute tes propres exercices", "Dans Exercices, appuie sur « + Créer mon exercice » : nom, muscle, matériel, notes et photo si tu veux. Il se suit ensuite comme les autres.", "exercices"],
   ["Suis tes progrès", "Dans Progrès : tes records par exercice, un graphique de progression pour chaque exo, le nombre de séances par semaine, ton poids de corps et l'historique complet. Depuis l'historique, tu peux refaire une séance ou l'enregistrer comme programme.", "progres"],
+  ["Garde le rythme", "Sur l'Accueil, touche la carte de ta série : objectifs de la semaine, défis du mois, badges, objectifs perso et rappels. Les jours de repos comptent dans la série.", "motivation"],
   ["Apprends la technique", "Exercices : près de 900 exercices avec photos, filtrables par muscle et par matériel. Muscles : pour chaque muscle, comment il fonctionne, comment le travailler et la technique pas à pas des meilleurs exercices, avec les erreurs à éviter.", "muscles"],
   ["Bon à savoir", "Tes données sont enregistrées sur ton compte et sur ton téléphone. Pour l'avoir comme une app sur iPhone : ouvre le lien dans Safari, appuie sur Partager puis « Sur l'écran d'accueil ».", "accueil"]
 ];
