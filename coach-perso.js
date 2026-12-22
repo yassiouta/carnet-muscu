@@ -7,6 +7,7 @@ const TP = [
   ["Je n'ai pas encore assez de séances pour analyser tes progrès. Enregistre au moins 2 séances avec tes charges, puis redemande-moi.", "I don't have enough workouts to analyse your progress yet. Log at least 2 workouts with your weights, then ask me again.", "ليست لدي حصص كافية بعد لتحليل تقدمك. سجّل حصتين على الأقل مع أوزانك ثم اسألني مجددًا."],
   ["Il me faut au moins 2 séances avec {0} pour te dire si tu progresses.", "I need at least 2 workouts with {0} to tell you whether you're progressing.", "أحتاج إلى حصتين على الأقل مع {0} لأخبرك إن كنت تتقدم."],
   ["Ces 30 derniers jours : {0} séances, soit {1} % de ce que tu avais prévu.", "Last 30 days: {0} workouts, {1}% of what you had planned.", "آخر 30 يومًا: {0} حصص، أي {1}٪ مما خططت له."],
+  ["Ces 30 derniers jours : {0} séances.", "Last 30 days: {0} workouts.", "آخر 30 يومًا: {0} حصص."],
   ["Aucune séance ces 30 derniers jours. Reprends avec environ 10 à 20 % de charge en moins, puis remonte sur 2 semaines.", "No workouts in the last 30 days. Restart with about 10 to 20% less weight, then build back up over 2 weeks.", "لا حصص في آخر 30 يومًا. ابدأ من جديد بوزن أقل بنحو 10 إلى 20٪ ثم ارفعه خلال أسبوعين."],
   ["En hausse : {0}.", "Going up: {0}.", "في ارتفاع: {0}."], ["Stable : {0}.", "Steady: {0}.", "ثابت: {0}."], ["En baisse : {0}.", "Going down: {0}.", "في انخفاض: {0}."],
   ["Pas assez travaillé ces 2 dernières semaines : {0}.", "Not trained enough over the last 2 weeks: {0}.", "لم يُدرَّب بما يكفي في آخر أسبوعين: {0}."],
@@ -151,14 +152,14 @@ window.COACH_PERSO = ctx => {
     if (S.seances.length < 2) return {t: [T("Je n'ai pas encore assez de séances pour analyser tes progrès. Enregistre au moins 2 séances avec tes charges, puis redemande-moi.")], acts: [{l: T("Voir mes progrès"), href: "#progres"}]};
     const n = S.seances.filter(s => ago(s.date) < 30).length, reg = ctx.regul(30), t = [];
     if (!n) return {t: [T("Aucune séance ces 30 derniers jours. Reprends avec environ 10 à 20 % de charge en moins, puis remonte sur 2 semaines.")], chips: [T("Montre ma prochaine séance")]};
-    t.push(F("Ces 30 derniers jours : {0} séances, soit {1} % de ce que tu avais prévu.", n, reg));
+    t.push(reg == null ? F("Ces 30 derniers jours : {0} séances.", n) : F("Ces 30 derniers jours : {0} séances, soit {1} % de ce que tu avais prévu.", n, reg));
     const ids = [...new Set(S.seances.filter(s => ago(s.date) < 45).flatMap(s => s.exos.map(e => e.id)))], l = ids.map(etat).filter(Boolean).filter(e => e.h.length >= 3);
     const dire = (ks, ph, tri) => { const x = l.filter(e => ks.includes(e.k)).sort(tri).slice(0, 3); if (x.length) t.push(F(ph, liste(x.map(e => name(e.id) + (ks.includes("stagne") ? "" : " " + pc(e.evo)))))); return x; };
     dire(["monte"], "En hausse : {0}.", (a, b) => b.evo - a.evo); const st = dire(["stable", "stagne"], "Stable : {0}.", (a, b) => b.h.length - a.h.length), ba = dire(["baisse"], "En baisse : {0}.", (a, b) => a.evo - b.evo);
     const ob = EN.oublies(); if (ob.length) t.push(F("Pas assez travaillé ces 2 dernières semaines : {0}.", liste(ob.slice(0, 4).map(x => EN.mNom(x.k)))));
     const w = poidsSur(30); if (w) t.push(F("Poids de corps sur 30 jours : {0}.", LRI(W(w.a) + " → " + W(w.b))));
     const blo = ba[0] || st.find(e => e.k === "stagne"), why = EN.dlWhy(), chips = [];
-    const fin = reg < 70 ? T("Ta priorité : la régularité. Fais d'abord toutes les séances prévues, même plus courtes.") : why ? F("Ta priorité : récupérer. {0} Une semaine de décharge peut t'aider à repartir.", why) : ob.length ? F("Ta priorité : ajouter des séries pour {0}.", EN.mNom(ob[0].k)) : blo ? F("Ta priorité : débloquer {0}. Demande-moi pourquoi il stagne.", name(blo.id)) : T("Continue comme ça : garde les mêmes exercices et ajoute une rep ou un peu de charge quand tu y arrives.");
+    const fin = reg != null && reg < 70 ? T("Ta priorité : la régularité. Fais d'abord toutes les séances prévues, même plus courtes.") : why ? F("Ta priorité : récupérer. {0} Une semaine de décharge peut t'aider à repartir.", why) : ob.length ? F("Ta priorité : ajouter des séries pour {0}.", EN.mNom(ob[0].k)) : blo ? F("Ta priorité : débloquer {0}. Demande-moi pourquoi il stagne.", name(blo.id)) : T("Continue comme ça : garde les mêmes exercices et ajoute une rep ou un peu de charge quand tu y arrives.");
     if (blo) chips.push(F("Pourquoi je stagne : {0} ?", name(blo.id))); if (ob.length) chips.push(T("Quels muscles je néglige ?")); chips.push(T("Quelles charges pour ma prochaine séance ?"));
     return {t, end: fin, chips, acts: [{l: T("Voir mes progrès"), href: "#progres"}]};
   }
