@@ -2,7 +2,9 @@
 
 App de musculation (EN / FR / ES / AR) : suivi des séances et des progrès (poids, mensurations, photos, charges, régularité), ~900 exercices avec photos, guide par muscle, splits, échauffement, volume par muscle, décharge, supersets et exercices perso (`entrainement.js`). Fiches complètes, variantes, alternatives et filtres dans `biblio.js` (textes : `biblio-data.js`). Nutrition (besoins, journal alimentaire, code-barres, plats selon l'objectif, plan de la semaine et liste de courses). Récupération (`bienetre.js`) : sommeil, eau, repos, fatigue, douleurs, routines guidées d'échauffement, de mobilité, d'étirements et de retour au calme. Coach intégré (`coach.js`, et `coach-perso.js` pour les réponses tirées des données de la personne : progrès, charges, programme, planning, repas ; sans service externe). Motivation (`motivation.js`) : série qui respecte les jours de repos, objectifs, défis du mois, badges et rappels par le calendrier du téléphone. Marche hors ligne et s'installe sur l'écran d'accueil.
 
-Photos et exercices : [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (domaine public). Détail des licences : [LICENCES.md](LICENCES.md).
+Photos et exercices : [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (domaine public). Exercise data by [RepDB](https://repdb.co) pour cinq illustrations (`img/ajouts.json`). Détail des licences : [LICENCES.md](LICENCES.md).
+
+Filtrer par muscle : toujours passer par `viseMuscle(exercice, muscle)` (`content.js`). « Haut du dos » (`upper back`) est un groupe de l'app, pas un muscle de la base : trapèzes, rhomboïdes, rowings coudes ouverts et arrière d'épaule. Les photos d'un exercice ajouté vont dans `img/ajouts.json` (`"img": "ajouts"`), car les autres packs restent en cache sur les téléphones.
 
 Produits de marque et codes-barres : [Open Food Facts](https://world.openfoodfacts.org/) (licence ODbL). C'est la seule partie de la nutrition qui demande internet : chaque produit est lu à la demande et gardé sur le téléphone. Ne pas recopier ces données dans nutrition-aliments.js, sinon la licence s'étend à toute la base. Lecture des codes-barres : voir lib/LICENCES.txt.
 

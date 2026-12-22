@@ -81,6 +81,7 @@ const TG = {
   pecs: ["Pectoraux", "pectoraux", ["chest"], 2, ["Milieu des pecs", "Haut des pecs", "Pecs en isolation (écarté)", "Bas des pecs", ["Low_Cable_Crossover", "Incline_Dumbbell_Flyes", "Pushups"]], "pec|pectoraux|pectoral|poitrine|torse|chest|صدر"],
   hautpecs: ["Haut des pecs", "pectoraux", ["chest"], 2, ["Haut des pecs", ["Incline_Dumbbell_Flyes", "Low_Cable_Crossover", "Incline_Cable_Flye"], "Milieu des pecs"], "haut pec|haut pectoraux|haut poitrine|upper chest|صدر علوي|اعلي صدر"],
   dos: ["Dos", "dos", ["lats", "middle back"], 2, ["Dos : largeur (tirage vertical)", "Dos : épaisseur (rowing)", "Dos : grand dorsal en isolation", ["Close-Grip_Front_Lat_Pulldown", "Leverage_High_Row", "Inverted_Row"]], "dos|dorsaux|dorsal|grand dorsal|back|lat|ظهر"],
+  hautdos: ["Haut du dos", "hautdos", ["upper back"], 1.2, [["Wide-Grip_Seated_Cable_Row", "Chest_Supported_Machine_Row", "Dumbbell_Incline_Row", "Lying_T-Bar_Row", "Inverted_Row"], "Arrière d'épaule", "Trapèzes", ["Middle_Back_Shrug", "Suspended_Y_Raise", "Band_Pull_Apart"]], "haut dos|rhomboide|upper back|rhomboid|اعلي ظهر|ظهر علوي"],
   quads: ["Quadriceps", "quadriceps", ["quadriceps"], 2, ["Quadriceps : squat", "Quadriceps : machine", "Quadriceps en isolation", "Jambes : unilatéral (fentes)"], "quadriceps|quadri|quad|cuisse"],
   ischios: ["Ischio-jambiers", "ischios", ["hamstrings"], 1.5, ["Ischios : charnière de hanche", "Ischios : leg curl"], "ischio|ischio jambier|hamstring"],
   fessiers: ["Fessiers", "fessiers", ["glutes", "abductors", "adductors"], 1.4, ["Fessiers", "Jambes : unilatéral (fentes)", ["One-Legged_Cable_Kickback", "Glute_Kickback"], ["Thigh_Abductor", "Single_Leg_Glute_Bridge"]], "fessier|fesse|glute|booty|موخره|موخرات"],
@@ -94,6 +95,8 @@ const TG = {
   lombaires: ["Lombaires", "lombaires", ["lower back"], .8, [["Hyperextensions_Back_Extensions", "Superman"]], "lombaire|bas dos|lower back|اسفل ظهر|قطنيه"],
   avantbras: ["Avant-bras", "avantbras", ["forearms"], .8, [["Palms-Up_Barbell_Wrist_Curl_Over_A_Bench", "Seated_Dumbbell_Palms-Up_Wrist_Curl"], ["Reverse_Barbell_Curl", "Wrist_Roller"]], "avant bras|forearm|ساعد"]
 };
+// L'exercice (fiche de la base) travaille-t-il ce muscle ?
+const vise = (t, e) => !!e && TG[t][2].some(m => m === "upper back" ? viseMuscle(e, m) : e.p[0] === m);
 const SESS = {
   Push: [["pecs", "epaules", "triceps"], "push|push day|poussee|بوش|دفع"],
   Pull: [["dos", "arriere", "biceps"], "pull|pull day|بول"],
@@ -347,7 +350,7 @@ window.COACH = function (ctx) {
       });
       for (const x of g.it) {
         if (x.k === "ex" || x.k === "id") { const ids = x.k === "id" ? [x.v] : Object.values(x.v); (x.neg ? P.no.ex : P.ex).push({ids, v: x.k === "ex" ? x.v : null, id: x.k === "id" ? x.v : null, eq: x.eq, sets: x.sets}); }
-        if (x.k === "mu") { if (x.neg) P.no.mu.push(x.v); else if (!exs.some(y => !y.neg && (y.k === "id" ? [y.v] : Object.values(y.v)).some(id => TG[x.v][2].includes(BY[id]?.p[0])))) P.mu.push(x.v); else P.mu0 = x.v; }
+        if (x.k === "mu") { if (x.neg) P.no.mu.push(x.v); else if (!exs.some(y => !y.neg && (y.k === "id" ? [y.v] : Object.values(y.v)).some(id => vise(x.v, BY[id])))) P.mu.push(x.v); else P.mu0 = x.v; }
         if (x.k === "se" && !x.neg) P.se.push(x.v);
         if (x.k === "sp" && !x.neg) P.sp.push(x.v);
       }
@@ -363,7 +366,7 @@ window.COACH = function (ctx) {
   }
 
   // ---------- Choix des exercices ----------
-  const fits = (id, c) => BY[id] && okEx(id, c.p) && !c.no.has(id) && !(c.eq.length && !c.eq.some(k => EQQ[k].includes(BY[id].q))) && !c.noeq.some(k => EQQ[k].includes(BY[id].q)) && !c.nomu.some(m => TG[m][2].includes(BY[id].p[0]));
+  const fits = (id, c) => BY[id] && okEx(id, c.p) && !c.no.has(id) && !(c.eq.length && !c.eq.some(k => EQQ[k].includes(BY[id].q))) && !c.noeq.some(k => EQQ[k].includes(BY[id].q)) && !c.nomu.some(m => vise(m, BY[id]));
   const cons = (P, d) => { const o = d?.c || {}, p = {...prof()}; const eq = P.eq.length ? P.eq : o.eq || [], ev = [...new Set([...(p.eviter || []), ...(o.zones || []), ...(P.zones || [])])]; if (eq.length) p.materiel = "salle"; p.eviter = ev;
     return {p, eq, zones: [...new Set([...(o.zones || []), ...(P.zones || [])])], noeq: [...(o.noeq || []), ...P.no.eq], nomu: [...(o.nomu || []), ...P.no.mu], no: new Set([...(o.no || []), ...P.no.ex.flatMap(x => x.id ? [x.id] : x.eq ? [x.v[x.eq]] : squatLike(x))])}; };
   // « sans squat » écarte aussi les variantes proches (même groupe d'alternatives que l'exercice principal).
@@ -381,12 +384,12 @@ window.COACH = function (ctx) {
     if (l.length) return l[seed % l.length];
     return cands(g[0]).find(id => fits(id, c) && !used.has(id) && BY[id].p[0] === BY[g[0]].p[0] && BY[id].f === BY[g[0]].f);
   }
-  const tgOf = id => Object.keys(TG).find(k => k !== "hautpecs" && k !== "arriere" && TG[k][2].includes(BY[id]?.p[0]));
+  const tgOf = id => Object.keys(TG).find(k => k !== "hautpecs" && k !== "arriere" && (k !== "hautdos" || BY[id]?.p[0] === "upper back") && vise(k, BY[id]));
   const countOf = (min, p) => { min = min || p.duree || 60; return min <= 30 ? 3 : min <= 45 ? 4 : min <= 60 ? 5 : min <= 75 ? 6 : min <= 90 ? 7 : 8; };
   function cible(id, i, p) {
     const e = BY[id], beg = p.niveau === "Débutant";
     if (/Plank/.test(id)) return "3×45 s";
-    if (e.q === "body only") return e.p[0] === "abdominals" || e.m === "isolation" ? "3×12–15" : ["lats", "middle back", "chest", "triceps", "biceps", "shoulders"].includes(e.p[0]) ? (beg ? "3×max" : "4×max") : "3×12–20";
+    if (e.q === "body only") return e.p[0] === "abdominals" || e.m === "isolation" ? "3×12–15" : ["lats", "upper back", "middle back", "chest", "triceps", "biceps", "shoulders"].includes(e.p[0]) ? (beg ? "3×max" : "4×max") : "3×12–20";
     if (e.p[0] === "calves") return beg ? "3×12–15" : "4×12–15";
     if (e.m !== "compound" || /Fly/.test(id) || lab(id) === "Arrière d'épaule") return "3×12–15";
     if (p.objectif === "force") return i === 0 ? "5×5" : "4×5–6";
@@ -397,7 +400,7 @@ window.COACH = function (ctx) {
   function fill(items, tgs, n, c, seed = 0, focus = []) {
     const used = new Set(items.map(x => x[0])), labs = new Set(items.map(x => lab(x[0])).filter(Boolean)), cnt = {}, slots = {}, add = {};
     tgs = tgs.filter(t => !c.nomu.includes(t)); if (!tgs.length) return [];
-    for (const t of tgs) { cnt[t] = items.filter(x => TG[t][2].includes(BY[x[0]].p[0])).length; slots[t] = TG[t][4].filter(s => !labs.has(s)); add[t] = []; }
+    for (const t of tgs) { cnt[t] = items.filter(x => vise(t, BY[x[0]])).length; slots[t] = TG[t][4].filter(s => !labs.has(s)); add[t] = []; }
     const wt = t => TG[t][3] * (focus.includes(t) ? 2.5 : 1);
     for (let k = items.length; k < n;) {
       const t = tgs.filter(x => slots[x].length).sort((a, b) => (cnt[a] ? 1 : 0) - (cnt[b] ? 1 : 0) || cnt[a] / wt(a) - cnt[b] / wt(b) || tgs.indexOf(a) - tgs.indexOf(b))[0]; if (!t) break;
@@ -424,7 +427,7 @@ window.COACH = function (ctx) {
     const cap = P.n || P.min ? n : tgs.length === 1 ? Math.min(n, 5) : n;
     let extra = [];
     if (!only && (P.mu.length || P.se.length || own.length < 3 || P.n || o.full)) {
-      const per = Object.keys(P.per); if (per.length) for (const t of tgs) { const have = items.filter(x => TG[t][2].includes(BY[x[0]].p[0])); extra.push(...fill(have, [t], P.per[t] || 2, c)); }
+      const per = Object.keys(P.per); if (per.length) for (const t of tgs) { const have = items.filter(x => vise(t, BY[x[0]])); extra.push(...fill(have, [t], P.per[t] || 2, c)); }
       else extra = fill(items, tgs, cap, c, o.seed || 0, P.se.length ? P.mu : []);
     }
     extra.forEach(id => items.push([id, setsTo(P.set || [], cible(id, items.length, c.p))]));
@@ -448,7 +451,7 @@ window.COACH = function (ctx) {
   function edit(P, st) {
     const d = st.draft, c = cons(P, d);
     if (P.is("del")) {
-      const out = new Set([...P.ex, ...P.no.ex].flatMap(x => inDraft(x, d).map(i => i[0]))); [...P.mu, P.mu0].filter(Boolean).forEach(m => d.items.forEach(i => { if (TG[m][2].includes(BY[i[0]].p[0])) out.add(i[0]); }));
+      const out = new Set([...P.ex, ...P.no.ex].flatMap(x => inDraft(x, d).map(i => i[0]))); [...P.mu, P.mu0].filter(Boolean).forEach(m => d.items.forEach(i => { if (vise(m, BY[i[0]])) out.add(i[0]); }));
       P.eq.forEach(k => d.items.forEach(i => { if (EQQ[k].includes(BY[i[0]].q)) out.add(i[0]); }));
       if (!P.ex.length && !P.mu.length && !P.eq.length && !P.no.ex.length && !P.mu0) return null;
       if (!out.size) return shown(T("Cet exercice n'est pas dans ta séance."));
@@ -531,8 +534,11 @@ window.COACH = function (ctx) {
     if (["douleur poitrine", "mal poitrine", "chest pain", "الم صدر", "malaise", "evanoui", "vertige", "faint", "mal coeur", "essouffle anormal"].some(all)) return {t: [T("Douleur dans la poitrine, malaise ou essoufflement anormal : arrête tout de suite l'effort et appelle les urgences (15 ou 112, ou le numéro de ton pays). Ne reprends pas l'entraînement avant d'avoir vu un médecin.")]};
     if (P.is("pain") && t?.id !== "courb") {
       P.zones = Object.entries(ZW).filter(([, v]) => v.split("|").some(all)).map(([k]) => k);
+      // « Mal au haut du dos » : ce n'est pas la zone « bas du dos », et ce n'est pas une demande de séance pour ce muscle.
+      const haut = P.mu.includes("hautdos");
+      if (haut) { P.zones = P.zones.filter(z => z !== "dos"); P.mu = P.mu.filter(m => m !== "hautdos"); has = P.ex.length || P.mu.length || P.se.length; }
       const txt = T("Si tu as mal pendant un exercice, arrête-le : on ne force pas sur une douleur d'articulation. Garde les mouvements qui ne font pas mal, avec une charge légère. Si la douleur dure plus de quelques jours, est forte ou suit un choc, vois un médecin ou un kiné.");
-      if (P.zones.length || !noun) {
+      if (P.zones.length || !noun || haut) {
         // Le muscle douloureux n'est pas une demande de séance pour ce muscle.
         const zm = {epaules: ["epaules"], dos: ["dos", "lombaires"], genoux: [], coudes: []}; P.mu = P.mu.filter(m => !P.zones.some(z => zm[z].includes(m)));
         if (noun && !hard && (P.ex.length || P.mu.length || P.se.length)) { const r = build(P, st); r.t.splice(1, 0, P.zones.length ? F("J'ai adapté la séance pour ménager cette zone : {0}.", P.zones.map(z => T(ctx.ZONES[z])).join(", ")) : ""); r.t = r.t.filter(Boolean); r.end = txt; return r; }

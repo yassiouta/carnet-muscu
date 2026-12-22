@@ -80,6 +80,38 @@ window.MUSCLES = [
   ]
 },
 {
+  id: "hautdos", nom: "Haut du dos", packs: ["upper back"],
+  resume: "Le haut du dos rapproche les omoplates et tient les épaules en arrière : trapèzes, rhomboïdes et arrière d'épaule.",
+  anatomie: "Les trapèzes vont du cou au milieu du dos. Les rhomboïdes, en dessous, relient la colonne aux omoplates. L'arrière d'épaule (deltoïde postérieur) et le grand rond complètent la zone.",
+  fonctions: ["Rapprocher les omoplates", "Tirer le bras vers l'arrière (postérieur)", "Hausser les épaules"],
+  comment: [
+    "Choisis un rowing coudes ouverts (prise large ou poitrine appuyée) : c'est lui qui vise le haut du dos. Coudes près du corps, c'est surtout le grand dorsal.",
+    "Ajoute un exercice pour l'arrière d'épaule : face pull, oiseau ou butterfly inversé.",
+    "Finis par un shrug : debout pour le haut des trapèzes, poitrine appuyée sur un banc incliné pour le milieu.",
+    "Marque une seconde d'arrêt, omoplates serrées, à chaque répétition."
+  ],
+  volume: "8 à 24 séries par semaine, rowings compris", reps: "8–12 reps sur les rowings, 12–20 sur le reste", frequence: "2 fois par semaine",
+  exos: [
+    { id: "Dumbbell_Incline_Row", fr: "Rowing haltères sur banc incliné", type: "Base",
+      etapes: ["Banc à 30–45°, poitrine appuyée sur le dossier, un haltère dans chaque main.", "Laisse pendre les bras, épaules basses.", "Tire les coudes vers le haut en les ouvrant à environ 60° du corps.", "Serre les omoplates 1 seconde puis redescends lentement."],
+      erreurs: ["Décoller la poitrine du banc", "Hausser les épaules"] },
+    { id: "Wide-Grip_Seated_Cable_Row", fr: "Tirage horizontal prise large (poulie basse)", type: "Base",
+      etapes: ["Longue barre à la poulie basse, mains plus larges que les épaules, paumes vers le bas.", "Buste droit, bras tendus.", "Tire vers le bas de la poitrine, coudes ouverts.", "Serre les omoplates 1 seconde puis reviens lentement."],
+      erreurs: ["Se balancer d'avant en arrière", "Coudes collés au corps (ça devient un exercice de grand dorsal)"] },
+    { id: "Chest_Supported_Machine_Row", fr: "Rowing à la machine, poitrine appuyée", type: "Base",
+      etapes: ["Règle le siège : poignées à hauteur de poitrine.", "Poitrine contre le coussin, bras tendus.", "Tire les coudes vers l'arrière et serre les omoplates.", "Contrôle le retour."],
+      erreurs: ["Décoller la poitrine du coussin", "Hausser les épaules"] },
+    "Face_Pull", "Reverse_Machine_Flyes",
+    { id: "Middle_Back_Shrug", fr: "Shrug du milieu du dos sur banc incliné", type: "Isolation",
+      etapes: ["Poitrine appuyée sur un banc incliné, un haltère dans chaque main.", "Bras tendus, rapproche les omoplates sans plier les coudes.", "Pause 1 seconde, redescends."],
+      erreurs: ["Plier les bras", "Charge trop lourde"] },
+    { id: "Suspended_Y_Raise", fr: "Élévation en Y aux sangles", type: "Isolation",
+      etapes: ["Sangles devant toi, bras tendus, corps droit penché en arrière.", "Monte les bras en Y au-dessus de la tête.", "Reviens lentement."],
+      erreurs: ["Plier les bras", "Hausser les épaules", "Bassin qui s'affaisse"] },
+    "Dumbbell_Shrug"
+  ]
+},
+{
   id: "epaules", nom: "Épaules", packs: ["shoulders"],
   resume: "Le deltoïde a trois faisceaux : avant, côté et arrière. Le côté donne la largeur des épaules.",
   anatomie: "Deltoïde antérieur (avant), latéral (côté) et postérieur (arrière). La coiffe des rotateurs, en profondeur, stabilise l'articulation.",
@@ -423,6 +455,15 @@ window.MUSCLES = [
   ]
 }
 ];
+// Un identifiant seul dans `exos` reprend la technique écrite dans la fiche d'un autre muscle.
+window.MUSCLES.forEach(m => { m.exos = m.exos.map(x => typeof x === "string" ? window.MUSCLES.flatMap(y => y.exos).find(y => y.id === x) : x); });
+
+// « Haut du dos » est un groupe de l'app : la base range ces exercices dans trapèzes, épaules et milieu du dos.
+// Il réunit tous les exercices de trapèzes et ceux de cette liste (rowings coudes ouverts, arrière d'épaule, rhomboïdes).
+const HAUT_DOS = new Set(["Bent_Over_Two-Dumbbell_Row", "Bodyweight_Mid_Row", "Chest_Supported_Machine_Row", "Dumbbell_Incline_Row", "Incline_Bench_Pull", "Inverted_Row", "Inverted_Row_with_Straps", "Lying_Cambered_Barbell_Row", "Lying_T-Bar_Row", "Middle_Back_Shrug", "Rhomboids-SMR", "Suspended_Row", "Upper_Back_Stretch", "Wide-Grip_Seated_Cable_Row",
+  "Back_Flyes_-_With_Bands", "Band_Pull_Apart", "Barbell_Rear_Delt_Row", "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench", "Bent_Over_Low-Pulley_Side_Lateral", "Cable_Rear_Delt_Fly", "Cable_Rope_Rear-Delt_Rows", "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise", "Dumbbell_Lying_Rear_Lateral_Raise", "Face_Pull", "Low_Pulley_Row_To_Neck", "Lying_Rear_Delt_Raise", "Reverse_Flyes", "Reverse_Flyes_With_External_Rotation", "Reverse_Machine_Flyes", "Seated_Bent-Over_Rear_Delt_Raise", "Sled_Reverse_Flye", "Suspended_Face_Pull"]);
+// L'exercice e travaille-t-il surtout le muscle m ? À utiliser partout où l'on filtre par muscle.
+window.viseMuscle = (e, m) => !!e && (e.p.includes(m) || (m === "upper back" && (e.p.includes("traps") || HAUT_DOS.has(e.id))));
 
 // Splits : organisation de la semaine
 window.SPLITS = [
@@ -579,9 +620,9 @@ window.ALTS = [
   ["Pecs en isolation (écarté)", ["Butterfly","Cable_Crossover","Dumbbell_Flyes","Flat_Bench_Cable_Flyes","Incline_Cable_Flye","Low_Cable_Crossover","Incline_Dumbbell_Flyes"]],
   ["Épaules : développé", ["Seated_Dumbbell_Press","Standing_Military_Press","Machine_Shoulder_Military_Press","Leverage_Shoulder_Press","Smith_Machine_Overhead_Shoulder_Press","Seated_Cable_Shoulder_Press","Arnold_Dumbbell_Press"]],
   ["Épaules : côté (largeur)", ["Side_Lateral_Raise","Cable_Seated_Lateral_Raise","Seated_Side_Lateral_Raise","Standing_Low-Pulley_Deltoid_Raise","Lying_One-Arm_Lateral_Raise"]],
-  ["Arrière d'épaule", ["Reverse_Machine_Flyes","Face_Pull","Reverse_Flyes","Cable_Rear_Delt_Fly","Seated_Bent-Over_Rear_Delt_Raise"]],
+  ["Arrière d'épaule", ["Reverse_Machine_Flyes","Face_Pull","Reverse_Flyes","Cable_Rear_Delt_Fly","Seated_Bent-Over_Rear_Delt_Raise","Suspended_Face_Pull"]],
   ["Dos : largeur (tirage vertical)", ["Wide-Grip_Lat_Pulldown","Pullups","Chin-Up","Close-Grip_Front_Lat_Pulldown","V-Bar_Pulldown","Underhand_Cable_Pulldowns","One_Arm_Lat_Pulldown","Band_Assisted_Pull-Up"]],
-  ["Dos : épaisseur (rowing)", ["Seated_Cable_Rows","Bent_Over_Barbell_Row","One-Arm_Dumbbell_Row","T-Bar_Row_with_Handle","Leverage_High_Row","Leverage_Iso_Row","Lying_T-Bar_Row","Seated_One-arm_Cable_Pulley_Rows","Smith_Machine_Bent_Over_Row"]],
+  ["Dos : épaisseur (rowing)", ["Seated_Cable_Rows","Bent_Over_Barbell_Row","One-Arm_Dumbbell_Row","T-Bar_Row_with_Handle","Leverage_High_Row","Leverage_Iso_Row","Lying_T-Bar_Row","Seated_One-arm_Cable_Pulley_Rows","Smith_Machine_Bent_Over_Row","Wide-Grip_Seated_Cable_Row","Chest_Supported_Machine_Row"]],
   ["Dos : grand dorsal en isolation", ["Straight-Arm_Pulldown","Rope_Straight-Arm_Pulldown","Bent-Arm_Dumbbell_Pullover"]],
   ["Biceps", ["Barbell_Curl","EZ-Bar_Curl","Dumbbell_Alternate_Bicep_Curl","Machine_Bicep_Curl","Standing_Biceps_Cable_Curl","Preacher_Curl","Machine_Preacher_Curls","Cable_Preacher_Curl","Concentration_Curls"]],
   ["Biceps en étirement", ["Incline_Dumbbell_Curl","Overhead_Cable_Curl"]],
@@ -600,7 +641,7 @@ window.ALTS = [
   ["Abdominaux", ["Cable_Crunch","Ab_Crunch_Machine","Hanging_Leg_Raise","Knee_Hip_Raise_On_Parallel_Bars","Ab_Roller","Crunches"]],
   ["Gainage", ["Plank","Pallof_Press"]],
   ["Fessiers", ["Barbell_Hip_Thrust","Barbell_Glute_Bridge","Glute_Kickback","One-Legged_Cable_Kickback"]],
-  ["Trapèzes", ["Barbell_Shrug","Dumbbell_Shrug","Leverage_Shrug","Cable_Shrugs","Smith_Machine_Behind_the_Back_Shrug"]]
+  ["Trapèzes", ["Barbell_Shrug","Dumbbell_Shrug","Leverage_Shrug","Cable_Shrugs","Smith_Machine_Shrug","Smith_Machine_Behind_the_Back_Shrug"]]
 ];
 
 // Noms français des alternatives qui n'ont pas de fiche détaillée
@@ -624,7 +665,7 @@ window.FRX = {
   "Smith_Machine_Stiff-Legged_Deadlift":"Soulevé jambes tendues à la Smith machine","Standing_Leg_Curl":"Leg curl debout (unilatéral)","Ball_Leg_Curl":"Leg curl sur swiss ball",
   "Trap_Bar_Deadlift":"Soulevé de terre trap bar","Sumo_Deadlift":"Soulevé de terre sumo","Smith_Machine_Calf_Raise":"Mollets à la Smith machine","Standing_Dumbbell_Calf_Raise":"Mollets debout haltère",
   "Ab_Crunch_Machine":"Crunch à la machine","Knee_Hip_Raise_On_Parallel_Bars":"Relevés de genoux à la chaise romaine","One-Legged_Cable_Kickback":"Kickback fessier à la poulie",
-  "Leverage_Shrug":"Shrug à la machine","Cable_Shrugs":"Shrug à la poulie","Smith_Machine_Behind_the_Back_Shrug":"Shrug à la Smith machine"
+  "Leverage_Shrug":"Shrug à la machine","Cable_Shrugs":"Shrug à la poulie","Smith_Machine_Behind_the_Back_Shrug":"Shrug à la Smith machine","Smith_Machine_Shrug":"Shrug à la Smith machine, barre devant","Suspended_Face_Pull":"Face pull aux sangles"
 };
 
 // Guide d'utilisation de l'application (étape par étape)

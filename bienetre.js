@@ -250,7 +250,7 @@ function pause() {
 document.addEventListener("visibilitychange", () => { if (P && !document.hidden) veille(true); });
 
 // Routine adaptée aux muscles d'une séance.
-const BAS = new Set(["quadriceps", "hamstrings", "glutes", "calves", "adductors", "abductors"]), HAUT = new Set(["chest", "lats", "middle back", "shoulders", "biceps", "triceps", "forearms", "traps", "neck"]);
+const BAS = new Set(["quadriceps", "hamstrings", "glutes", "calves", "adductors", "abductors"]), HAUT = new Set(["chest", "lats", "upper back", "middle back", "shoulders", "biceps", "triceps", "forearms", "traps", "neck"]);
 function zoneDe(exos) { const m = exos.map(e => BY[e.id]?.p[0]), b = m.some(x => BAS.has(x)), h = m.some(x => HAUT.has(x)); return b && !h ? "bas" : h && !b ? "haut" : "tout"; }
 const reco = (p, exos, titre) => { const r = RT[p + "-" + zoneDe(exos)]; return `<div class="card soft"><h3>${T(titre)}</h3><p class="small">${T(r[2])} · ${F("{0} min", minutes(r))}</p><button class="btn sm" data-be="rout" data-v="${r[0]}">${T("Voir la routine")}</button></div>`; };
 const echaufSeance = () => S.active ? reco("w", S.active.exos, "Guidé pour ta séance") : "";

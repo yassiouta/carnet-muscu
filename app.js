@@ -1,6 +1,6 @@
 {
 // ---------- Libellés ----------
-const MUS = {abdominals:"Abdominaux",abductors:"Abducteurs",adductors:"Adducteurs",biceps:"Biceps",calves:"Mollets",chest:"Pectoraux",forearms:"Avant-bras",glutes:"Fessiers",hamstrings:"Ischio-jambiers",lats:"Grand dorsal","lower back":"Lombaires","middle back":"Milieu du dos",neck:"Cou",quadriceps:"Quadriceps",shoulders:"Épaules",traps:"Trapèzes",triceps:"Triceps"};
+const MUS = {abdominals:"Abdominaux",abductors:"Abducteurs",adductors:"Adducteurs",biceps:"Biceps",calves:"Mollets",chest:"Pectoraux",forearms:"Avant-bras",glutes:"Fessiers",hamstrings:"Ischio-jambiers",lats:"Grand dorsal","upper back":"Haut du dos","middle back":"Milieu du dos","lower back":"Lombaires",neck:"Cou",quadriceps:"Quadriceps",shoulders:"Épaules",traps:"Trapèzes",triceps:"Triceps"};
 const EQ = {"body only":"Poids du corps",barbell:"Barre",other:"Autre",dumbbell:"Haltères",cable:"Poulie",machine:"Machine",kettlebells:"Kettlebell",bands:"Élastiques","medicine ball":"Médecine-ball","exercise ball":"Swiss ball","foam roll":"Rouleau","e-z curl bar":"Barre EZ"};
 const LVL = {beginner:"Débutant",intermediate:"Intermédiaire",expert:"Expert"};
 const CAT = {warmup:"Échauffement",strength:"Musculation",stretching:"Étirement",plyometrics:"Pliométrie",powerlifting:"Force athlétique","olympic weightlifting":"Haltérophilie",cardio:"Cardio",strongman:"Strongman"};
@@ -165,7 +165,8 @@ async function del(c, id) {
 
 // ---------- Photos (packs par muscle) ----------
 const PACK = {}, IMG = {};
-const packOf = id => (BY[id]?.p?.[0] || "other").replace(/ /g, "-");
+// img : pack à part (ajouts.json) pour les exercices ajoutés à la base, car les anciens packs restent en cache sur les téléphones.
+const packOf = id => (BY[id]?.img || BY[id]?.p?.[0] || "other").replace(/ /g, "-");
 function loadPack(p) {
   if (!PACK[p]) PACK[p] = fetch("img/" + p + ".json").then(r => r.json()).then(o => {
     for (const [id, arr] of Object.entries(o)) IMG[id] = arr.map(b64 => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u], {type: "image/webp"})); });
@@ -650,7 +651,7 @@ function vMuscles() {
     <div class="card"><h3>${T("Comment le travailler")}</h3><ul>${m.comment.map(f => `<li>${esc(T(f))}</li>`).join("")}</ul></div></div>
    </section>
    <section class="wrap sec"><h2>${T("Les exercices essentiels")}</h2>
-    ${m.exos.map(x => `<div class="exrow"><div><button style="all:unset;cursor:pointer;display:block" data-open="${esc(x.id)}">${ph(x.id, "anim")}</button></div>
+    ${m.exos.map(x => `<div class="exrow"><div><button style="all:unset;cursor:pointer;display:block;width:100%" data-open="${esc(x.id)}">${ph(x.id, "anim")}</button></div>
       <div><div class="row"><h3>${esc(name(x.id))}</h3><span class="tag">${esc(T(x.type))}</span></div>
       <ol class="steps">${x.etapes.map(s => `<li>${esc(T(s))}</li>`).join("")}</ol>
       <p class="small"><b>${T("Erreurs à éviter :")}</b> ${x.erreurs.map(z => esc(T(z))).join(" · ")}</p>
@@ -698,7 +699,7 @@ function recOf(id) { const h = histOf(id); if (!h.length) return null; const pdc
 let pickM = "chest", pickQ = "", pickSel = new Set();
 function pickerHtml() {
   const t = pickQ.trim().toLowerCase();
-  const list = EX.filter(e => (!pickM || e.p.includes(pickM)) && (t || e.c === "strength" || e.c === "powerlifting") && (!t || BI.cherche(e, t)))
+  const list = EX.filter(e => (!pickM || viseMuscle(e, pickM)) && (t || e.c === "strength" || e.c === "powerlifting") && (!t || BI.cherche(e, t)))
     .sort((a, b) => rang(b) - rang(a) || name(a.id).localeCompare(name(b.id))).slice(0, 60);
   return list.map(e => `<button class="pick ${pickSel.has(e.id) ? "sel" : ""}" data-pick="${esc(e.id)}">${ph(e.id)}<span><b>${esc(name(e.id))}</b><br><span class="mute small">${esc(T(EQ[e.q] || "Sans matériel"))}</span></span></button>`).join("") || `<p class="mute">${T("Aucun exercice trouvé.")}</p>`;
 }
@@ -838,7 +839,7 @@ function tune(id, c, i, p) {
   let n = parseInt(c) || 3, r = String(c).split("×")[1] || "10"; const e = BY[id];
   if (p.niveau === "Débutant") n = Math.min(n, 3); else if (p.niveau === "Avancé" && i < 2) n = Math.min(5, n + 1);
   if (p.objectif === "endurance" && /^\d+([–-]\d+)?$/.test(r)) r = e.m === "compound" ? "12–15" : "15–20";
-  if (p.prio?.length && e.p.some(m => MUSCLES.some(x => p.prio.includes(x.id) && x.packs.includes(m)))) n = Math.min(p.niveau === "Débutant" ? 4 : 6, n + 1);
+  if (p.prio?.length && MUSCLES.some(x => p.prio.includes(x.id) && x.packs.some(m => viseMuscle(e, m)))) n = Math.min(p.niveau === "Débutant" ? 4 : 6, n + 1);
   return [id, n + "×" + r];
 }
 const NIVT = {"Débutant": "Niveau débutant : 3 séries par exercice et des mouvements plus simples à apprendre.", "Avancé": "Niveau avancé : une série de plus sur les deux premiers exercices et un dropset à la fin."};
@@ -862,7 +863,7 @@ function adapt(items, p) {
     if (id !== id1) chg++;
     seen.add(id); if (GRP[id]) grp.add(GRP[id].lab);
     const lo = (repsRange(c) || [0, 99])[1] <= 10 && BY[id].m === "isolation" && BY[id0]?.m === "compound";
-    out.push([id, isPdc(id) && !isPdc(id0) && !/max/.test(c) ? parseInt(c) + (["chest", "lats", "middle back", "triceps", "biceps", "shoulders"].includes(BY[id].p[0]) ? "×max" : "×12–20") : lo ? parseInt(c) + "×12–15" : id === facile && !isPdc(id) && BY[id].m === "compound" ? parseInt(c) + "×8–12" : c]);
+    out.push([id, isPdc(id) && !isPdc(id0) && !/max/.test(c) ? parseInt(c) + (["chest", "lats", "upper back", "middle back", "triceps", "biceps", "shoulders"].includes(BY[id].p[0]) ? "×max" : "×12–20") : lo ? parseInt(c) + "×12–15" : id === facile && !isPdc(id) && BY[id].m === "compound" ? parseInt(c) + "×8–12" : c]);
   }
   const max = DUREE_MAX[p.duree] || 99; if (out.length > max) { rm += out.length - max; out.length = max; }
   out.forEach((x, i) => out[i] = tune(x[0], x[1], i, p));
@@ -1008,7 +1009,7 @@ function vParametres() {
    <div class="card set"><h3>${T("Sauvegarde")}</h3><p class="small">${T("Tes données sont enregistrées seulement sur ce téléphone. Fais une sauvegarde de temps en temps : tu pourras la restaurer si tu changes de téléphone ou si tu effaces les données du navigateur.")}</p>
     <div class="row"><button class="btn sm" data-export>${T("Exporter mes données")}</button><label class="btn sm ghost" style="cursor:pointer">${T("Restaurer une sauvegarde")}<input type="file" id="importF" accept=".json,application/json" hidden></label></div></div>
    <div class="card set danger"><h3>${T("Réinitialiser l'application")}</h3><p class="small">${T("Efface toutes tes séances, programmes, poids et réglages de ce téléphone. Tu repars de zéro avec le questionnaire.")}</p><button class="btn sm red" data-reset>${T("Réinitialiser")}</button></div>
-   <p class="note" style="text-align:center">Carnet de muscu</p>
+   <p class="note" style="text-align:center">Carnet de muscu<br><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>
   </section>`;
 }
 function setPref(k, v) {
