@@ -53,7 +53,7 @@ const S = {
   exos: store.get("exos", []),
   prefs: store.get("prefs", {repos: 90, split: null}),
   active: store.get("active", null),
-  lib: {q: "", m: "chest", eq: "", cat: "strength", n: 30},
+  lib: {q: "", m: "chest", eq: "", cat: "strength", lvl: "", mv: "", n: 30},
   muscle: null, progEx: null
 };
 // Unités : tout est enregistré en kg ; l'affichage et la saisie suivent prefs.unit (kg ou lb).
@@ -442,22 +442,12 @@ function enchaine({r, msg, go}) {
 
 // ---- Bibliothèque ----
 const rang = e => e.perso ? 2 : FR[e.id] ? 1 : 0;
-function filtered() {
-  const {q, m, eq, cat} = S.lib, t = q.trim().toLowerCase(), wu = cat === "warmup";
-  return EX.filter(e => (wu ? WU.has(e.id) : (!cat || e.c === cat)) && (!m || e.p.includes(m)) && (!eq || e.q === eq) && (!t || (e.n + " " + (FR[e.id] || "") + " " + (window.AR_NAMES?.[e.id] || "")).toLowerCase().includes(t)))
-    .sort((a, b) => rang(b) - rang(a) || a.n.localeCompare(b.n));
-}
-const exCard = e => `<button class="ex" data-open="${esc(e.id)}">${ph(e.id)}<h4>${esc(name(e.id))}</h4><div class="tags"><span class="tag">${esc(T(MUS[e.p[0]] || e.p[0]))}</span><span class="tag g">${esc(T(EQ[e.q] || "Sans matériel"))}</span>${e.perso ? `<span class="tag g">${T("Mon exercice")}</span>` : ""}${TECH[e.id] ? `<span class="tag g">${T("Guide détaillé")}</span>` : ""}</div></button>`;
+const exCard = e => `<button class="ex" data-open="${esc(e.id)}">${ph(e.id)}<h4>${esc(name(e.id))}</h4><div class="tags"><span class="tag">${esc(T(MUS[e.p[0]] || e.p[0]))}</span><span class="tag g">${esc(T(EQ[e.q] || "Sans matériel"))}</span>${BI.niveau(e) ? `<span class="tag g">${esc(T(LVL[BI.niveau(e)]))}</span>` : ""}${e.perso ? `<span class="tag g">${T("Mon exercice")}</span>` : ""}${TECH[e.id] ? `<span class="tag g">${T("Guide détaillé")}</span>` : ""}</div></button>`;
 function vExercices() {
-  const L = S.lib, list = filtered();
-  const opts = (o, v, all) => `<option value="">${T(all)}</option>` + Object.entries(o).map(([k, n]) => `<option value="${esc(k)}" ${k === v ? "selected" : ""}>${esc(T(n))}</option>`).join("");
-  return `<section class="band"><div class="wrap"><h1>${T("Exercices")}</h1><p class="mute">${F("{0} exercices de salle, chacun avec deux photos (position de départ et d'arrivée) et les instructions. Les exercices avec le badge « Guide détaillé » ont une fiche technique pas à pas.", EX.length)}</p><button class="btn ghost" data-en="xnew" style="margin-top:10px">${T("+ Créer mon exercice")}</button></div></section>
-  <section class="wrap"><div class="filters">
-    <input class="f q" id="libQ" type="search" placeholder="${T("Rechercher (ex : squat, curl, développé…)")}" value="${esc(L.q)}" aria-label="${T("Rechercher un exercice")}">
-    <select class="f" id="libM" aria-label="${T("Muscle")}">${opts(MUS, L.m, "Tous les muscles")}</select>
-    <select class="f" id="libE" aria-label="${T("Matériel")}">${opts(EQ, L.eq, "Tout le matériel")}</select>
-    <select class="f" id="libC" aria-label="${T("Type")}">${opts(CAT, L.cat, "Tous les types")}</select>
-  </div>${L.cat === "warmup" ? `<div style="margin:6px 0 16px">${wuHtml(false)}</div>` : ""}<p class="mute small" id="libN">${F("{0} résultats", list.length)}</p>
+  const L = S.lib, list = BI.filtered();
+  return `<section class="band"><div class="wrap"><h1>${T("Exercices")}</h1><p class="mute">${F("{0} exercices de salle, chacun avec sa fiche : photos, muscles, matériel, difficulté, étapes, respiration, erreurs, conseils, variantes et alternatives. Le badge « Guide détaillé » signale les exercices essentiels, expliqués pas à pas.", EX.length)}</p><button class="btn ghost" data-en="xnew" style="margin-top:10px">${T("+ Créer mon exercice")}</button></div></section>
+  <section class="wrap">${BI.filtres()}${L.cat === "warmup" ? `<div style="margin:6px 0 16px">${wuHtml(false)}</div>` : ""}<p class="mute small" id="libN">${F("{0} résultats", list.length)}</p>
+  ${list.length ? "" : `<div class="card"><p>${T("Aucun exercice ne correspond à ces critères.")}</p>${L.q ? `<button class="btn" data-libq>${T("Chercher dans tous les exercices")}</button>` : `<button class="btn" data-libreset>${T("Tout effacer")}</button>`}</div>`}
   <div class="grid" id="libG">${list.slice(0, L.n).map(exCard).join("")}</div>
   ${list.length > L.n ? `<div class="row" style="justify-content:center;margin:20px 0"><button class="btn ghost" data-more>${F("Afficher plus ({0} restants)", list.length - L.n)}</button></div>` : ""}
   </section>`;
@@ -469,18 +459,17 @@ function openSheet(html) { $("#sheetIn").innerHTML = `<button class="close" data
 function closeSheet() { $("#sheet").hidden = true; $("#sheetIn").innerHTML = ""; document.body.style.overflow = ""; }
 function exSheet(id) {
   const e = BY[id]; if (!e) return;
-  const t = TECH[id], h = histOf(id), tr = LANG === "en" ? null : store.get(LANG === "fr" ? "trad:" + id : "trad:" + LANG + ":" + id, null);
+  const h = histOf(id), tr = LANG === "en" ? null : store.get(LANG === "fr" ? "trad:" + id : "trad:" + LANG + ":" + id, null);
   const best = h.length ? Math.max(...h.map(x => x.rm)) : 0;
   openSheet(`<h2 class="ttl">${esc(name(id))}</h2>${name(id) !== e.n ? `<p class="mute small" dir="ltr" style="text-align:start">${esc(e.n)}</p>` : ""}
    <div class="ph anim" data-ex="${esc(id)}" style="margin:12px 0"></div>
    ${EN.exBtns(id)}${e.perso ? "" : `<p class="note">${T("Les deux photos alternent : position de départ, puis position d'arrivée.")}</p>`}
-   <div class="row" style="margin:8px 0">${e.p.map(m => `<span class="tag">${esc(T(MUS[m] || m))}</span>`).join("")}${e.s.map(m => `<span class="tag g">${esc(T(MUS[m] || m))} (${T("secondaire")})</span>`).join("")}<span class="tag g">${esc(T(EQ[e.q] || "Sans matériel"))}</span>${LVL[e.l] ? `<span class="tag g">${esc(T(LVL[e.l]))}</span>` : ""}${e.m ? `<span class="tag g">${T(e.m === "compound" ? "Polyarticulaire" : "Isolation")}</span>` : ""}</div>
+   ${BI.video(e)}
    ${S.active ? `<button class="btn wide" data-addto="${esc(id)}" style="margin:10px 0">${T("Ajouter à ma séance en cours")}</button>` : `<button class="btn wide" data-solo="${esc(id)}" style="margin:10px 0">${T("Démarrer une séance avec cet exercice")}</button>`}
    ${h.length ? `<div class="kpis"><div><b>${T("Mon record")}</b><span class="pr">${esc(recOf(id).txt)}</span></div><div><b>${T("Dernière fois")}</b>${esc(setsTxt(h[0].sets))}</div><div><b>${T("Séances")}</b>${h.length}</div></div><a href="#progres" data-prog="${esc(id)}">${T("Voir le graphique de progression")}</a>` : ""}
-   ${t ? `<h3 style="margin-top:18px">${T("Comment le faire")}</h3><ol class="steps">${t.etapes.map(s => `<li>${esc(T(s))}</li>`).join("")}</ol><h3>${T("Erreurs à éviter")}</h3><ul class="err">${t.erreurs.map(s => `<li>${esc(T(s))}</li>`).join("")}</ul>` : ""}
-   ${GRP[id] ? `<h3 style="margin-top:18px">${T("Alternatives :")} ${esc(T(GRP[id].lab))}</h3><div class="list" style="margin:8px 0">${GRP[id].ids.filter(y => y !== id).map(y => `<button class="pick" data-open="${esc(y)}">${ph(y)}<span><b>${esc(name(y))}</b><br><span class="mute small">${esc(T(EQ[BY[y]?.q] || ""))}</span></span></button>`).join("")}</div>` : ""}
-   ${e.perso ? (e.i.length ? `<h3 style="margin-top:18px">${T("Notes")}</h3>${e.i.map(x => `<p>${esc(x)}</p>`).join("")}` : "") : `<h3 style="margin-top:18px">${T(t ? "Instructions détaillées" : "Instructions")}</h3>
-   <div id="instr">${tr ? `<ol class="steps">${tr.map(s => `<li>${esc(s)}</li>`).join("")}</ol>` : `<ol class="steps" lang="en" dir="ltr">${e.i.map(s => `<li>${esc(s)}</li>`).join("")}</ol>${LANG === "en" || STANDALONE ? "" : `<button class="btn sm ghost" data-trad="${esc(id)}">${T("Traduire en français")}</button> <span class="note" id="tradMsg">${T("(texte d'origine en anglais)")}</span>`}`}</div>`}`);
+   ${BI.resume(e)}${BI.corps(e)}
+   ${BI.technique(e, tr, LANG === "en" || STANDALONE ? "" : `<button class="btn sm ghost" data-trad="${esc(id)}">${T("Traduire en français")}</button> <span class="note" id="tradMsg">${T("(texte d'origine en anglais)")}</span>`)}
+   ${BI.liens(e)}`);
 }
 async function traduire(id) {
   const msg = $("#tradMsg"); if (msg) msg.textContent = T("Traduction en cours…");
@@ -638,7 +627,7 @@ function recordsHtml(exs) {
 let pickM = "chest", pickQ = "", pickSel = new Set();
 function pickerHtml() {
   const t = pickQ.trim().toLowerCase();
-  const list = EX.filter(e => (!pickM || e.p.includes(pickM)) && (t || e.c === "strength" || e.c === "powerlifting") && (!t || (e.n + " " + (FR[e.id] || "") + " " + (window.AR_NAMES?.[e.id] || "")).toLowerCase().includes(t)))
+  const list = EX.filter(e => (!pickM || e.p.includes(pickM)) && (t || e.c === "strength" || e.c === "powerlifting") && (!t || BI.cherche(e, t)))
     .sort((a, b) => rang(b) - rang(a) || a.n.localeCompare(b.n)).slice(0, 60);
   return list.map(e => `<button class="pick ${pickSel.has(e.id) ? "sel" : ""}" data-pick="${esc(e.id)}">${ph(e.id)}<span><b>${esc(name(e.id))}</b><br><span class="mute small">${esc(T(EQ[e.q] || "Sans matériel"))}</span></span></button>`).join("") || `<p class="mute">${T("Aucun exercice trouvé.")}</p>`;
 }
@@ -996,6 +985,9 @@ document.addEventListener("click", ev => {
   if (d.bup) { const i = +d.bup; if (i > 0) [i - 2, i - 1, i].forEach(k => delete BLD.exos[k]?.[2]?.ss); if (i > 0) [BLD.exos[i - 1], BLD.exos[i]] = [BLD.exos[i], BLD.exos[i - 1]]; return builder(); }
   if (d.brm) { BLD.exos.splice(+d.brm, 1); return builder(); }
   if ("bsave" in d) { if (!BLD.exos.length) return toast(T("Ajoute au moins un exercice")); put("programmes", {id: BLD.id, nom: BLD.nom.trim() || T("Mon programme"), exos: BLD.exos}); BLD = null; closeSheet(); render(); return toast(T("Programme enregistré")); }
+  if ("video" in d) { if (navigator.onLine === false) { ev.preventDefault(); toast(T("Pas de connexion : les vidéos demandent internet")); } return; }
+  if (d.eq) { S.lib.eq = S.lib.eq === d.eq ? "" : d.eq; S.lib.n = 30; const x = t.parentElement.scrollLeft; libRefresh(); $(".bib .chips").scrollLeft = x; return; }
+  if ("libreset" in d || "libq" in d) { S.lib = {...BI.VIDE, q: "libq" in d ? S.lib.q : ""}; return libRefresh(); }
   if (d.open) { ev.preventDefault(); return exSheet(d.open); }
   if (d.startSplit) { const sp = SPLITS.find(x => x.id === d.startSplit); const go = () => newWorkout(d.nom, splitItems(sp, d.nom), sp.id); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
   if ("free" in d) return newWorkout(T("Séance du") + " " + new Date().toLocaleDateString(LOC(), {day: "numeric", month: "long"}), []);
@@ -1028,7 +1020,7 @@ document.addEventListener("click", ev => {
   if ("cancel" in d) return confirmBox("Abandonner la séance en cours ? Les séries non enregistrées seront perdues.", () => { S.active = null; saveActive(); $("#timer").innerHTML = ""; clearInterval(restT); render(); }, "Abandonner");
   if (d.muscle !== undefined) { S.muscle = d.muscle || null; render(); return scrollTo(0, 0); }
   if (d.wu !== undefined) { openSheet(wuHtml(true)); return; }
-  if (d.libm) { S.lib = {...S.lib, m: d.libm, cat: "", q: "", n: 30}; location.hash = "#exercices"; return; }
+  if (d.libm) { S.lib = {...BI.VIDE, m: d.libm}; location.hash = "#exercices"; return; }
   if ("more" in d) { S.lib.n += 30; const y = scrollY; render(); scrollTo(0, y); return; }
   if (d.follow !== undefined) { S.prefs.split = d.follow || null; if (d.follow && prof().niveau && !hasPersoOf(d.follow)) adaptSplit(d.follow, prof()); saveLocal(); if (!$("#sheet").hidden) closeSheet(); render(); return toast(T(d.follow ? "Split suivi : il apparaît sur l'accueil" : "Split retiré")); }
   if (d.readapt) { adaptSplit(d.readapt, prof()); saveLocal(); closeSheet(); render(); return toast(T("Tes séances sont adaptées")); }
@@ -1048,10 +1040,8 @@ document.addEventListener("input", ev => {
 });
 document.addEventListener("change", ev => {
   const t = ev.target;
-  if (t.id === "libM") { S.lib.m = t.value; S.lib.n = 30; libRefresh(); }
-  if (t.id === "libE") { S.lib.eq = t.value; S.lib.n = 30; libRefresh(); }
+  if (BI.CHAMP[t.id]) { S.lib[BI.CHAMP[t.id]] = t.value; if (t.id === "libC" && t.value === "warmup") S.lib = {...BI.VIDE, cat: "warmup"}; S.lib.n = 30; libRefresh(); }
   if (t.id === "importF" && t.files?.[0]) { importData(t.files[0]); t.value = ""; }
-  if (t.id === "libC") { S.lib.cat = t.value; if (t.value === "warmup") S.lib.m = ""; S.lib.n = 30; libRefresh(); }
   if (t.id === "restSel") { S.prefs.repos = +t.value; saveLocal(); }
   if (t.id === "rapH") { S.prefs.rappel = t.value; saveLocal(); }
   if (t.id === "progSel") { S.progEx = t.value; render(); }
@@ -1091,6 +1081,9 @@ applyLang(); applyTheme();
 const EN = window.ENTRAINEMENT({$, S, T, F, W, UL, UN, KG, UT, esc, uid, today, parseDay, fmtNum, fmtDate, fromU, toU, roundU, prof, put, del, saveLocal, saveActive, render, current, openSheet, closeSheet, confirmBox, toast, name, choix, ph, okEx, histOf, isPdc, simIds, GRP, BY, EX: () => EX, MUS, EQ, FR, MUSCLES, ALTS: window.ALTS, LVLSUBS, DUREE_MAX, tune, weekStart, rerenderWo, openPicker, builder, newWorkout, itemOf,
   getBuilder: () => BLD, setBuilder: b => { BLD = b; }, pick: m => { pickMode = m; openPicker(); }, pickerState: () => ({picker: true, q: pickQ.trim(), m: pickM}),
   backToPicker: id => { pickSel.add(id); pickQ = ""; pickM = BY[id].p[0]; openPicker(true); }});
+
+// ---------- Bibliothèque d'exercices (biblio.js) ----------
+const BI = window.BIBLIOTHEQUE({S, T, F, LANG, esc, name, ph, okEx, prof, rang, simIds, BY, EX: () => EX, GRP, TECH, FR, MUS, EQ, LVL, CAT, WU});
 
 // ---------- Démarrage ----------
 window.claude?.hot?.snapshot?.(() => ({active: S.active}));

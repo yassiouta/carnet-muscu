@@ -206,6 +206,14 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 .vb{display:block;position:relative;height:10px;margin-top:6px;border-radius:5px;background:var(--line);overflow:hidden}.vb i{position:absolute;top:0;bottom:0}
 .vz{background:light-dark(#bfe3cf,#1f4a33)}.vf{inset-inline-start:0;border-radius:5px;background:#8a90a0;height:6px;margin:2px 0}
 .vol.ok .vf{background:var(--ok)}.vol.ok .vs{color:light-dark(#137a48,#4fd394)}.vol.bas .vf{background:#e0a020}.vol.bas .vs,.vol.zero .vs{color:light-dark(#8a5a00,#f0c465)}.vol.haut .vf{background:#3f86c9}.vol.haut .vs{color:light-dark(#1d62a8,#8fbdf0)}
+.bh{margin:22px 0 8px}
+.filters.bib{grid-template-columns:repeat(3,1fr)}.filters.bib .q{grid-column:1/-1}.bib .chip{min-height:44px}select.f.act{border-color:var(--acc)}.bib .btn:disabled{opacity:.45}
+@media(max-width:700px){.filters.bib{grid-template-columns:1fr 1fr}}
+.infos{margin:14px 0 0}.infos div{display:flex;gap:12px;padding:8px 0}.infos div+div{border-top:1px solid var(--line)}.infos dt{flex:0 0 96px;color:var(--mute);font-size:14px}.infos dd{margin:0;font-weight:600}
+.corps{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.vues{display:flex;gap:8px;flex:1 1 220px;justify-content:center}.vues figure{margin:0;flex:0 1 120px;text-align:center}.vues svg{display:block;width:100%}.vues figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.vues polygon{fill:light-dark(#d6d3cc,#3a3e49)}.vues .p,.corps dt .p{fill:var(--acc);background:var(--acc)}.vues .s,.corps dt .s{fill:light-dark(#f5b09f,#8f4436);background:light-dark(#f5b09f,#8f4436)}
+.corps dl{flex:1 1 200px;margin:0;display:grid;gap:12px}.corps dt{font-size:14px;color:var(--mute)}.corps dt i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}.corps dd{margin:2px 0 0;font-weight:600}
+.det{margin:10px 0}.det summary{cursor:pointer;font-weight:600;min-height:28px}.resp{margin:0}.sheet ul.ticks{margin:8px 0}
 </style>
 </head>
 <body>
@@ -230,6 +238,9 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 <script src="i18n.js"></script>
 <script src="entrainement-i18n.js"></script>
 <script src="entrainement.js"></script>
+<script src="biblio-data.js"></script>
+<script src="biblio-i18n.js"></script>
+<script src="biblio.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!r) { r = true; location.reload(); } }); }</script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage("warm")).catch(() => {}));</script>
