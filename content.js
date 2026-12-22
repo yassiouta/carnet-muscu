@@ -545,6 +545,22 @@ window.OBJECTIFS = {
       "Ajoute un peu de charge chaque semaine tant que la technique reste propre.",
       "Mange à ta faim, avec assez de protéines (1,6 à 2,2 g par kg)."
     ]},
+  recomp: { nom: "Recomposition corporelle", court: "Recomposition",
+    conseils: [
+      "La recomposition, c'est prendre du muscle et perdre du gras en même temps. Elle marche surtout si tu débutes, si tu reprends après une pause ou si tu as du gras à perdre.",
+      "Mange autour de tes besoins, ou un peu en dessous : 0 à 200 kcal de moins par jour.",
+      "Protéines élevées : 1,8 à 2,2 g par kg de poids de corps par jour.",
+      "Garde des séances de musculation lourdes et cherche à progresser : c'est le signe que tu prends du muscle.",
+      "La balance bouge peu : regarde plutôt ton tour de taille, tes photos et tes charges, une fois par mois."
+    ]},
+  endurance: { nom: "Gagner en endurance", court: "Endurance",
+    conseils: [
+      "Travaille avec des séries longues : 12 à 20 répétitions, avec 45 à 60 secondes de repos.",
+      "Les supersets et les circuits font gagner du temps et gardent le cœur actif.",
+      "Garde un exercice lourd par séance pour conserver ta force.",
+      "Ajoute 2 à 3 séances de cardio par semaine, surtout à une allure où tu peux encore parler.",
+      "Mange assez de glucides autour de tes séances et bois régulièrement."
+    ]},
   forme: { nom: "Être en forme", court: "Forme et santé",
     conseils: [
       "2 à 3 séances full body par semaine suffisent pour de très bons résultats.",
@@ -616,11 +632,17 @@ window.GUIDE = [
   ["Définis ton objectif", "Sur l'Accueil, appuie sur « Définir mon objectif ». Choisis ton but (prendre du muscle, perdre du poids, force ou forme), ton poids actuel, ton poids visé, ton nombre de séances par semaine et ton niveau. L'app te propose alors le programme qui te correspond et des conseils adaptés.", "accueil"],
   ["Choisis ton programme", "Dans Splits, l'encadré « Trouve ton programme » te conseille un split selon tes jours et ton niveau. Appuie sur « Suivre ce programme » : l'Accueil t'affichera chaque jour la prochaine séance à faire, et le calendrier tes jours prévus.", "splits"],
   ["Choisis tes exercices", "Chaque exercice d'un programme a une cible (Haut des pecs, Dos largeur…). Touche-le pour voir les alternatives : barre, haltères, machine, poulie ou poids du corps. L'app retient ton choix pour les prochaines fois.", "splits"],
-  ["Ou crée ta propre séance", "Dans Séance, appuie sur « + Créer mon programme ». Donne-lui un nom, ajoute tes exercices, écris tes séries × reps (ex : 4×8) et range-les avec la flèche ↑. Ton programme apparaît ensuite dans « Mes programmes ».", "seance"],
+  ["Ou crée ta propre séance", "Dans Séance, appuie sur « + Créer mon programme ». Donne-lui un nom, ajoute tes exercices, écris la charge et les reps de chaque série et range-les avec la flèche ↑. Ton programme apparaît ensuite dans « Mes programmes ».", "seance"],
+  ["Modifie tes séances sans les lancer", "Dans Séance ou sur l'Accueil, appuie sur « Modifier » à côté d'une séance. Change les exercices, les séries, les charges et les reps, puis « Enregistrer » : c'est ta séance par défaut. Elle se met ensuite à jour avec ce que tu fais à la salle.", "seance"],
+  ["Demande au coach", "Touche la bulle en haut de l'écran et écris ta demande avec tes mots, ou dicte-la avec le micro du clavier : « pecs et triceps en 45 min », « développé incliné, écarté poulie et dips », « jambes sans squat ». Le coach prépare la séance, tu la modifies puis tu la démarres ou tu l'enregistres. Il répond aussi à tes questions de musculation.", "coach"],
   ["Lance ta séance à la salle", "Appuie sur « Démarrer » (depuis l'Accueil, Splits ou Mes programmes). Pour chaque série, écris la charge et les reps, puis appuie sur ✓. Les chiffres en gris sont ceux de ta dernière fois : essaie de faire un peu mieux. Le chrono démarre à ta première série validée.", "seance"],
   ["Pendant la séance", "Après chaque série validée, un minuteur de repos se lance (tu peux le passer ou changer sa durée en bas de la page). « + Série » ajoute une série, « Changer d'exercice » remplace un exercice si la machine est prise, « + Ajouter un exercice » en ajoute un. Pour les exos au poids du corps (tractions, dips), note seulement les reps, et un lest si tu en mets un.", "seance"],
   ["Termine et enregistre", "Appuie sur « Terminer et enregistrer ». L'app t'affiche la durée, le volume soulevé et tes nouveaux records. Seules les séries validées avec ✓ sont enregistrées.", "seance"],
+  ["Équilibre tes muscles et récupère", "Dans Progrès, « Volume par muscle » compare tes séries de la semaine au volume conseillé et te signale les muscles oubliés. Après plusieurs semaines d'affilée, l'app te conseille une semaine de décharge, plus légère, pour récupérer. Tu règles sa fréquence dans Paramètres.", "progres"],
+  ["Récupère bien", "Sur l'Accueil, ouvre Récupération et bien-être. Jour : note ton sommeil, ta fatigue, ton eau et tes repos. Douleurs : suis ce qui te gêne. Routines : échauffements, mobilité, étirements et retour au calme, guidés avec un minuteur.", "recup"],
+  ["Ajoute tes propres exercices", "Dans Exercices, appuie sur « + Créer mon exercice » : nom, muscle, matériel, notes et photo si tu veux. Il se suit ensuite comme les autres.", "exercices"],
   ["Suis tes progrès", "Dans Progrès : tes records par exercice, un graphique de progression pour chaque exo, le nombre de séances par semaine, ton poids de corps et l'historique complet. Depuis l'historique, tu peux refaire une séance ou l'enregistrer comme programme.", "progres"],
+  ["Garde le rythme", "Sur l'Accueil, touche la carte de ta série : objectifs de la semaine, défis du mois, badges, objectifs perso et rappels. Les jours de repos comptent dans la série.", "motivation"],
   ["Apprends la technique", "Exercices : près de 900 exercices avec photos, filtrables par muscle et par matériel. Muscles : pour chaque muscle, comment il fonctionne, comment le travailler et la technique pas à pas des meilleurs exercices, avec les erreurs à éviter.", "muscles"],
   ["Bon à savoir", "Tes données sont enregistrées sur ton compte et sur ton téléphone. Pour l'avoir comme une app sur iPhone : ouvre le lien dans Safari, appuie sur Partager puis « Sur l'écran d'accueil ».", "accueil"]
 ];
