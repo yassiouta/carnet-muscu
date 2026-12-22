@@ -1,0 +1,301 @@
+1249|Fixe une poignée simple et règle la poulie au plus bas.|Engancha un agarre simple y coloca la polea en la posición más baja.
+1250|Le bras tendu est aligné avec le câble.|El brazo estirado queda alineado con el cable.
+1251|Pieds à largeur d'épaules, descends en squat et prends la poignée à deux mains.|Con los pies a la anchura de los hombros, baja en sentadilla y coge el agarre con las dos manos.
+1252|Les bras restent complètement tendus.|Los brazos deben seguir totalmente estirados.
+1253|D'un seul geste, tire la poignée vers le haut en travers du corps jusqu'à avoir les bras tendus au-dessus de la tête.|En un solo gesto, lleva el agarre hacia arriba y en diagonal hasta tener los brazos estirados por encima de la cabeza.
+1254|Dos droit, bras près du corps, pivote sur le pied arrière et tends les jambes pour profiter de toute l'amplitude.|Con la espalda recta y los brazos cerca del cuerpo, pivota el pie trasero y estira las piernas para usar todo el recorrido.
+1255|Ramène les bras, puis le corps.|Recoge los brazos y luego el cuerpo.
+1256|Fixe une poignée simple et règle la poulie au plus haut.|Engancha un agarre simple y coloca la polea en la posición más alta.
+1257|Pieds à largeur d'épaules, lève l'autre main et prends la poignée à deux mains.|Con los pies a la anchura de los hombros, sube la otra mano y coge el agarre con las dos.
+1258|D'un seul geste, tire la poignée vers le bas en travers du corps jusqu'au genou avant en tournant le buste.|En un solo gesto, lleva el agarre hacia abajo y en diagonal hasta la rodilla delantera mientras giras el torso.
+1259|Dos et bras droits, tronc gainé, pivote sur le pied arrière et plie les genoux pour profiter de toute l'amplitude.|Con la espalda y los brazos rectos y el abdomen firme, pivota el pie trasero y flexiona las rodillas para usar todo el recorrido.
+1260|Garde ta position, bras tendus.|Mantén la postura y los brazos estirados.
+1261|Fixe une corde à une poulie haute et choisis une charge adaptée.|Engancha una cuerda a una polea alta y elige un peso adecuado.
+1262|Debout, dos à la machine.|De pie, de espaldas a la máquina.
+1263|Prends la corde à deux mains par-dessus les épaules et tiens-la contre le haut de la poitrine.|Coge la cuerda con las dos manos por encima de los hombros y sujétala contra la parte alta del pecho.
+1264|Enroule la colonne pour descendre la charge le plus bas possible.|Flexiona la columna y baja el peso en crunch todo lo que puedas.
+1265|Tiens un instant la contraction maximale avant de revenir à la position de départ.|Mantén un momento la contracción máxima antes de volver a la posición inicial.
+1266|Règle les sangles pour que les poignées soient sous la taille.|Ajusta las correas para que los agarres queden por debajo de la cintura.
+1267|Debout, prends les poignées.|Empieza de pie sujetando los agarres.
+1268|Penche-toi sur les sangles, en position de pompe inclinée.|Inclínate sobre las correas hasta una posición de flexión inclinada.
+1269|Bras tendus, penche-toi davantage pour rapprocher le corps du sol en laissant les épaules s'ouvrir et les bras monter au-dessus de la tête.|Con los brazos estirados, inclínate más y acerca el cuerpo al suelo, dejando que los hombros se abran y los brazos suban por encima de la cabeza.
+1270|Colonne neutre et corps droit : seules les épaules bougent.|Mantén la columna neutra y el cuerpo recto; solo se mueven los hombros.
+1271|Marque un arrêt à la contraction maximale, puis reviens à la position de départ.|Haz una pausa en la máxima contracción y vuelve a la posición inicial.
+1272|Fixe des sangles de suspension, poignées à environ 30 cm du sol.|Fija unas correas de suspensión con los agarres a unos 30 cm del suelo.
+1273|Mets-toi en planche bras tendus, dos au rack.|Colócate en plancha de flexión, de espaldas al rack.
+1274|Passe les pieds dans les poignées.|Mete los pies en los agarres.
+1275|Garde le corps droit, sans laisser tomber les hanches.|Mantén el cuerpo recto sin dejar caer la cadera.
+1276|Plie les genoux et les hanches pour amener les genoux vers le buste.|Empieza flexionando rodillas y cadera para acercar las rodillas al torso.
+1277|En même temps, enroule le bassin et laisse la colonne s'arrondir.|A la vez, bascula la pelvis y deja que la columna se flexione.
+1278|En haut du mouvement contrôlé, reviens à la position de départ.|Al llegar arriba con control, vuelve a la posición inicial.
+1279|Allonge-toi au sol ou sur un tapis, dos plaqué au sol.|Túmbate en el suelo o en una esterilla con la espalda pegada al suelo.
+1280|Bras le long du corps, paumes vers le bas.|Brazos a los lados con las palmas hacia abajo.
+1281|Croise les jambes au niveau des chevilles.|Cruza las piernas por los tobillos.
+1282|Monte lentement les jambes jusqu'à avoir les cuisses perpendiculaires au sol, genoux légèrement pliés.|Sube despacio las piernas hasta que los muslos queden perpendiculares al suelo, con las rodillas algo flexionadas.
+1283|Note : le bas des jambes est parallèle au sol, pas les cuisses.|Nota: la parte baja de las piernas queda paralela al suelo, no los muslos.
+1284|Croise ensuite les bras sur la poitrine.|Levanta los brazos del suelo y crúzalos sobre el pecho.
+1285|Bas du dos plaqué au sol, décolle lentement le buste.|Con la zona lumbar pegada al suelo, sube despacio el torso.
+1286|Pense à expirer pendant cette phase.|Recuerda espirar durante esta parte del ejercicio.
+1287|Redescends lentement le buste à la position de départ en inspirant.|Baja despacio el torso a la posición inicial inspirando.
+1288|Allonge-toi sur un swiss ball, côté gauche du buste (taille, hanche, épaule) contre le ballon.|Túmbate sobre un fitball con el lado izquierdo del torso (cintura, cadera y hombro) apoyado en él.
+1289|Jambes croisées, pieds au sol.|Piernas cruzadas y pies en el suelo.
+1290|De la main droite, tiens un disque contre le côté droit de la tête.|Con la mano derecha, sujeta un disco junto al lado derecho de la cabeza.
+1291|Conseil : pose le côté lisse du disque contre la tête.|Consejo: apoya en la cabeza el lado liso del disco.
+1292|Passe le bras gauche devant le buste, paume sur les obliques.|Cruza el brazo izquierdo por el torso con la palma sobre los oblicuos.
+1293|L'avant-bras et le bras gauches forment un angle droit.|El antebrazo y el brazo izquierdos deben formar un ángulo recto.
+1294|En expirant, monte le côté du buste en te penchant à la taille.|Espirando, sube el lateral del torso flexionando la cintura de lado.
+1295|Tiens une seconde, puis redescends lentement à la position de départ en inspirant.|Mantén un segundo y baja despacio a la posición inicial inspirando.
+1296|Change de côté et répète.|Cambia de lado y repite.
+1297|Allonge-toi sur le dos, pieds à plat au sol ou posés sur un banc, genoux pliés à 90°.|Túmbate boca arriba con los pies en el suelo, o sobre un banco con las rodillas a 90°.
+1298|Tiens un poids contre la poitrine, ou bras tendus au-dessus du buste.|Sujeta un peso contra el pecho, o con los brazos estirados por encima del torso.
+1299|Expire et décolle lentement les épaules du sol.|Espira y empieza a despegar despacio los hombros del suelo.
+1300|Les épaules montent d'une dizaine de centimètres ; le bas du dos reste au sol.|Los hombros suben unos 10 cm y la zona lumbar sigue en el suelo.
+1301|En haut, contracte les abdos et marque un court arrêt.|Arriba, contrae los abdominales y haz una breve pausa.
+1302|Puis inspire et redescends lentement à la position de départ.|Después inspira y baja despacio a la posición inicial.
+1303|Fixe les élastiques à la base du banc décliné.|Fija las bandas a la base del banco declinado.
+1304|Place les poignées vers l'intérieur du banc, pour pouvoir les attraper une fois allongé.|Coloca los agarres hacia el interior del banco para poder alcanzarlos tumbado.
+1305|Bloque les jambes dans le banc.|Asegura las piernas en el banco.
+1306|Attrape les élastiques à deux mains.|Alcanza las bandas con las dos manos.
+1307|Prends les poignées en pronation, paumes vers l'avant.|Coge los agarres en pronación, con las palmas al frente.
+1308|Amène-les près des clavicules et tourne les poignets en prise neutre, paumes vers le buste.|Llévalos junto a las clavículas y gira las muñecas a agarre neutro, con las palmas hacia el torso.
+1309|Note : les bras ne bougent pas pendant l'exercice.|Nota: los brazos no se mueven durante el ejercicio.
+1310|En expirant, monte le buste jusqu'à être perpendiculaire au sol.|Espirando, sube el torso hasta que quede perpendicular al suelo.
+1311|Tiens une seconde, puis redescends à la position de départ en inspirant.|Mantén un segundo y baja el torso a la posición inicial inspirando.
+1312|Place un élastique autour des chevilles et un autre autour des genoux.|Coloca una banda alrededor de los tobillos y otra alrededor de las rodillas.
+1313|Ils doivent être tendus quand tes pieds sont à largeur d'épaules.|Deben quedar tensas con los pies a la anchura de los hombros.
+1314|Avance à petits pas, en alternant pied gauche et pied droit.|Empieza dando pasos cortos hacia delante, alternando pie izquierdo y derecho.
+1315|Après quelques pas, reviens au départ en marchant à reculons.|Tras varios pasos, camina hacia atrás hasta donde empezaste.
+1316|Assieds-toi à la machine à abducteurs et choisis une charge confortable.|Siéntate en la máquina de abductores y elige un peso cómodo.
+1317|Jambes bien placées, prends les poignées de chaque côté.|Con las piernas bien colocadas, coge los agarres de cada lado.
+1318|Tout le haut du corps reste immobile.|Todo el tren superior debe quedar quieto.
+1319|En expirant, pousse lentement contre la machine pour écarter les jambes.|Espirando, empuja despacio la máquina con las piernas para separarlas.
+1320|Sens la contraction une seconde, puis ramène les jambes à la position de départ en inspirant.|Siente la contracción un segundo y devuelve las piernas a la posición inicial inspirando.
+1321|Note : garde le haut du corps immobile pour éviter les blessures.|Nota: mantén quieto el tren superior para evitar lesiones.
+1322|Fixe un élastique à un poteau solide ou à un autre objet stable.|Ancla una banda a un poste firme u otro objeto.
+1323|Côté gauche vers le poteau, passe le pied droit dans l'élastique, autour de la cheville.|Con el lado izquierdo hacia el poste, mete el pie derecho en la banda, alrededor del tobillo.
+1324|Tiens-toi droit, en te tenant au poteau si besoin.|Ponte erguido y sujétate al poste si lo necesitas.
+1325|Genou tendu, écarte la jambe droite sur le côté le plus loin possible.|Con la rodilla estirada, sube la pierna derecha hacia el lado todo lo que puedas.
+1326|Reviens à la position de départ et fais les répétitions voulues.|Vuelve a la posición inicial y completa las repeticiones.
+1327|Change de côté.|Cambia de lado.
+1328|Debout à côté d'une poulie basse, une jambe près d'elle, l'autre plus loin.|Colócate junto a una polea baja, con una pierna cerca de ella y la otra lejos.
+1329|Attache la sangle de cheville au câble et à la cheville la plus proche de la poulie.|Engancha la tobillera al cable y al tobillo de la pierna más cercana a la polea.
+1330|Éloigne-toi de la machine, jambes bien écartées, et tiens-toi à son montant.|Aléjate de la máquina con las piernas bien separadas y agárrate a la barra.
+1331|En appui sur la jambe sans sangle, la plus éloignée, laisse l'autre être tirée vers la poulie.|Apóyate en el pie sin tobillera (el más alejado) y deja que el cable tire de la otra pierna hacia la polea.
+1332|Ramène la jambe attachée devant la jambe d'appui, vers le milieu du corps, avec l'intérieur de la cuisse.|Cruza la pierna enganchada por delante de la de apoyo, llevándola hacia la línea media con los aductores.
+1333|Expire pendant ce mouvement.|Espira durante este movimiento.
+1334|Reviens lentement à la position de départ en inspirant.|Vuelve despacio a la posición inicial inspirando.
+1335|Fais les répétitions prévues, puis répète avec l'autre jambe.|Haz las repeticiones indicadas y repite con la otra pierna.
+1336|Assieds-toi à la machine à adducteurs et choisis une charge confortable.|Siéntate en la máquina de aductores y elige un peso cómodo.
+1337|Jambes bien placées sur les coussins, prends les poignées de chaque côté.|Con las piernas bien colocadas en las almohadillas, coge los agarres de cada lado.
+1338|En expirant, pousse lentement contre la machine pour rapprocher les jambes.|Espirando, empuja despacio la máquina con las piernas para juntarlas.
+1339|Note : garde le haut du corps immobile et évite les à-coups pour ne pas te blesser.|Nota: mantén quieto el tren superior y evita los tirones para no lesionarte.
+1340|Debout, buste droit, un haltère dans chaque main, bras tendus.|De pie, torso erguido, con una mancuerna en cada mano y los brazos estirados.
+1341|Coudes près du buste.|Los codos van cerca del torso.
+1342|Paumes tournées vers le buste.|Las palmas miran hacia el torso.
+1343|Bras fixe, monte l'haltère droit en contractant le biceps et en expirant.|Sin mover la parte alta del brazo, sube la mancuerna derecha contrayendo el bíceps mientras espiras.
+1344|Continue jusqu'à la contraction complète du biceps, haltère à hauteur d'épaule.|Continúa hasta contraer del todo el bíceps, con la mancuerna a la altura del hombro.
+1345|Tiens la contraction une seconde en serrant le biceps.|Mantén la contracción un segundo apretando el bíceps.
+1346|Conseil : seuls les avant-bras bougent.|Consejo: solo deben moverse los antebrazos.
+1347|Redescends lentement à la position de départ en inspirant.|Baja despacio las mancuernas a la posición inicial inspirando.
+1348|Répète avec la main gauche.|Repite con la mano izquierda.
+1349|Cela fait une répétition.|Esto equivale a una repetición.
+1350|Continue en alternant pendant les répétitions prévues.|Sigue alternando hasta completar las repeticiones.
+1351|Assieds-toi sur un banc incliné, un haltère dans chaque main, bras tendus.|Siéntate en un banco inclinado con una mancuerna en cada mano y los brazos estirados.
+1352|Conseil : garde les coudes près du buste ; c'est la position de départ.|Consejo: mantén los codos cerca del torso; es la posición inicial.
+1353|En même temps, tourne la main pour que la paume regarde vers le haut.|A la vez, gira la mano hasta que la palma mire hacia arriba.
+1354|Redescends lentement l'haltère à la position de départ en inspirant.|Baja despacio la mancuerna a la posición inicial inspirando.
+1355|Debout, buste droit, tiens une barre avec les mains à largeur d'épaules.|De pie, torso erguido, sujeta una barra con agarre a la anchura de los hombros.
+1356|Paumes vers l'avant, coudes près du buste.|Palmas al frente y codos cerca del torso.
+1357|Bras fixes, monte la charge en contractant les biceps et en expirant.|Sin mover la parte alta de los brazos, sube el peso contrayendo los bíceps mientras espiras.
+1358|Continue jusqu'à la contraction complète des biceps, barre à hauteur d'épaules.|Continúa hasta contraer del todo los bíceps, con la barra a la altura de los hombros.
+1359|Tiens la contraction une seconde en serrant fort les biceps.|Mantén la contracción un segundo y aprieta fuerte los bíceps.
+1360|Redescends lentement la barre à la position de départ en inspirant.|Baja despacio la barra a la posición inicial inspirando.
+1361|Allonge-toi contre un banc incliné, barre dans les mains, bras pendants.|Túmbate contra un banco inclinado con una barra en las manos y los brazos colgando.
+1362|Bras fixes, monte la charge le plus haut possible en serrant les biceps.|Sin mover la parte alta de los brazos, sube el peso todo lo que puedas apretando los bíceps.
+1363|Ne balance pas les bras.|No balancees los brazos.
+1364|Après une seconde de contraction, reviens lentement à la position de départ en inspirant.|Tras un segundo de contracción, vuelve despacio a la posición inicial inspirando.
+1365|Conseil : descends bien jusqu'en bas.|Consejo: asegúrate de bajar del todo.
+1366|Fixe une corde à une poulie basse et place-toi face à la machine, à environ 30 cm.|Engancha una cuerda a una polea baja y colócate frente a la máquina, a unos 30 cm.
+1367|Prends la corde en prise neutre, paumes face à face ; tiens-toi droit, dos naturellement cambré, buste immobile.|Coge la cuerda con agarre neutro (palmas enfrentadas) y ponte erguido, con el arco natural de la espalda y el torso quieto.
+1368|Colle les coudes au corps et garde-les immobiles pendant tout le mouvement.|Pega los codos a los costados y mantenlos quietos durante todo el movimiento.
+1369|Conseil : seuls les avant-bras bougent, pas le haut des bras.|Consejo: solo deben moverse los antebrazos, no la parte alta de los brazos.
+1370|Avec les biceps, monte les mains en expirant jusqu'à ce que biceps et avant-bras se touchent.|Con los bíceps, sube las manos espirando hasta que bíceps y antebrazos se toquen.
+1371|Conseil : garde les coudes collés et le haut des bras immobile.|Consejo: recuerda mantener los codos pegados y la parte alta de los brazos quieta.
+1372|Après une seconde de contraction des biceps, redescends lentement la charge à la position de départ.|Tras un segundo apretando los bíceps, baja despacio el peso a la posición original.
+1373|Place un pupitre Larry Scott à environ 60 cm devant une poulie.|Coloca un banco Scott a unos 60 cm de una máquina de poleas.
+1374|Fixe une barre droite à la poulie basse.|Engancha una barra recta a la polea baja.
+1375|Assieds-toi au pupitre, coudes et bras bien posés sur le coussin, et fais-toi passer la barre.|Siéntate en el banco Scott con codos y brazos bien apoyados en la almohadilla y pide que te pasen la barra.
+1376|Prends la barre et tends complètement les bras sur le coussin.|Coge la barra y estira del todo los brazos sobre la almohadilla.
+1377|Tire la charge vers les épaules et serre fort les biceps en haut.|Tira del peso hacia los hombros y aprieta fuerte los bíceps arriba.
+1378|Expire pendant ce mouvement.|Espira durante este movimiento.
+1379|Tiens aussi une seconde en haut.|Mantén también un segundo arriba.
+1380|Redescends lentement la charge à la position de départ.|Baja despacio el peso a la posición inicial.
+1381|Debout, buste droit, tiens une barre EZ par les poignées intérieures, les plus rapprochées.|De pie, torso erguido, sujeta una barra Z por los agarres interiores.
+1382|Paumes vers l'avant, légèrement tournées vers l'intérieur à cause de la forme de la barre.|Palmas al frente, algo inclinadas hacia dentro por la forma de la barra.
+1383|Fixe un élastique à chaque bout de la barre.|Fija una banda a cada extremo de la barra.
+1384|Prends la barre et pose un pied au milieu de l'élastique.|Coge la barra y pisa la banda por la mitad.
+1385|Debout, prends la barre EZ en supination, mains serrées.|Ponte erguido con un agarre estrecho en supinación en la barra Z.
+1386|Bras fixes, plie les coudes pour monter la barre.|Sin mover la parte alta de los brazos, flexiona los codos para hacer el curl.
+1387|Expire en montant la charge.|Espira al subir el peso.
+1388|Tiens une barre à deux mains, paumes vers le haut, à quelques centimètres l'une de l'autre.|Sujeta una barra con las dos manos, palmas hacia arriba y separadas unos centímetros.
+1389|Debout, buste droit, tête haute.|De pie, torso recto y cabeza alta.
+1390|Pieds à peu près à largeur d'épaules, coudes près du buste.|Pies más o menos a la anchura de los hombros y codos cerca del torso.
+1391|Conseil : garde le haut des bras et les coudes immobiles pendant tout le mouvement.|Consejo: mantén quietos los brazos y los codos durante todo el movimiento.
+1392|Monte la barre en demi-cercle jusqu'à ce que les avant-bras touchent les biceps.|Sube la barra en semicírculo hasta que los antebrazos toquen los bíceps.
+1393|Expire pendant cette phase et contracte fort les biceps une seconde en haut.|Espira durante esta parte y contrae fuerte los bíceps un segundo arriba.
+1394|Conseil : ne penche pas le dos et ne te balance pas en montant la charge.|Consejo: evita inclinar la espalda o balancearte al subir el peso.
+1395|Seuls les avant-bras bougent.|Solo deben moverse los antebrazos.
+1396|Assieds-toi sur un banc plat, un haltère devant toi entre les jambes.|Siéntate en un banco plano con una mancuerna delante, entre las piernas.
+1397|Jambes écartées, genoux pliés, pieds au sol.|Piernas separadas, rodillas flexionadas y pies en el suelo.
+1398|Prends l'haltère de la main droite.|Coge la mancuerna con la mano derecha.
+1399|Pose l'arrière du bras droit contre l'intérieur de la cuisse droite.|Apoya la parte trasera del brazo derecho en la cara interna del muslo derecho.
+1400|Tourne la paume vers l'avant, à l'opposé de la cuisse.|Gira la palma hasta que mire al frente, lejos del muslo.
+1401|Conseil : bras tendu, haltère au-dessus du sol.|Consejo: el brazo va estirado y la mancuerna no toca el suelo.
+1402|Bras fixe, monte la charge en contractant le biceps et en expirant.|Sin mover la parte alta del brazo, sube el peso contrayendo el bíceps mientras espiras.
+1403|Continue jusqu'à la contraction complète du biceps, haltère à hauteur d'épaule.|Continúa hasta contraer del todo el bíceps, con la mancuerna a la altura del hombro.
+1404|Conseil : en haut, le petit doigt est plus haut que le pouce.|Consejo: arriba, el meñique debe quedar más alto que el pulgar.
+1405|Cela garantit une bonne contraction.|Esto asegura una buena contracción.
+1406|Attention : ne te balance jamais.|Precaución: evita balancearte en todo momento.
+1407|Répète ensuite avec le bras gauche.|Después repite con el brazo izquierdo.
+1408|Debout, un haltère dans chaque main.|Ponte de pie y erguido con una mancuerna en cada mano.
+1409|Bras le long du corps, paumes vers l'intérieur.|Brazos a los lados con las palmas hacia dentro.
+1410|Sans tourner le bras, paume toujours vers l'intérieur, monte l'haltère droit vers l'épaule gauche en expirant.|Con las palmas hacia dentro y sin girar el brazo, sube la mancuerna derecha hacia el hombro izquierdo espirando.
+1411|Touche l'épaule avec le haut de l'haltère et tiens une seconde.|Toca el hombro con la parte superior de la mancuerna y mantén un segundo.
+1412|Redescends lentement par le même chemin en inspirant, puis répète avec le bras gauche.|Baja despacio por el mismo recorrido inspirando y repite con el brazo izquierdo.
+1413|Continue en alternant jusqu'à finir les répétitions de chaque bras.|Sigue alternando hasta completar las repeticiones de cada brazo.
+1414|Prends une barre en supination, paumes vers l'avant, coudes près du buste et en arrière.|Coge una barra en supinación (palmas al frente) y lleva los codos cerca del torso y hacia atrás.
+1415|En expirant, monte la barre en la faisant glisser contre le buste, coudes vers l'arrière.|Espirando, sube la barra rozando el torso mientras llevas los codos hacia atrás.
+1416|Conseil : ici, les coudes ne restent pas collés aux flancs, ils reculent.|Consejo: aquí los codos no van pegados a los costados, sino que van hacia atrás.
+1417|Ne monte pas les épaules.|Tampoco subas los hombros.
+1418|Reviens lentement à la position de départ, barre toujours en contact avec le buste.|Vuelve despacio a la posición inicial con la barra siempre en contacto con el torso.
+1419|Debout, buste droit, un haltère dans chaque main, bras tendus.|De pie, torso erguido, con una mancuerna en cada mano y los brazos estirados.
+1420|Coudes près du buste, paumes vers les cuisses.|Codos cerca del torso y palmas hacia los muslos.
+1421|Bras fixe, monte l'haltère droit en tournant la paume vers l'avant.|Sin mover la parte alta del brazo, sube la mancuerna derecha girando la palma hasta que mire al frente.
+1422|Continue en expirant jusqu'à la contraction complète du biceps, haltère à hauteur d'épaule.|Sigue contrayendo el bíceps mientras espiras hasta la contracción completa, con la mancuerna a la altura del hombro.
+1423|Redescends lentement l'haltère à la position de départ en inspirant.|Baja despacio la mancuerna a la posición inicial inspirando.
+1424|Conseil : en descendant, retourne les paumes vers les cuisses.|Consejo: recuerda girar de nuevo las palmas hacia los muslos al bajar.
+1425|Debout, un haltère dans chaque main, bras tendus.|De pie, erguido, con una mancuerna en cada mano y los brazos estirados.
+1426|Coudes près du buste, tourne les paumes vers l'avant.|Mantén los codos cerca del torso y gira las palmas hasta que miren al frente.
+1427|Bras fixes, expire et monte les haltères en contractant les biceps.|Sin mover la parte alta de los brazos, espira y sube los pesos contrayendo los bíceps.
+1428|Continue jusqu'à la contraction complète des biceps, haltères à hauteur d'épaules.|Sigue subiendo hasta contraer del todo los bíceps, con las mancuernas a la altura de los hombros.
+1429|Tiens un court instant en serrant les biceps.|Mantén una breve pausa apretando los bíceps.
+1430|Puis inspire et redescends lentement les haltères à la position de départ.|Después inspira y baja despacio las mancuernas a la posición inicial.
+1431|Un haltère dans chaque main, allonge-toi à plat ventre sur un banc incliné, épaules près du haut.|Con una mancuerna en cada mano, túmbate boca abajo en un banco inclinado con los hombros cerca del borde superior.
+1432|Pose les genoux sur l'assise ou écarte les jambes de chaque côté, souvent plus confortable.|Puedes apoyar las rodillas en el asiento o abrir las piernas a los lados, que suele ser más cómodo.
+1433|Laisse pendre les bras devant toi, perpendiculaires au sol.|Deja colgar los brazos delante, perpendiculares al suelo.
+1434|Coudes près du corps, paumes vers l'avant.|Mantén los codos junto al cuerpo y las palmas al frente.
+1435|Monte les haltères en contractant les biceps jusqu'à plier complètement les bras.|Sube las mancuernas contrayendo los bíceps hasta flexionar del todo los brazos.
+1436|Expire pendant cette phase et ne bouge que les avant-bras.|Espira durante esta parte y mueve solo los antebrazos.
+1437|Le haut des bras reste toujours immobile.|La parte alta de los brazos debe seguir siempre quieta.
+1438|Redescends les haltères jusqu'à tendre complètement les bras.|Baja las mancuernas hasta estirar del todo los brazos.
+1439|Répète le nombre de fois prévu.|Repite las veces indicadas.
+1440|Debout, tiens une barre EZ par les poignées extérieures, les plus écartées.|De pie, erguido, sujeta una barra Z por los agarres exteriores.
+1441|Paumes vers l'avant, légèrement tournées vers l'intérieur à cause de la forme de la barre.|Palmas al frente, algo inclinadas hacia dentro por la forma de la barra.
+1442|Garde les coudes près du buste.|Mantén los codos cerca del torso.
+1443|Bras fixes, expire et monte la charge en contractant les biceps.|Sin mover la parte alta de los brazos, espira y sube el peso contrayendo los bíceps.
+1444|Ne bouge que les avant-bras.|Céntrate en mover solo los antebrazos.
+1445|Continue jusqu'à la contraction complète des biceps, barre à hauteur d'épaules.|Sigue subiendo hasta contraer del todo los bíceps, con la barra a la altura de los hombros.
+1446|Tiens un instant en haut en serrant les biceps.|Mantén un momento arriba apretando los bíceps.
+1447|Puis inspire et redescends lentement la barre à la position de départ.|Después inspira y baja despacio la barra a la posición inicial.
+1448|Tiens l'haltère vers son bord extérieur, pour avoir plus de poids du côté du corps.|Sujeta la mancuerna por el extremo más alejado de ti, para que haya más peso en el lado cercano al cuerpo.
+1449|(Cette astuce marche pour tous les exercices de biceps avec haltères.)|(Este truco funciona en todos los ejercicios de bíceps con mancuernas).
+1450|Fais ensuite un curl incliné normal, mais poignets le plus en arrière possible pour ne pas les solliciter.|Haz un curl inclinado normal, pero con las muñecas lo más atrás posible para no sobrecargarlas.
+1451|Assieds-toi sur un banc incliné à 45°, un haltère dans chaque main.|Siéntate en un banco inclinado a 45° con una mancuerna en cada mano.
+1452|Laisse pendre les bras sur les côtés, coudes rentrés, paumes vers l'avant, pouces vers l'extérieur.|Deja colgar los brazos a los lados con los codos pegados, palmas al frente y pulgares hacia fuera.
+1453|Conseil : garde cette position des mains, sans rotation pendant la montée.|Consejo: mantén esta posición de las manos, sin girarlas al subir.
+1454|Monte les deux haltères en même temps jusqu'à la contraction complète des biceps, en expirant.|Sube las dos mancuernas a la vez hasta contraer del todo los bíceps, espirando.
+1455|Conseil : ne balance pas les bras et ne prends pas d'élan.|Consejo: no balancees los brazos ni uses impulso.
+1456|Contrôle toujours le mouvement.|Mantén siempre el control del movimiento.
+1457|Tiens la contraction une seconde en haut.|Mantén la contracción un segundo arriba.
+1458|Reviens lentement à la position de départ en inspirant.|Inspirando, vuelve despacio a la posición inicial.
+1459|Debout, buste droit, un haltère dans chaque main, bras tendus.|De pie, torso erguido, con una mancuerna en cada mano y los brazos estirados.
+1460|Bras fixe, expire et monte la charge en contractant le biceps.|Sin mover la parte alta del brazo, espira y sube el peso contrayendo el bíceps.
+1461|Continue jusqu'à la contraction complète du biceps, haltère à hauteur d'épaule.|Sigue subiendo hasta contraer del todo el bíceps, con la mancuerna a la altura del hombro.
+1462|Tiens un court instant en serrant le biceps.|Mantén un breve momento apretando el bíceps.
+1463|Conseil : garde le coude immobile et ne bouge que l'avant-bras.|Consejo: mantén el codo quieto y mueve solo el antebrazo.
+1464|Après ce court arrêt, inspire et redescends lentement les haltères à la position de départ.|Tras la breve pausa, inspira y baja despacio las mancuernas a la posición inicial.
+1465|Debout entre deux poulies hautes, prends une poignée dans chaque main.|Colócate entre dos poleas altas y coge un agarre con cada mano.
+1466|Bras parallèles au sol, paumes vers toi.|Coloca los brazos paralelos al suelo con las palmas hacia ti.
+1467|Ramène les poignées vers toi jusqu'à côté des oreilles.|Lleva los agarres hacia ti hasta que queden junto a las orejas.
+1468|Contracte bien les biceps en expirant.|Al hacerlo, contrae los bíceps y espira.
+1469|Le haut des bras reste immobile, seuls les avant-bras bougent.|La parte alta de los brazos sigue quieta; solo se mueven los antebrazos.
+1470|Tiens une seconde en serrant les biceps.|Mantén un segundo la contracción apretando los bíceps.
+1471|Ramène lentement les bras à la position de départ.|Devuelve despacio los brazos a la posición inicial.
+1472|Assieds-toi adossé à un banc incliné, un haltère dans chaque main, bras tendus.|Siéntate recostado en un banco inclinado con una mancuerna en cada mano y los brazos estirados.
+1473|Assieds-toi sur un banc incliné, un haltère dans chaque main.|Siéntate en un banco inclinado con una mancuerna en cada mano.
+1474|Dos bien appuyé, pieds joints.|Espalda bien apoyada en el respaldo y pies juntos.
+1475|Laisse pendre les haltères le long du corps, en prise neutre.|Deja colgar las mancuernas a los lados con agarre neutro.
+1476|Plie les coudes en gardant le haut des bras immobile.|Empieza flexionando los codos sin mover la parte alta de los brazos.
+1477|Monte jusqu'en haut, marque un arrêt, puis reviens lentement à la position de départ.|Continúa hasta arriba, haz una pausa y vuelve despacio a la posición inicial.
+1478|Un haltère dans chaque main, allonge-toi contre un banc incliné.|Con una mancuerna en cada mano, recuéstate en un banco inclinado.
+1479|Bras tendus sur les côtés, paumes vers l'extérieur.|Las mancuernas cuelgan a los lados con los brazos estirados y las palmas hacia fuera.
+1480|En expirant, monte la charge vers l'extérieur et le haut, avant-bras dans l'axe du côté des épaules.|Espirando, sube el peso hacia fuera y arriba con los antebrazos en línea con los deltoides laterales.
+1481|Continue jusqu'à avoir les haltères à hauteur d'épaules, sur les côtés.|Continúa hasta que las mancuernas queden a la altura de los hombros y a los lados.
+1482|Conseil : la fin ressemble à une pose double biceps.|Consejo: el final se parece a la pose de doble bíceps.
+1483|Après une seconde de contraction en haut, inspire et redescends lentement par le même chemin.|Tras un segundo de contracción arriba, inspira y baja despacio por el mismo recorrido.
+1484|Prends à deux mains une barre droite ou EZ fixée à la poulie basse, en supination, mains à largeur d'épaules.|Coge con las dos manos una barra recta o Z enganchada a la polea baja, en supinación y a la anchura de los hombros.
+1485|Allonge-toi sur le dos sur un tapis devant la machine, pieds à plat contre son cadre, jambes tendues.|Túmbate boca arriba en una esterilla delante de la máquina, con los pies apoyados en su estructura y las piernas estiradas.
+1486|Bras allongés, coudes près du corps, plie très légèrement les bras.|Con los brazos extendidos y los codos cerca del cuerpo, flexiona un poco los brazos.
+1487|Bras fixes, coudes près du corps, monte lentement la barre vers la poitrine en expirant et en serrant les biceps.|Sin mover la parte alta de los brazos y con los codos pegados, sube despacio la barra hacia el pecho espirando y apretando los bíceps.
+1488|Après une seconde de contraction en haut, reviens lentement à la position de départ.|Tras apretar un segundo arriba, vuelve despacio a la posición inicial.
+1489|Place un banc plat devant une poulie haute ou une machine de tirage vertical.|Coloca un banco plano delante de una polea alta o máquina de jalón.
+1490|Prends la barre droite en supination, mains à peu près à largeur d'épaules.|Sujeta la barra recta en supinación, más o menos a la anchura de los hombros.
+1491|Allonge-toi sur le dos, tête au bout du banc.|Túmbate boca arriba con la cabeza en el extremo del banco.
+1492|Tends les bras au-dessus des épaules.|Estira los brazos por encima de los hombros.
+1493|Le buste et les bras forment un angle de 90°, coudes rentrés.|El torso y los brazos forman 90°, con los codos hacia dentro.
+1494|En expirant, amène la barre vers toi en demi-cercle jusqu'à toucher le menton.|Espirando, baja la barra en semicírculo hasta que toque la barbilla.
+1495|Serre les biceps une seconde à la contraction maximale.|Aprieta los bíceps un segundo en la máxima contracción.
+1496|Conseil : seuls les avant-bras bougent.|Consejo: en este movimiento solo se mueven los antebrazos.
+1497|Le haut des bras ne bouge à aucun moment.|La parte alta de los brazos no se mueve en ningún momento.
+1498|Il reste perpendiculaire au buste pendant tout le mouvement.|Debe seguir perpendicular durante todo el movimiento.
+1499|Reviens lentement à la position de départ.|Vuelve despacio a la posición inicial.
+1500|Allonge-toi à plat ventre sur un banc plat assez haut, barre en supination, paumes vers l'avant.|Túmbate boca abajo en un banco plano alto con una barra en supinación.
+1501|Conseil : barre droite, mains à largeur d'épaules ; barre EZ, poignées intérieures.|Consejo: con barra recta, agarre a la anchura de los hombros; con barra Z, usa los agarres interiores.
+1502|Le haut de la poitrine dépasse du banc et la barre pend devant toi, bras tendus perpendiculaires au sol.|La parte alta del pecho sobresale del banco y la barra cuelga delante, con los brazos estirados y perpendiculares al suelo.
+1503|Coudes rentrés, bras fixes, monte la charge en demi-cercle en contractant les biceps et en expirant.|Con los codos hacia dentro y la parte alta de los brazos quieta, sube el peso en semicírculo contrayendo los bíceps y espirando.
+1504|Tiens une seconde en haut.|Mantén un segundo arriba.
+1505|Conseil : contrôle toujours la charge et ne te balance pas.|Consejo: controla siempre el peso y evita balancearte.
+1506|Seuls les avant-bras bougent pendant tout le mouvement.|Recuerda: solo se mueven los antebrazos.
+1507|Allonge-toi sur le dos sur un banc plat, un haltère dans chaque main posé sur les cuisses.|Túmbate boca arriba en un banco plano con una mancuerna en cada mano sobre los muslos.
+1508|Amène les haltères sur les côtés, bras tendus, paumes vers les cuisses (prise neutre).|Lleva las mancuernas a los lados con los brazos estirados y las palmas hacia los muslos (agarre neutro).
+1509|Bras près du buste, coudes rentrés et à peine pliés, descends lentement les bras le plus bas possible vers le sol.|Con los brazos cerca del torso y los codos apenas flexionados, baja despacio los brazos hacia el suelo todo lo que puedas.
+1510|Une fois en bas, bloque le haut des bras : c'est la position de départ.|Cuando no puedas bajar más, fija la parte alta de los brazos: es la posición inicial.
+1511|En expirant, monte lentement les haltères en tournant les poignets, paumes vers le haut.|Espirando, sube despacio los pesos mientras giras las muñecas hasta que las palmas miren hacia arriba.
+1512|Continue jusqu'à la contraction complète des biceps et serre fort une seconde en haut.|Continúa hasta contraer del todo los bíceps y aprieta fuerte un segundo arriba.
+1513|Le haut des bras reste immobile et les coudes rentrés pendant tout le mouvement.|La parte alta de los brazos sigue quieta y los codos hacia dentro durante todo el movimiento.
+1514|Reviens très lentement à la position de départ.|Vuelve muy despacio a la posición inicial.
+1515|Règle le siège à la bonne hauteur et choisis la charge.|Ajusta el asiento a la altura adecuada y elige el peso.
+1516|Pose les bras contre les coussins et prends les poignées.|Apoya los brazos en las almohadillas y coge los agarres.
+1517|Plie les coudes pour rapprocher les avant-bras des bras.|Flexiona los codos acercando el antebrazo al brazo.
+1518|Marque un arrêt en haut, puis ramène lentement la charge à la position de départ.|Haz una pausa arriba y devuelve despacio el peso a la posición inicial.
+1519|Ne repose pas la charge sur la butée avant la fin de la série, pour garder la tension dans les muscles.|No apoyes el peso en el tope hasta terminar la serie, para mantener la tensión en los músculos.
+1520|Assieds-toi à la machine à curl pupitre et choisis la charge.|Siéntate en la máquina de curl Scott y elige el peso.
+1521|Pose l'arrière des bras (triceps) sur le coussin et prends les poignées en supination.|Apoya la parte trasera de los brazos (tríceps) en la almohadilla y coge los agarres en supinación.
+1522|Conseil : garde les coudes rentrés sur le coussin.|Consejo: al apoyar los brazos, mantén los codos hacia dentro.
+1523|Monte les poignées en expirant et en contractant les biceps.|Sube los agarres espirando y contrayendo los bíceps.
+1524|En haut, tiens la contraction une seconde.|Arriba, mantén la contracción un segundo.
+1525|Le haut des bras reste toujours immobile sur le coussin.|La parte alta de los brazos debe seguir quieta y apoyada en todo momento.
+1526|Redescends lentement les poignées à la position de départ en inspirant.|Baja despacio los agarres a la posición inicial inspirando.
+1527|Prends un haltère de la main droite et pose le haut du bras sur le pupitre ou le banc incliné.|Coge una mancuerna con la mano derecha y apoya la parte alta del brazo en el banco Scott o inclinado.
+1528|Tiens l'haltère à hauteur d'épaule.|Sujeta la mancuerna a la altura del hombro.
+1529|En inspirant, descends lentement l'haltère jusqu'à tendre le bras et étirer complètement le biceps.|Inspirando, baja despacio la mancuerna hasta estirar el brazo y el bíceps por completo.
+1530|En expirant, monte la charge jusqu'à la contraction complète du biceps, haltère à hauteur d'épaule.|Espirando, sube el peso hasta contraer del todo el bíceps, con la mancuerna a la altura del hombro.
+1531|Pour une contraction complète, amène le petit doigt plus haut que le pouce.|Recuerda: para una contracción completa, lleva el meñique más alto que el pulgar.
+1532|Serre fort le biceps une seconde et fais les répétitions prévues.|Aprieta fuerte el bíceps un segundo y completa las repeticiones indicadas.
+1533|Change de bras et répète.|Cambia de brazo y repite.
+1534|Choisis une charge confortable de chaque côté de la machine à poulies.|Elige un peso cómodo en cada lado de la máquina de poleas.
+1535|Note : mets le même poids des deux côtés.|Nota: el peso debe ser el mismo en ambos lados.
+1536|Règle les poulies plus haut que tes épaules.|Ajusta la altura de las poleas para que queden por encima de los hombros.
+1537|Debout au milieu, prends chaque poignée en supination, paumes vers le plafond.|Colócate en el centro y coge cada agarre en supinación (palmas hacia el techo).
+1538|Bras complètement tendus, parallèles au sol, pieds à largeur d'épaules.|Brazos totalmente estirados y paralelos al suelo, pies a la anchura de los hombros.
+1539|Le corps est aligné avec les poignées.|El cuerpo debe quedar alineado con los agarres.
+1540|En expirant, contracte lentement les biceps jusqu'à ce qu'ils touchent les avant-bras.|Espirando, aprieta despacio los bíceps hasta que toquen los antebrazos.
+1541|En inspirant, ramène les avant-bras à la position de départ.|Inspirando, devuelve los antebrazos a la posición inicial.
+1542|Note : tout le corps reste immobile, sauf les avant-bras.|Nota: todo el cuerpo sigue quieto salvo los antebrazos.
+1543|Fais les répétitions prévues dans ton programme.|Haz las repeticiones indicadas en tu programa.
+1544|Il te faut un pupitre Larry Scott et une barre EZ.|Necesitas un banco Scott y una barra Z.
+1545|Prends la barre EZ par les poignées intérieures ; de préférence, fais-toi passer la barre, sinon prends-la sur le support du pupitre.|Coge la barra Z por los agarres interiores (mejor si alguien te la pasa; si no, cógela del soporte del banco).
+1546|Bras et poitrine contre le coussin, tiens la barre à hauteur d'épaules.|Con los brazos y el pecho contra la almohadilla, sujeta la barra a la altura de los hombros.
+1547|En inspirant, descends lentement la barre jusqu'à tendre les bras et étirer complètement les biceps.|Inspirando, baja despacio la barra hasta estirar los brazos y los bíceps por completo.
+1548|En expirant, monte la charge jusqu'à la contraction complète des biceps, barre à hauteur d'épaules.|Espirando, sube el peso hasta contraer del todo los bíceps, con la barra a la altura de los hombros.
+1549|Serre fort les biceps et tiens une seconde.|Aprieta fuerte los bíceps y mantén un segundo.

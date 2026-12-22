@@ -1,0 +1,327 @@
+618|Fixe les chaînes aux poignées de poulie.|Engancha las cadenas a los agarres de polea.
+619|Allonge-toi sur un banc plat, comme pour un développé haltères.|Colócate en el banco plano como para un press con mancuernas.
+620|Poignets en pronation, bras perpendiculaires au sol.|Muñecas en pronación y brazos perpendiculares al suelo.
+621|Descends les chaînes en pliant les coudes : une partie se pose au sol et allège la charge.|Baja las cadenas flexionando los codos: parte de ellas se apoya en el suelo y reduce la carga.
+622|Continue jusqu'à avoir le coude à 90°, puis repousse jusqu'à tendre les bras.|Continúa hasta que el codo forme 90° y empuja hasta estirar los brazos.
+623|Assieds-toi au sol, une barre chargée au-dessus des jambes.|Siéntate en el suelo con una barra cargada sobre las piernas.
+624|Une barre épaisse ou une protection en mousse rend l'exercice bien plus confortable.|Una barra gruesa o una almohadilla reduce mucho la molestia de este ejercicio.
+625|Fais rouler la barre jusqu'au-dessus des hanches et allonge-toi à plat au sol.|Rueda la barra hasta que quede sobre la cadera y túmbate en el suelo.
+626|Pousse dans les talons et monte les hanches à la verticale contre la barre.|Empuja con los talones y sube la cadera en vertical contra la barra.
+627|Le poids repose sur le haut du dos et les talons.|El peso se apoya en la parte alta de la espalda y los talones.
+628|Monte le plus haut possible, puis reviens à la position de départ.|Extiende todo lo posible y vuelve a la posición inicial.
+629|Assieds-toi au sol, un banc juste derrière toi.|Siéntate en el suelo con un banco justo detrás.
+630|Place une barre chargée au-dessus des jambes.|Coloca una barra cargada sobre las piernas.
+631|Fais rouler la barre jusqu'au-dessus des hanches et appuie-toi au banc, omoplates près du bord supérieur.|Rueda la barra hasta que quede sobre la cadera y apóyate en el banco con las escápulas cerca del borde superior.
+632|Pousse dans les pieds et monte les hanches à la verticale contre la barre.|Empuja con los pies y sube la cadera en vertical contra la barra.
+633|Le poids repose sur les omoplates et les pieds.|El peso se apoya en las escápulas y los pies.
+634|Choisis un élastique adapté, fixe-le de chaque côté du rack et allonge-toi au milieu.|Elige una banda adecuada, fíjala a ambos lados del rack y túmbate en el centro.
+635|Si le rack n'a pas de fixations, utilise des haltères lourds ou des objets similaires, à condition qu'ils ne bougent pas.|Si el rack no tiene soportes, puedes fijarla con mancuernas pesadas u objetos similares, siempre que no se muevan.
+636|Place-toi pour que l'élastique soit juste au-dessus des hanches.|Ajusta la posición para que la banda quede justo sobre la cadera.
+637|Plie les genoux, pieds à plat au sol.|Flexiona las rodillas y apoya los pies planos en el suelo.
+638|Les mains restent au sol ou tiennent l'élastique en place.|Las manos pueden ir en el suelo o sujetar la banda.
+639|Épaules au sol, pousse dans les talons et monte les hanches contre l'élastique le plus haut possible.|Con los hombros en el suelo, empuja con los talones y sube la cadera contra la banda lo más alto que puedas.
+640|Marque un arrêt en haut, puis reviens à la position de départ.|Haz una pausa arriba y vuelve a la posición inicial.
+641|Avec un élastique d'environ 1 m, pose les pieds sur une extrémité, légèrement écartés.|Con una banda de 1 m, pisa un extremo con los pies un poco separados.
+642|Penche-toi aux hanches et passe l'autre bout derrière la nuque.|Inclínate desde la cadera y pasa el otro extremo por detrás del cuello.
+643|Jambes tendues, redresse les hanches jusqu'à être presque à la verticale.|Con las piernas estiradas, extiende la cadera hasta quedar casi vertical.
+644|N'arrondis pas le dos en redescendant à la position de départ.|No redondees la espalda al bajar a la posición inicial.
+645|Passe l'élastique autour d'un poteau.|Pasa la banda alrededor de un poste.
+646|Éloigne-toi un peu et passe l'autre bout autour de la nuque.|Aléjate un poco y pasa el otro extremo por el cuello.
+647|Tu peux tenir l'élastique avec les mains.|Puedes sujetar la banda con las manos.
+648|Commence par plier les hanches en reculant les fesses au maximum.|Empieza flexionando la cadera y llevando los glúteos atrás al máximo.
+649|Dos plat, penche-toi jusqu'à environ 90°.|Con la espalda plana, inclínate hasta unos 90°.
+650|Les genoux ne sont que légèrement pliés.|Las rodillas solo se flexionan un poco.
+651|Reviens debout en poussant les hanches vers l'avant.|Vuelve a la posición de pie empujando con la cadera.
+652|Règle d'abord l'appareil à ta taille.|Ajusta primero el aparato a tu cuerpo.
+653|À plat ventre, pose les pieds contre la plaque, entre les rouleaux.|Boca abajo, apoya los pies en la plataforma, entre los rodillos.
+654|Les genoux sont juste derrière le coussin.|Las rodillas quedan justo detrás de la almohadilla.
+655|Commence en bas du mouvement.|Empieza desde la parte baja del movimiento.
+656|Garde le dos cambré et commence en pliant les genoux.|Mantén la espalda arqueada y empieza flexionando las rodillas.
+657|En même temps, pousse les orteils dans la plaque.|A la vez, empuja la plataforma con la punta de los pies.
+658|Garde le buste droit et continue jusqu'à être à la verticale.|Mantén el torso recto y continúa hasta quedar erguido.
+659|Reviens à la position de départ en contrôlant la descente.|Vuelve a la posición inicial controlando la bajada.
+660|Commence avec une barre sur un rack, à hauteur d'épaules.|Empieza con la barra en un rack a la altura de los hombros.
+661|Pose la barre sur l'arrière des épaules, comme pour un squat de force, pas sur le dessus.|Apoya la barra en la parte posterior de los hombros, como en una sentadilla de fuerza, no encima.
+662|Garde le dos gainé, les omoplates serrées et les genoux légèrement pliés.|Mantén la espalda firme, las escápulas juntas y las rodillas algo flexionadas.
+663|Recule d'un pas.|Da un paso atrás desde el rack.
+664|Plie les hanches en les reculant et penche-toi presque jusqu'à l'horizontale.|Flexiona la cadera llevándola atrás e inclínate casi hasta la horizontal.
+665|Garde le dos cambré et la nuque dans l'alignement.|Mantén la espalda arqueada y el cuello bien alineado.
+666|Remonte en étendant les hanches avec les fessiers et les ischios.|Sube extendiendo la cadera con glúteos e isquios.
+667|Continue jusqu'à la position de départ.|Continúa hasta volver a la posición inicial.
+668|Commence avec une barre sur un rack, à peu près à hauteur du ventre.|Empieza con la barra en un rack más o menos a la altura del abdomen.
+669|Penche-toi sous la barre et pose-la sur l'arrière des épaules, comme pour un squat de force, pas sur le dessus.|Inclínate bajo la barra y apóyala en la parte posterior de los hombros, como en una sentadilla de fuerza, no encima.
+670|À la bonne hauteur, ton buste penché est presque parallèle au sol.|A la altura correcta, inclinado quedas casi paralelo al suelo.
+671|Étends les hanches avec les fessiers et les ischios jusqu'à être debout avec la charge.|Extiende la cadera con glúteos e isquios hasta quedar de pie con el peso.
+672|Redescends lentement la charge sur les sécurités, à la position de départ.|Baja despacio el peso hasta los seguros, a la posición inicial.
+673|Suspends la barre avec des chaînes ou des sangles.|Cuelga la barra con cadenas o correas de suspensión.
+674|Penche-toi sous la barre et pose-la sur l'arrière des épaules, comme pour un squat de force, pas sur les trapèzes.|Inclínate bajo la barra y apóyala en la parte posterior de los hombros, como en una sentadilla de fuerza, no sobre los trapecios.
+675|Redescends lentement la charge à la position de départ, où les chaînes la soutiennent.|Baja despacio el peso a la posición inicial, donde lo sostienen las cadenas.
+676|Commence avec une barre chargée au sol, dans un rack.|Empieza con una barra cargada en el suelo dentro de un rack.
+677|Fixe des élastiques en haut du rack, aux fixations ou au cadre.|Fija bandas en la parte alta del rack, a los soportes o a la propia estructura.
+678|Fixe l'autre bout à la barre.|Fija el otro extremo a la barra.
+679|Approche-toi pour que la barre passe au-dessus du milieu des pieds.|Acércate hasta que la barra quede sobre la mitad de los pies.
+680|Pieds très écartés, près des colliers de la barre.|Pies muy separados, cerca de los topes de la barra.
+681|Penche-toi aux hanches pour prendre la barre.|Inclínate desde la cadera para agarrar la barra.
+682|Les bras sont juste sous les épaules, entre les jambes ; prise en pronation, mixte ou crochetée.|Los brazos van justo bajo los hombros, por dentro de las piernas; agarre en pronación, mixto o de gancho.
+683|Relâche les épaules, ce qui allonge les bras.|Relaja los hombros, lo que alarga los brazos.
+684|Inspire, puis descends les hanches, regard devant et poitrine haute.|Toma aire y baja la cadera, mirando al frente con el pecho arriba.
+685|Pousse dans le sol en écartant les pieds, poids sur l'arrière des pieds.|Empuja contra el suelo separando los pies, con el peso en la mitad trasera.
+686|Tends les hanches et les genoux.|Extiende cadera y rodillas.
+687|Quand la barre passe les genoux, penche-toi en arrière et pousse les hanches vers la barre en serrant les omoplates.|Cuando la barra pase las rodillas, échate atrás y lleva la cadera hacia la barra juntando las escápulas.
+688|Ramène la charge au sol en pliant les hanches et en contrôlant la descente.|Devuelve el peso al suelo flexionando la cadera y controlando la bajada.
+689|Commence avec une barre chargée au sol.|Empieza con una barra cargada en el suelo.
+690|Avec des élastiques courts, passe-les au-dessus de la barre avant de commencer, puis pose les pieds dedans.|Con bandas cortas, pásalas por encima de la barra antes de empezar y písalas para colocarte.
+691|Ils doivent passer sous l'arrière du pied, là où tu pousses dans le sol.|Deben quedar bajo la mitad trasera del pie, justo donde empujas contra el suelo.
+692|Fixe les chaînes aux manchons de la barre, ou pose leur milieu sur la barre pour que la charge augmente davantage en montant.|Puedes fijar las cadenas a los extremos de la barra o colgarlas por la mitad para que el peso aumente más al subir.
+693|Garde les bouts des chaînes loin des disques pour ne pas les heurter en descendant.|Procura que las puntas de las cadenas queden lejos de los discos para no golpearlas al bajar.
+694|Les élastiques longs doivent être ancrés à une base solide : haltères lourds ou rack.|Las bandas largas deben anclarse a una base firme, como mancuernas pesadas o un rack.
+695|Pieds et mains en place, prends une grande inspiration, descends les hanches et plie les genoux jusqu'à ce que les tibias touchent la barre.|Con pies y agarre listos, toma aire, baja la cadera y flexiona las rodillas hasta que las espinillas toquen la barra.
+696|Regard devant, poitrine haute, dos cambré, commence à pousser dans les talons pour monter la charge.|Mira al frente, con el pecho arriba y la espalda arqueada, y empuja con los talones para subir el peso.
+697|Une fois la barre au-dessus des genoux, tire-la vivement en arrière, omoplates serrées, en poussant les hanches vers elle.|Cuando la barra pase las rodillas, tira de ella hacia atrás con fuerza, juntando las escápulas y llevando la cadera hacia la barra.
+698|Descends la barre en pliant les hanches et en la guidant jusqu'au sol.|Baja la barra flexionando la cadera y guiándola hasta el suelo.
+699|Approche-toi de la barre pour la centrer au-dessus des pieds.|Acércate a la barra hasta que quede centrada sobre los pies.
+700|Pieds à peu près à largeur de hanches.|Pies más o menos a la anchura de la cadera.
+701|Penche-toi aux hanches et prends la barre à largeur d'épaules, en laissant les omoplates s'écarter.|Inclínate desde la cadera y agarra la barra a la anchura de los hombros, dejando que las escápulas se separen.
+702|En général, prise en pronation, ou mixte pour les séries lourdes.|Lo habitual es agarre en pronación, o mixto en series pesadas.
+703|Prends une plateforme ou des disques sur lesquels monter, de 2 à 8 cm de haut en général.|Usa una plataforma o discos sobre los que subirte, normalmente de 2 a 8 cm de alto.
+704|Place la barre sur les sécurités d'un rack.|Coloca la barra sobre los seguros de un rack.
+705|Règle-les à la hauteur voulue : juste sous les genoux, juste au-dessus, ou à mi-cuisses.|Ajusta los seguros al punto deseado: justo por debajo de las rodillas, justo por encima o a medio muslo.
+706|Fixe des élastiques au bas du rack, ou bloque-les avec des haltères.|Fija bandas a la base del rack o sujétalas con mancuernas.
+707|Fixe l'autre bout à la barre.|Fija el otro extremo a la barra.
+708|Il faut parfois raccourcir les élastiques pour créer la tension.|Puede que tengas que acortar las bandas para crear tensión.
+709|Place-toi contre la barre en bonne position de soulevé de terre.|Colócate junto a la barra en buena posición de peso muerto.
+710|Pieds sous les hanches, mains à largeur d'épaules, dos cambré, hanches en arrière pour engager les ischios.|Pies bajo la cadera, agarre a la anchura de los hombros, espalda arqueada y cadera atrás para activar los isquios.
+711|La charge étant souvent lourde, utilise une prise mixte, crochetée ou des sangles.|Como el peso suele ser alto, puedes usar agarre mixto, de gancho o correas.
+712|Regard devant, tends hanches et genoux en tirant la charge vers le haut et l'arrière jusqu'au verrouillage.|Mirando al frente, extiende cadera y rodillas llevando el peso arriba y atrás hasta el bloqueo.
+713|Tire bien les épaules en arrière à la fin.|Lleva los hombros atrás al completar el movimiento.
+714|Repose la charge sur les sécurités et répète.|Devuelve el peso a los seguros y repite.
+715|Installe la barre dans un rack.|Coloca la barra en un rack.
+716|Fixe des élastiques en haut du rack, aux fixations ou au cadre.|Fija bandas en la parte alta del rack, a los soportes o a la propia estructura.
+717|Fixe l'autre bout des élastiques à la barre.|Fija el otro extremo de las bandas a la barra.
+718|Le squat sur box permet de descendre à la profondeur voulue et de développer la force explosive.|La sentadilla al cajón permite bajar a la profundidad deseada y desarrollar fuerza explosiva.
+719|Commence dans un rack, avec une box de hauteur adaptée derrière toi.|Empieza en un rack con un cajón de altura adecuada detrás de ti.
+720|En général, la box t'amène cuisses parallèles au sol, mais tu peux la choisir plus haute ou plus basse.|Lo habitual es una altura que te lleve a la paralela, pero puedes usarlo más alto o más bajo.
+721|Passe sous la barre et pose-la sur l'arrière des épaules.|Métete bajo la barra y apóyala en la parte posterior de los hombros.
+722|Serre les omoplates et tourne les coudes vers l'avant, comme pour plier la barre.|Junta las escápulas y gira los codos adelante, como si quisieras doblar la barra.
+723|Décroche la barre, bas du dos cambré et gainé, et recule en position.|Saca la barra del rack con un arco firme en la zona lumbar y da un paso atrás.
+724|Écarte plus les pieds pour viser le dos, les fessiers, les adducteurs et les ischios ; rapproche-les pour les quadriceps.|Separa más los pies para enfatizar espalda, glúteos, aductores e isquios, o júntalos para más cuádriceps.
+725|Garde la tête face à toi.|Mantén la mirada al frente.
+726|Dos, épaules et tronc gainés, pousse les genoux vers l'extérieur et les fesses en arrière, et commence à descendre.|Con espalda, hombros y tronco firmes, lleva las rodillas hacia fuera y los glúteos atrás y empieza a bajar.
+727|Recule les hanches jusqu'à être assis sur la box.|Lleva la cadera atrás hasta sentarte en el cajón.
+728|Idéalement, les tibias restent perpendiculaires au sol.|Lo ideal es que las espinillas queden perpendiculares al suelo.
+729|Marque un arrêt sur la box et relâche les fléchisseurs de hanche.|Haz una pausa en el cajón y relaja los flexores de cadera.
+730|Ne rebondis jamais sur la box.|Nunca rebotes en el cajón.
+731|Poids sur les talons, pieds et genoux poussés vers l'extérieur, remonte de la box en commençant par la tête.|Con el peso en los talones y empujando pies y rodillas hacia fuera, sube del cajón guiando el movimiento con la cabeza.
+732|Continue à monter, gainé de la tête aux pieds.|Sigue subiendo, firme de pies a cabeza.
+733|Passe les élastiques sur les manchons et fixe-les aux supports, au rack ou à des haltères, avec la bonne tension.|Coloca las bandas en los extremos de la barra y fíjalas a los soportes, al rack o a mancuernas con la tensión adecuada.
+734|Si tu utilises des haltères, bloque-les pour qu'ils ne bougent pas.|Si usas mancuernas, asegúralas para que no se muevan.
+735|Vérifie aussi qu'ils sont assez lourds pour tes élastiques.|Comprueba también que pesan lo suficiente para las bandas que usas.
+736|Ajoute des disques pour les maintenir au sol.|Puedes añadir discos para sujetarlas al suelo.
+737|Pour plus de tension, écarte la base au sol ou raccourcis les élastiques.|Si necesitas más tensión, separa la base en el suelo o acorta las bandas.
+738|Repose la barre dans le rack avec précaution.|Devuelve la barra al rack con cuidado.
+739|Fixe les élastiques aux supports ou en haut du rack, juste au-dessus de la barre pendant le squat.|Coloca las bandas en los soportes o en la parte alta del rack, de modo que queden justo encima de la barra durante la sentadilla.
+740|Commence dans un rack, sécurités et barre à la bonne hauteur.|Empieza en un rack con los seguros y la barra a la altura adecuada.
+741|Une fois la barre chargée, fixe des élastiques en haut du rack, aux fixations ou au cadre.|Tras cargar la barra, fija bandas en la parte alta del rack, a los soportes o a la estructura.
+742|Écarte bien les pieds pour viser le dos, les fessiers, les adducteurs et les ischios.|Separa bien los pies para enfatizar espalda, glúteos, aductores e isquios.
+743|Recule les hanches le plus possible.|Lleva la cadera atrás todo lo posible.
+744|Avec la barre plus basse sur le dos, le buste se penche davantage pour garder la barre au-dessus des talons.|Con la barra más baja, el torso debe inclinarse más para mantenerla sobre los talones.
+745|Descends jusqu'à passer sous la parallèle, c'est-à-dire le pli de la hanche au niveau du dessus du genou.|Continúa hasta romper la paralela, es decir, con el pliegue de la cadera a la altura de la parte superior de la rodilla.
+746|Poids sur les talons, pieds et genoux poussés vers l'extérieur, remonte en commençant par la tête.|Con el peso en los talones y empujando pies y rodillas hacia fuera, sube guiando el movimiento con la cabeza.
+747|Continue à monter, gainé de la tête aux pieds, jusqu'à la position de départ.|Sigue subiendo, firme de pies a cabeza, hasta la posición inicial.
+748|Fixe à la barre des élastiques bien ancrés près du sol.|Fija a la barra bandas bien ancladas cerca del suelo.
+749|Il faut parfois raccourcir les élastiques pour avoir assez de tension.|Puede que tengas que acortar las bandas para lograr suficiente tensión.
+750|Utilise une box de hauteur adaptée.|Usa un cajón de altura adecuada.
+751|Choisis une charge qui demande un effort, sans te ralentir.|Carga un peso que exija esfuerzo sin perder velocidad.
+752|En général, entre 50 et 70 % de ta charge maximale (1RM).|Normalmente, entre el 50 y el 70 % de tu repetición máxima (1RM).
+753|Barre sur le haut du dos, omoplates serrées, dos cambré, tout le corps gainé.|Coloca la barra en la espalda alta, escápulas juntas, espalda arqueada y todo el cuerpo firme.
+754|Décroche la barre et place-toi devant la box.|Saca la barra y colócate delante del cajón.
+755|Recule les hanches jusqu'à être assis sur la box, en contrôlant la descente, sans t'y laisser tomber.|Lleva la cadera atrás hasta sentarte en el cajón, bajando con control y sin dejarte caer.
+756|Marque un court arrêt, puis remonte de façon explosive en tendant hanches et genoux.|Haz una breve pausa y sube del cajón con explosividad, extendiendo cadera y rodillas.
+757|Pour installer les chaînes, passe d'abord la chaîne de réglage autour des manchons de la barre.|Para colocar las cadenas, pasa primero la cadena guía por los extremos de la barra.
+758|Accroche la chaîne lourde avec un mousqueton.|Engancha la cadena pesada con un mosquetón.
+759|Règle la longueur pour que quelques maillons touchent encore le sol en haut du mouvement.|Ajusta la longitud para que unos eslabones sigan en el suelo en la parte alta del movimiento.
+760|Allonge-toi sur le banc, tête au-delà de la barre si possible.|Túmbate en el banco con la cabeza más allá de la barra si es posible.
+761|Ramène les pieds sous toi et cambre le dos.|Lleva los pies hacia ti y arquea la espalda.
+762|En t'aidant de la barre, décolle les épaules du banc et serre les omoplates.|Ayudándote de la barra, despega los hombros del banco y junta las escápulas.
+763|Pousse avec les pieds pour ancrer les trapèzes dans le banc.|Usa los pies para clavar los trapecios en el banco.
+764|Garde tout le corps gainé pendant tout le mouvement.|Mantén esta posición firme durante todo el movimiento.
+765|Quelle que soit ta prise, elle doit couvrir la bague de la barre.|Sea cual sea la anchura del agarre, debe cubrir la marca de la barra.
+766|Sors la barre du rack sans avancer les épaules.|Saca la barra del rack sin adelantar los hombros.
+767|Serre fort la barre, comme pour l'écarter en deux.|Aprieta la barra e intenta separarla en dos.
+768|Descends la barre vers le bas de la poitrine ou le haut du ventre.|Baja la barra a la parte baja del pecho o alta del abdomen.
+769|Barre, poignets et coudes restent toujours alignés.|Barra, muñecas y codos deben estar siempre alineados.
+770|Marque un arrêt quand la barre touche le buste, puis pousse le plus fort possible.|Haz una pausa cuando la barra toque el torso y empuja con toda la fuerza posible.
+771|Garde les coudes rentrés jusqu'au verrouillage.|Mantén los codos pegados hasta el bloqueo.
+772|Règle la chaîne à la longueur voulue, puis place les chaînes sur les manchons de la barre.|Ajusta la cadena guía a la longitud deseada y coloca las cadenas en los extremos de la barra.
+773|Allongé sur le banc, place la tête au-delà de la barre si possible.|Tumbado en el banco, lleva la cabeza más allá de la barra si es posible.
+774|Une à cinq planches (section 5 × 15 cm) vissées ensemble, tenues par un partenaire, un élastique ou glissées sous ton t-shirt.|De una a cinco tablas (de 5 × 15 cm) atornilladas, sujetas por un compañero, con bandas o metidas bajo la camiseta.
+775|Utilise ta prise habituelle, ou une prise à largeur d'épaules pour viser les triceps.|Puedes usar tu agarre normal de banca, o a la anchura de los hombros para centrarte en los tríceps.
+776|Descends la barre sur les planches, puis pousse le plus fort possible.|Baja la barra hasta las tablas y empuja con toda la fuerza posible.
+777|Il te faut deux poignées de poulie, un banc plat et des chaînes.|Necesitas dos agarres de polea, un banco plano y cadenas.
+778|Accroche le milieu des chaînes aux poignées et allonge-toi sur le banc.|Engancha la mitad de las cadenas a los agarres y túmbate en el banco plano.
+779|Les coudes pointent vers le plafond.|Los codos apuntan hacia el techo.
+780|Tends les coudes sans bouger le haut des bras, poignets en pronation.|Estira los codos sin mover la parte alta del brazo, con las muñecas en pronación.
+781|Marque un arrêt bras tendus, puis reviens à la position de départ.|Haz una pausa con los brazos estirados y vuelve a la posición inicial.
+782|Allonge-toi au sol, un haltère dans chaque main.|Túmbate en el suelo con una mancuerna en cada mano.
+783|Tu peux plier les genoux.|Puedes flexionar las rodillas.
+784|Commence bras complètement tendus au-dessus de toi.|Empieza con los pesos arriba y los brazos totalmente estirados.
+785|Descends jusqu'à ce que le haut du bras touche le sol.|Baja los pesos hasta que la parte alta del brazo toque el suelo.
+786|Rentre les coudes pour viser les triceps, ou écarte les bras pour viser les pecs.|Puedes pegar los codos para enfatizar los tríceps, o abrir los brazos para centrarte en el pecho.
+787|Marque un arrêt en bas, puis tends les coudes en rapprochant les haltères en haut.|Haz una pausa abajo y sube estirando los codos hasta juntar las mancuernas arriba.
+788|Règle les crochets du rack à la bonne hauteur pour poser la barre.|Ajusta los ganchos a la altura adecuada para apoyar la barra.
+789|Allonge-toi au sol, tête près du bout du rack.|Túmbate en el suelo con la cabeza cerca del extremo del rack.
+790|Omoplates serrées, sors la barre des crochets.|Con las escápulas juntas, saca la barra de los ganchos.
+791|Descends la barre vers le bas de la poitrine ou le haut du ventre, en la serrant comme pour l'écarter en deux.|Baja la barra hacia la parte baja del pecho o alta del abdomen, apretándola como si quisieras separarla.
+792|Garde les coudes rentrés pendant tout le mouvement.|Mantén los codos pegados durante todo el movimiento.
+793|Descends jusqu'à ce que le haut du bras touche le sol et marque un arrêt, sans choc ni rebond.|Baja hasta que la parte alta del brazo toque el suelo y haz una pausa, sin golpes ni rebotes.
+794|Repousse la barre le plus vite possible, barre, poignets et coudes alignés.|Empuja la barra lo más rápido que puedas, con barra, muñecas y codos alineados.
+795|Pose les chaînes directement sur les bouts de la barre, extrémités loin des disques.|Cuelga las cadenas directamente en los extremos de la barra, con las puntas lejos de los discos.
+796|Omoplates serrées, sors la barre des crochets.|Con las escápulas juntas, saca la barra de los ganchos.
+797|Ce développé supprime la descente et développe la force de démarrage.|Este press elimina la fase de bajada y desarrolla la fuerza de arranque.
+798|Il permet aussi de travailler une partie précise de l'amplitude.|También permite entrenar un tramo concreto del recorrido.
+799|Installe le banc dans un rack.|Coloca el banco dentro de un rack.
+800|Règle les sécurités à la hauteur voulue, du simple verrouillage jusqu'à 2 ou 3 cm de la poitrine.|Ajusta los seguros al punto deseado del recorrido, desde solo el bloqueo hasta 2-3 cm del pecho.
+801|Pose la barre sur les sécurités, prête à être levée.|Coloca la barra sobre los seguros, lista para levantar.
+802|Allonge-toi sur le banc, barre juste au-dessus de son point de contact habituel.|Túmbate en el banco con la barra justo encima del punto de contacto habitual.
+803|Pousse la barre le plus fort possible.|Empuja la barra con toda la fuerza posible.
+804|Repose la barre sur les sécurités et marque un arrêt avant la répétition suivante.|Devuelve la barra a los seguros y haz una pausa antes de la siguiente repetición.
+805|Place un banc dans un rack, barre à la bonne hauteur.|Coloca un banco dentro de un rack con la barra a la altura correcta.
+806|Fixe les élastiques aux supports ou en haut du rack.|Fija las bandas a los soportes o a la parte alta del rack.
+807|Vérifie que tu es bien placé sous les élastiques.|Comprueba que quedas bien colocado bajo las bandas.
+808|Allonge-toi sur le banc, pieds ramenés sous toi, dos cambré.|Túmbate en el banco, lleva los pies hacia ti y arquea la espalda.
+809|Allonge-toi au sol et bloque les pieds.|Túmbate en el suelo y asegura los pies.
+810|Genoux pliés.|Las piernas van flexionadas por las rodillas.
+811|Mains derrière la tête ou sur les côtés.|Coloca las manos detrás o a los lados de la cabeza.
+812|Commence le dos au sol.|Empieza con la espalda en el suelo.
+813|Plie les hanches et enroule la colonne pour monter le buste vers les genoux.|Flexiona la cadera y la columna para subir el torso hacia las rodillas.
+814|En haut, le buste est perpendiculaire au sol.|Arriba, el torso queda perpendicular al suelo.
+815|Redescends seulement aux trois quarts.|Invierte el movimiento bajando solo tres cuartas partes.
+816|Choisis une charge légère, assieds-toi sur la machine, pieds sous les coussins, et prends les poignées du haut.|Elige una resistencia ligera y siéntate en la máquina con los pies bajo las almohadillas y las manos en los agarres superiores.
+817|Bras pliés à 90°, triceps posés sur les coussins.|Brazos flexionados a 90° y tríceps apoyados en las almohadillas.
+818|En même temps, commence à monter les jambes et à enrouler le haut du buste.|A la vez, empieza a subir las piernas y a encoger el torso.
+819|Expire pendant ce mouvement.|Espira durante este movimiento.
+820|Conseil : bouge lentement et avec contrôle.|Consejo: muévete despacio y con control.
+821|Déplace la charge avec les abdos ; relâche les jambes et les pieds.|Concéntrate en mover el peso con los abdominales, relajando piernas y pies.
+822|Après une seconde d'arrêt, reviens lentement à la position de départ en inspirant.|Tras una pausa de un segundo, vuelve despacio a la posición inicial inspirando.
+823|Répète le nombre de fois prévu.|Repite las veces indicadas.
+824|Tiens la roue à deux mains, à genoux au sol.|Sujeta la rueda con las dos manos y arrodíllate en el suelo.
+825|Pose la roue au sol devant toi, comme pour une pompe à genoux.|Coloca la rueda en el suelo delante de ti, como en una flexión de rodillas.
+826|Fais rouler lentement la roue droit devant toi en allongeant le corps.|Rueda despacio hacia delante, estirando el cuerpo hasta quedar recto.
+827|Conseil : va aussi loin que possible sans que le corps touche le sol.|Consejo: baja todo lo que puedas sin que el cuerpo toque el suelo.
+828|Inspire pendant cette phase.|Inspira durante esta parte del movimiento.
+829|Après un arrêt en position allongée, ramène-toi à la position de départ en expirant.|Tras una pausa en la posición estirada, vuelve a la posición inicial espirando.
+830|Conseil : va lentement et garde toujours les abdos serrés.|Consejo: ve despacio y mantén siempre los abdominales apretados.
+831|Allonge-toi au sol, bas du dos plaqué au sol.|Túmbate en el suelo con la zona lumbar pegada.
+832|Place les mains de chaque côté de la tête.|Coloca las manos a los lados de la cabeza.
+833|Attention à ne pas tirer sur la nuque.|Ten cuidado de no forzar el cuello.
+834|Décolle les épaules, comme pour un crunch.|Sube los hombros a la posición de crunch.
+835|Monte les genoux au-dessus des hanches, tibias parallèles au sol.|Sube las rodillas hasta que los muslos queden perpendiculares al suelo y las espinillas paralelas.
+836|Pédale lentement : tends la jambe droite en ramenant le genou gauche.|Pedalea despacio: estira la pierna derecha mientras acercas la rodilla izquierda.
+837|Rapproche le coude droit du genou gauche en t'enroulant sur le côté, en expirant.|Lleva el codo derecho hacia la rodilla izquierda encogiéndote de lado mientras espiras.
+838|Reviens à la position initiale en inspirant.|Vuelve a la posición inicial inspirando.
+839|Enroule-toi de l'autre côté en pédalant, coude gauche vers genou droit, et expire.|Encógete hacia el otro lado mientras pedaleas, acercando el codo izquierdo a la rodilla derecha, y espira.
+840|Continue en alternant jusqu'à finir les répétitions de chaque côté.|Sigue alternando hasta completar las repeticiones de cada lado.
+841|Allonge-toi au sol, genoux pliés, pieds écartés de 45 à 60 cm.|Túmbate en el suelo con las rodillas flexionadas y los pies separados unos 45-60 cm.
+842|Bras tendus le long du corps.|Brazos estirados a los lados.
+843|Enroule le buste de 8 à 10 cm vers l'avant et la droite, touche le talon droit et tiens une seconde.|Sube y encoge el torso unos 8-10 cm hacia la derecha, toca el talón derecho y aguanta un segundo.
+844|Expire pendant ce mouvement.|Espira durante este movimiento.
+845|Reviens lentement à la position de départ en inspirant.|Vuelve despacio a la posición inicial inspirando.
+846|Enroule le buste de 8 à 10 cm vers l'avant et la gauche, touche le talon gauche et tiens une seconde.|Sube y encoge el torso unos 8-10 cm hacia la izquierda, toca el talón izquierdo y aguanta un segundo.
+847|Expire pendant ce mouvement, puis reviens à la position de départ en inspirant.|Espira durante este movimiento y vuelve a la posición inicial inspirando.
+848|Toucher les deux talons compte pour une répétition.|Tocar los dos talones cuenta como una repetición.
+849|Continue en alternant jusqu'à finir les répétitions prévues.|Sigue alternando los lados hasta completar las repeticiones.
+850|Mets-toi en position de pompe, mais mains sur une barre olympique (2 à 5 kg de chaque côté) au lieu du sol.|Colócate en posición de flexión, pero con las manos en una barra olímpica (2-5 kg por lado) en vez de en el suelo.
+851|En gardant le dos légèrement cambré, monte les hanches et fais rouler la barre vers les pieds en expirant.|Con un ligero arco en la espalda, sube la cadera y rueda la barra hacia los pies espirando.
+852|Conseil : les fessiers montent, les abdos restent serrés et le dos garde toujours sa position.|Consejo: los glúteos suben, los abdominales siguen apretados y la espalda mantiene siempre su postura.
+853|Les bras restent perpendiculaires au sol pendant tout le mouvement.|Los brazos deben seguir perpendiculares al suelo durante todo el movimiento.
+854|Sinon, les épaules et le dos travailleront plus que les abdos.|Si no, trabajarás más hombros y espalda que abdominales.
+855|Après une seconde de contraction en haut, fais rouler lentement la barre vers l'avant jusqu'au départ en inspirant.|Tras un segundo de contracción arriba, rueda la barra despacio hacia delante hasta la posición inicial inspirando.
+856|Tiens une barre olympique chargée de 2 à 5 kg de chaque côté, à genoux au sol.|Sujeta una barra olímpica con 2-5 kg por lado y arrodíllate en el suelo.
+857|Pose la barre au sol devant toi, comme pour une pompe à genoux.|Coloca la barra en el suelo delante de ti, como en una flexión de rodillas.
+858|Fais rouler lentement la barre droit devant toi en allongeant le corps.|Rueda la barra despacio hacia delante, estirando el cuerpo hasta quedar recto.
+859|Après une seconde d'arrêt en position allongée, ramène-toi à la position de départ en expirant.|Tras una pausa de un segundo en la posición estirada, vuelve a la posición inicial espirando.
+860|Pose une barre chargée au sol, près du bout d'un banc.|Coloca una barra cargada en el suelo, cerca del extremo de un banco.
+861|À genoux sur le banc, prends la barre en prise moyenne à serrée.|Arrodíllate con las dos piernas sobre el banco y coge la barra con agarre medio o estrecho.
+862|Ouvre les hanches pour faire rouler lentement la barre vers l'avant.|Extiende la cadera para rodar la barra despacio hacia delante.
+863|En avançant, ouvre les épaules pour amener la barre au-delà de la tête.|Al avanzar, abre los hombros para llevar la barra más allá de la cabeza.
+864|Garde les bras tendus pendant tout le mouvement.|Mantén los brazos estirados durante todo el movimiento.
+865|Quand la barre est le plus loin possible, reviens à la position de départ.|Cuando la barra esté lo más lejos posible, vuelve a la posición inicial.
+866|Debout, barre sur l'arrière des épaules, un peu sous la nuque.|De pie, con una barra en la parte posterior de los hombros, un poco por debajo del cuello.
+867|Pieds à largeur d'épaules.|Los pies van a la anchura de los hombros.
+868|Dos droit, tête haute, penche-toi seulement à la taille vers la droite, le plus loin possible.|Con la espalda recta y la cabeza alta, inclínate solo por la cintura hacia la derecha todo lo posible.
+869|Inspire en te penchant.|Inspira al inclinarte.
+870|Tiens une seconde, puis remonte à la position de départ en expirant.|Aguanta un segundo y vuelve a la posición inicial espirando.
+871|Conseil : le reste du corps ne bouge pas.|Consejo: mantén quieto el resto del cuerpo.
+872|Répète en te penchant vers la gauche.|Repite inclinándote hacia la izquierda.
+873|Tiens une seconde, puis reviens à la position de départ.|Aguanta un segundo y vuelve a la posición inicial.
+874|Allonge-toi à plat au sol, bras le long du corps.|Túmbate en el suelo con los brazos a los lados.
+875|Plie les genoux à environ 75° et décolle les pieds d'environ 5 cm.|Flexiona las rodillas unos 75° y levanta los pies unos 5 cm del suelo.
+876|Avec le bas des abdos, ramène les genoux vers toi en gardant cet angle.|Con la parte baja del abdomen, acerca las rodillas manteniendo ese ángulo.
+877|Continue jusqu'à décoller les hanches du sol en enroulant le bassin.|Continúa hasta despegar la cadera del suelo enrollando la pelvis.
+878|Expire pendant cette phase.|Espira durante esta parte del movimiento.
+879|Conseil : à la fin, les genoux sont au-dessus de la poitrine.|Consejo: al final, las rodillas quedan sobre el pecho.
+880|Serre les abdos une seconde en haut, puis reviens lentement à la position de départ en inspirant.|Aprieta los abdominales un segundo arriba y vuelve despacio a la posición inicial inspirando.
+881|Conseil : contrôle toujours le mouvement.|Consejo: mantén siempre el control del movimiento.
+882|Fixe une poignée simple de chaque côté de la machine à poulies, réglée au plus bas.|Engancha un agarre a cada brazo de la máquina de poleas, en la posición más baja.
+883|Place un Bosu devant la machine, au centre.|Coloca un Bosu delante y en el centro de la máquina.
+884|Allonge-toi dessus, creux du dos posé sur le ballon.|Túmbate sobre el Bosu con la zona lumbar arqueada sobre él.
+885|Les fesses sont près du sol sans le toucher.|Los glúteos quedan cerca del suelo sin tocarlo.
+886|Passe les deux mains derrière toi et attrape chaque poignée.|Lleva las manos hacia atrás y coge el agarre de cada polea.
+887|Pieds bien écartés, tends les bras devant toi, entre les genoux.|Con los pies bien separados, estira los brazos al frente entre las rodillas.
+888|Les mains sont à hauteur des genoux.|Las manos quedan a la altura de las rodillas.
+889|Garde les bras tendus, dans l'axe du câble.|Mantén los brazos estirados y en línea con el ángulo del cable.
+890|Monte le buste en crunch, sans baisser ni plier les bras.|Sube el torso en crunch sin bajar ni flexionar los brazos.
+891|Garde les bras fixes.|Mantén los brazos rígidos.
+892|Redescends lentement, dos arrondi autour du Bosu, abdos étirés.|Baja despacio a la posición inicial, con la espalda arqueada sobre el Bosu y los abdominales estirados.
+893|Répète le mouvement jusqu'à l'échec.|Repite la misma secuencia hasta el fallo.
+894|Arrivé à l'échec, garde les abdos serrés et monte le buste pour décoller le dos du Bosu.|Al llegar al fallo, mantén los abdominales apretados y sube el torso hasta despegar la espalda del Bosu.
+895|Baisse les bras le long du corps, toujours tendus.|Baja los brazos a los lados, siempre estirados.
+896|Penche-toi d'un côté puis de l'autre, en cherchant à toucher les talons.|Haz inclinaciones laterales alternas, buscando tocar los talones.
+897|Cette fin de série vise les obliques.|Este final se centra en los oblicuos.
+898|Allonge-toi sur le dos, au sol.|Túmbate boca arriba en el suelo.
+899|Jambes tendues, bras le long du corps.|Piernas estiradas y brazos a los lados.
+900|Ramène les genoux vers la poitrine en pliant hanches et genoux.|Lleva las rodillas al pecho flexionando cadera y rodillas.
+901|Tends ensuite les jambes au-dessus de toi, perpendiculaires au sol.|Después estira las piernas hacia arriba, perpendiculares al suelo.
+902|Bascule et monte le bassin pour décoller les fessiers du sol.|Gira y eleva la pelvis para despegar los glúteos del suelo.
+903|Après un court arrêt, reviens à la position de départ.|Tras una breve pausa, vuelve a la posición inicial.
+904|Mets-toi en position de pompe, mais en appui sur les avant-bras.|Colócate como en una flexión, pero apoyado en codos y antebrazos.
+905|Bras pliés à 90°.|Los brazos forman un ángulo de 90°.
+906|Arrondis légèrement le dos au lieu de le garder complètement droit.|Redondea un poco la espalda en vez de mantenerla totalmente recta.
+907|Monte les fessiers vers le plafond en serrant fort les abdos pour rapprocher les côtes des hanches.|Sube los glúteos hacia el techo apretando los abdominales para acercar las costillas a la cadera.
+908|Tu finis en position de pont haut.|Terminarás en una posición de puente alto.
+909|Expire pendant cette phase.|Espira durante esta parte del movimiento.
+910|Redescends lentement à la position de départ en inspirant.|Baja despacio a la posición inicial inspirando.
+911|Conseil : ne laisse pas le dos s'affaisser.|Consejo: no dejes que la espalda se hunda.
+912|À genoux sous une poulie haute équipée d'une corde.|Arrodíllate bajo una polea alta con cuerda.
+913|Prends la corde et descends-la jusqu'à avoir les mains près du visage.|Coge la cuerda y bájala hasta tener las manos junto a la cara.
+914|Plie légèrement les hanches et laisse la charge étirer le bas du dos.|Flexiona un poco la cadera y deja que el peso extienda la zona lumbar.
+915|Hanches fixes, enroule la taille en contractant les abdos pour amener les coudes vers le milieu des cuisses.|Con la cadera quieta, flexiona la cintura contrayendo los abdominales para llevar los codos hacia la mitad de los muslos.
+916|Expire pendant cette phase et tiens la contraction une seconde.|Espira durante esta parte y mantén la contracción un segundo.
+917|Reviens lentement à la position de départ en inspirant.|Vuelve despacio a la posición inicial inspirando.
+918|Conseil : garde les abdos sous tension pendant tout le mouvement.|Consejo: mantén tensión constante en los abdominales durante todo el movimiento.
+919|Ne prends pas une charge si lourde que le bas du dos fait tout le travail.|No elijas un peso tan alto que la zona lumbar haga la mayor parte del trabajo.
+920|Fixe une corde à la poulie, réglée au plus bas.|Engancha una cuerda a la polea en la posición más baja.
+921|De profil par rapport au câble, pieds écartés, prends la corde à deux mains.|De lado al cable y con los pies separados, coge la cuerda con las dos manos.
+922|Tourne le corps à l'opposé de la poulie en passant la corde par-dessus l'épaule, comme une projection de judo.|Gira el cuerpo alejándote de la polea y lleva la cuerda por encima del hombro, como en una proyección de judo.
+923|Passe le poids d'un pied à l'autre en tournant et en t'enroulant vers l'avant pour tirer le câble vers le bas.|Cambia el peso de un pie a otro al girar y encogerte hacia delante, tirando del cable hacia abajo.
+924|Reviens à la position de départ et répète jusqu'à l'échec.|Vuelve a la posición inicial y repite hasta el fallo.
+925|Change ensuite de côté et répète.|Después cambia de posición y repite con el otro lado.
+926|Fixe des sangles de cheville à une poulie basse et pose un tapis devant.|Engancha unas tobilleras a una polea baja y coloca una esterilla delante.
+927|Assieds-toi, pieds vers la poulie, et attache le câble aux chevilles.|Siéntate con los pies hacia la polea y engancha el cable a los tobillos.
+928|Allonge-toi, jambes levées, genoux pliés à 90°.|Túmbate, eleva las piernas y flexiona las rodillas a 90°.
+929|Les jambes et le câble doivent être alignés.|Las piernas y el cable deben quedar alineados.
+930|Sinon, règle la hauteur de la poulie.|Si no, sube o baja la polea hasta que lo estén.
+931|Mains derrière la tête, ramène les genoux vers le buste et décolle les hanches.|Con las manos detrás de la cabeza, lleva las rodillas al torso y despega la cadera del suelo.
+932|Marque un arrêt, puis redescends lentement les hanches et ramène les jambes à 90°.|Haz una pausa y, despacio y con control, baja la cadera y devuelve las piernas a los 90°.
+933|Les abdos restent sous tension même au repos.|En la posición de reposo debe quedar tensión en los abdominales.
+934|Répète jusqu'à l'échec.|Repite el mismo movimiento hasta el fallo.
+935|Fixe une poignée simple et règle la poulie à mi-hauteur.|Engancha un agarre simple y coloca la polea a media altura.
+936|Allonge-toi sur un swiss ball, perpendiculaire au câble, et prends la poignée d'une main.|Túmbate sobre un fitball perpendicular al cable y coge el agarre con una mano.
+937|Place-toi à environ une longueur de bras de la poulie, câble tendu.|Colócate más o menos a un brazo de distancia de la polea, con el cable en tensión.
+938|Prends la poignée à deux mains et tends complètement les bras au-dessus de la poitrine.|Coge el agarre con las dos manos y estira los brazos por encima del pecho.
+939|Les mains sont dans l'axe de la poulie.|Las manos quedan en línea con la polea.
+940|Garde les hanches hautes et les abdos engagés.|Mantén la cadera alta y los abdominales activos.
+941|Tourne le buste à l'opposé de la poulie, d'un quart de tour complet.|Gira el torso alejándote de la polea un cuarto de vuelta completo.
+942|Le corps est droit de la tête aux genoux.|El cuerpo va recto de la cabeza a las rodillas.
+943|Marque un arrêt, puis reviens lentement et avec contrôle à la position de départ.|Haz una pausa y vuelve despacio y con control a la posición inicial.
+944|Le câble reste tendu même au repos.|En reposo debe seguir habiendo tensión lateral en el cable.
