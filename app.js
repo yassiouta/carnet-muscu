@@ -49,6 +49,7 @@ const S = {
   seances: store.get("seances", []),
   poids: store.get("poids", []),
   programmes: store.get("programmes", []),
+  mesures: store.get("mesures", []),
   profil: store.get("profil", []),
   prefs: store.get("prefs", {repos: 90, split: null}),
   active: store.get("active", null),
@@ -63,19 +64,19 @@ const roundU = kg => UL ? Math.round(toU(kg) * 2) / 2 : Math.round(kg * 100) / 1
 const W = kg => fmtNum(toU(kg)) + KG;
 const TN = kg => UL ? fmtNum(toU(kg) / 1000) + " k lb" : fmtNum(kg / 1000) + " " + T("t");
 const UT = s => UL ? T(s).replace(/\((kg|كغ)\)/, "(lb)") : T(s);
-function saveLocal() { store.set("seances", S.seances); store.set("poids", S.poids); store.set("programmes", S.programmes); store.set("profil", S.profil); store.set("prefs", S.prefs); }
+function saveLocal() { store.set("seances", S.seances); store.set("poids", S.poids); store.set("programmes", S.programmes); store.set("profil", S.profil); store.set("mesures", S.mesures); store.set("prefs", S.prefs); }
 function saveActive() { store.set("active", S.active); }
 
 // ---------- Base de données (privée, par personne) ----------
 let DB = null, ME = null;
-const COLS = ["seances", "poids", "programmes", "profil"];
+const COLS = ["seances", "poids", "programmes", "profil", "mesures"];
 const STANDALONE = !window.claude;
 function backupHtml() {
   return `<section class="wrap sec"><h2>${T("Sauvegarde")}</h2><div class="card"><p class="small" style="margin-top:0">${T("Tes données sont enregistrées seulement sur ce téléphone. Fais une sauvegarde de temps en temps : tu pourras la restaurer si tu changes de téléphone ou si tu effaces les données du navigateur.")}</p>
     <div class="row"><button class="btn sm" data-export>${T("Exporter mes données")}</button><label class="btn sm ghost" style="cursor:pointer">${T("Restaurer une sauvegarde")}<input type="file" id="importF" accept=".json,application/json" hidden></label></div></div></section>`;
 }
-function exportData() {
-  const data = {app: "carnet-muscu", v: 1, date: new Date().toISOString(), seances: S.seances, poids: S.poids, programmes: S.programmes, profil: S.profil, prefs: S.prefs};
+function exportData(plus) {
+  const data = {app: "carnet-muscu", v: 1, date: new Date().toISOString(), seances: S.seances, poids: S.poids, programmes: S.programmes, profil: S.profil, mesures: S.mesures, prefs: S.prefs, ...plus};
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: "application/json"}));
   a.download = "carnet-muscu-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove();
 }
@@ -85,8 +86,9 @@ async function importData(file) {
     if (d.app !== "carnet-muscu" || !Array.isArray(d.seances)) throw 0;
     confirmBox(F("Remplacer les données de ce téléphone par cette sauvegarde ({0} séances) ?", d.seances.length), () => {
       for (const k of ["seances", "poids", "programmes"]) S[k] = Array.isArray(d[k]) ? d[k] : [];
+      if (Array.isArray(d.mesures)) S.mesures = d.mesures;
       if (d.profil) S.profil = d.profil; if (d.prefs) S.prefs = {...S.prefs, ...d.prefs, lang: S.prefs.lang};
-      saveLocal(); render(); toast(T("Sauvegarde restaurée"));
+      saveLocal(); PG.importPhotos(d.photos); render(); toast(T("Sauvegarde restaurée"));
     });
   } catch { toast(T("Fichier de sauvegarde invalide")); }
 }
@@ -161,7 +163,7 @@ function histOf(id) {
 const setsTxt = sets => sets.map(x => (+x.kg ? W(+x.kg) + " × " : "") + x.reps).join(" · ");
 
 // ---------- Rendu ----------
-const views = {accueil: vAccueil, seance: vSeance, exercices: vExercices, muscles: vMuscles, splits: vSplits, progres: vProgres, depart: vDepart, parametres: vParametres};
+const views = {accueil: vAccueil, seance: vSeance, exercices: vExercices, muscles: vMuscles, splits: vSplits, depart: vDepart, parametres: vParametres};
 function current() { const h = location.hash.slice(1); return views[h] ? h : "accueil"; }
 function render() {
   const v = current();
@@ -531,73 +533,10 @@ function wizard() {
   </div></section>`;
 }
 
-// ---- Progrès ----
-function vProgres() {
-  const done = {}; S.seances.forEach(s => s.exos.forEach(e => { if (e.sets.some(x => x.ok)) done[e.id] = (done[e.id] || 0) + 1; }));
-  const exs = Object.keys(done).sort((a, b) => done[b] - done[a]);
-  if (!S.progEx || !done[S.progEx]) S.progEx = exs[0] || null;
-  const weeks = []; const ws = weekStart();
-  for (let i = 11; i >= 0; i--) { const a = new Date(ws); a.setDate(a.getDate() - 7 * i); const b = new Date(a); b.setDate(b.getDate() + 7); weeks.push({a, n: S.seances.filter(s => { const d = parseDay(s.date); return d >= a && d < b; }).length}); }
-  const mx = Math.max(1, ...weeks.map(w => w.n));
-  const h = S.progEx ? histOf(S.progEx) : [];
-  const pdc = h.length && h.every(x => !x.best);
-  const best = h.length ? h.reduce((a, x) => (pdc ? x.reps > a.reps : x.rm > a.rm) ? x : a) : null;
-  const total = S.seances.length;
-  return `<section class="band"><div class="wrap"><h1>${T("Mes progrès")}</h1>
-    <div class="stats" style="margin-top:16px"><div class="stat"><div class="big">${total}</div><div class="mute small">${T("séances au total")}</div></div>
-    <div class="stat"><div class="big">${TN(S.seances.reduce((a, s) => a + volOf(s), 0))}</div><div class="mute small">${T("soulevées au total")}</div></div>
-    <div class="stat"><div class="big">${exs.length}</div><div class="mute small">${T("exercices pratiqués")}</div></div>
-    <div class="stat"><div class="big">${S.poids.length ? W(S.poids.at(-1).kg) : "—"}</div><div class="mute small">${T("poids de corps")}</div></div></div>
-    <h3 style="margin-top:22px">${T("Séances par semaine")}</h3>
-    <div class="bars">${weeks.map(w => `<div><b>${w.n || ""}</b><i style="height:${w.n / mx * 100}%"></i>${w.a.getDate()}/${w.a.getMonth() + 1}</div>`).join("")}</div>
-   </div></section>
-   <section class="wrap sec"><h2>${T("Progression par exercice")}</h2>
-   ${exs.length ? `<select class="f" id="progSel" style="max-width:420px">${exs.map(id => `<option value="${esc(id)}" ${id === S.progEx ? "selected" : ""}>${esc(name(id))} (${done[id]})</option>`).join("")}</select>
-     <div class="kpis">${pdc ? `<div><b>${T("Record de répétitions")}</b><span class="big" style="font-size:28px">${F("{0} reps", best.reps)}</span></div>` : `<div><b>${T("Record estimé (1RM)")}</b><span class="big" style="font-size:28px">${best ? W(best.rm) : "—"}</span></div><div><b>${T("Charge max")}</b><span class="big" style="font-size:28px">${h.length ? W(Math.max(...h.map(x => x.best))) : "—"}</span></div>`}<div><b>${T("Dernière séance")}</b>${h.length ? esc(setsTxt(h[0].sets)) : "—"}</div></div>
-     <div class="card"><div class="row" style="justify-content:space-between"><b>${T(pdc ? "Répétitions max par séance" : "1RM estimé et charge max")}</b>${pdc ? "" : `<span class="small"><span style="color:var(--acc)">━</span> ${T("1RM estimé")} · <span class="mute">━</span> ${T("charge max")}</span>`}</div><svg class="chart" id="chart"></svg></div>
-     <div class="list" style="margin-top:12px">${h.slice(0, 12).map(x => `<div class="hist"><b>${esc(fmtDate(x.date))}</b> ${x === best ? `<span class="pr">${T("Record")}</span>` : ""}<div class="mute small">${esc(setsTxt(x.sets))}</div></div>`).join("")}</div>`
-   : `<div class="empty">${T("Termine ta première séance pour voir tes courbes de progression.")}</div>`}
-   </section>
-   <section class="wrap sec"><h2>${T("Mes records")}</h2>${recordsHtml(exs)}</section>
-   <section class="wrap sec"><h2>${T("Poids de corps")}</h2>
-    <form class="row" id="poidsF"><input class="f" id="poidsKg" inputmode="decimal" placeholder="${UT("Ton poids (kg)")}" style="max-width:180px" aria-label="${UT("Ton poids (kg)")}"><input class="f" id="poidsD" type="date" value="${today()}" style="max-width:200px" aria-label="${T("Date")}"><button class="btn">${T("Ajouter")}</button></form>
-    ${S.poids.length > 1 ? `<div class="card" style="margin-top:12px"><svg class="chart" id="chartP"></svg></div>` : ""}
-    <div class="row" style="margin-top:10px">${S.poids.slice(-8).reverse().map(p => `<span class="chip">${esc(fmtDate(p.date))} · ${W(p.kg)} <button class="x" style="height:30px;width:26px" data-delpoids="${esc(p.id)}" aria-label="${T("Supprimer")}">×</button></span>`).join("")}</div>
-   </section>
-   <section class="wrap sec"><h2>${T("Historique des séances")}</h2>
-    ${S.seances.length ? `<div class="list">${S.seances.map(s => seanceCard(s)).join("")}</div>` : `<div class="empty">${T("Aucune séance pour le moment.")}</div>`}
-   </section>${STANDALONE ? `<section class="wrap sec"><p class="note">${T("Sauvegarde et restauration de tes données :")} <a href="#parametres">${T("Paramètres")}</a></p></section>` : ""}`;
-}
-let roC = null;
-after.progres = () => {
-  roC?.disconnect();
-  const draw = () => {
-    const c = $("#chart"); if (c && S.progEx) { const h = histOf(S.progEx).slice().reverse(); if (h.every(x => !x.best)) chart(c, [{pts: h.map(x => [parseDay(x.date).getTime(), x.reps]), col: "var(--acc)"}]); else chart(c, [{pts: h.map(x => [parseDay(x.date).getTime(), toU(x.rm)]), col: "var(--acc)"}, {pts: h.map(x => [parseDay(x.date).getTime(), toU(x.best)]), col: "var(--mute)"}]); }
-    const p = $("#chartP"); if (p) chart(p, [{pts: S.poids.map(x => [parseDay(x.date).getTime(), toU(+x.kg)]), col: "var(--acc)"}]);
-  };
-  roC = new ResizeObserver(draw); ["#chart", "#chartP"].forEach(s => { const el = $(s); if (el) roC.observe(el); });
-};
-function chart(svg, series) {
-  const W = svg.clientWidth || 600, H = 230, L = 44, R = 12, T = 12, B = 28;
-  const all = series.flatMap(s => s.pts); if (!all.length) { svg.innerHTML = ""; return; }
-  let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0])); if (x0 === x1) { x0 -= 864e5; x1 += 864e5; }
-  let y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1])); const pd = Math.max(1, (y1 - y0) * .15); y0 = Math.max(0, y0 - pd); y1 += pd;
-  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
-  let g = "";
-  for (let i = 0; i <= 4; i++) { const v = y0 + (y1 - y0) * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--mute)">${Math.round(v)}</text>`; }
-  const nt = Math.min(5, Math.max(2, Math.floor(W / 120)));
-  for (let i = 0; i < nt; i++) { const v = x0 + (x1 - x0) * i / (nt - 1); const d = new Date(v); g += `<text x="${X(v)}" y="${H - 8}" text-anchor="${i === 0 ? "start" : i === nt - 1 ? "end" : "middle"}" font-size="11" fill="var(--mute)">${d.getDate()}/${d.getMonth() + 1}</text>`; }
-  for (const s of series) { if (!s.pts.length) continue; g += `<polyline fill="none" stroke="${s.col}" stroke-width="2.5" stroke-linejoin="round" points="${s.pts.map(p => X(p[0]) + "," + Y(p[1])).join(" ")}"/>` + s.pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="${s.col}"/>`).join(""); }
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
-}
-
+// ---- Records ----
 function recOf(id) { const h = histOf(id); if (!h.length) return null; const pdc = h.every(x => !x.best);
   if (pdc) { const b = h.reduce((a, x) => x.reps > a.reps ? x : a); return {pdc, txt: F("{0} reps", b.reps), date: b.date}; }
   const b = h.reduce((a, x) => x.rm > a.rm ? x : a); const st = b.sets.reduce((a, x) => e1rm(+x.kg, x.reps) > e1rm(+a.kg, a.reps) ? x : a); return {pdc, txt: W(+st.kg) + " × " + st.reps + " (1RM ≈ " + W(b.rm) + ")", date: b.date}; }
-function recordsHtml(exs) {
-  if (!exs.length) return `<div class="empty">${T("Tes records apparaîtront ici après tes séances.")}</div>`;
-  return `<table class="stack" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:start">${T("Exercice")}</th><th style="text-align:start">${T("Meilleure série")}</th><th style="text-align:start">${T("Date")}</th></tr></thead><tbody>${exs.map(id => { const r = recOf(id); return `<tr style="border-top:1px solid var(--line)"><td style="padding:10px 4px"><a href="#" data-open="${esc(id)}">${esc(name(id))}</a></td><td class="pr">${esc(r.txt)}</td><td class="mute small">${esc(fmtDate(r.date))}</td></tr>`; }).join("")}</tbody></table>`;
-}
 
 // ---------- Sélecteur d'exercices (pendant la séance) ----------
 let pickM = "chest", pickQ = "", pickSel = new Set();
@@ -861,6 +800,7 @@ function exportIcs() {
 }
 function resetSheet() {
   openSheet(`<h2 class="ttl">${T("Réinitialiser l'application ?")}</h2><p>${F("Toutes tes données seront effacées de ce téléphone : {0} séances, tes programmes, ton poids et tes réglages. Cette action est définitive.", S.seances.length)}</p>
+   ${PG.nPhotos() ? `<p>${F("Tes {0} photos avant / après seront aussi effacées.", PG.nPhotos())}</p>` : ""}
    <p class="small mute">${T("Conseil : exporte d'abord une sauvegarde pour pouvoir tout récupérer.")}</p>
    <div class="list" style="margin-top:12px"><button class="btn ghost wide" data-export>${T("Exporter une sauvegarde d'abord")}</button>
    <label class="small" style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" id="rstOk" style="width:22px;height:22px"> ${T("Je comprends que mes données seront effacées")}</label>
@@ -868,6 +808,7 @@ function resetSheet() {
 }
 async function resetAll() {
   if (DB) for (const c of COLS) for (const x of S[c]) { try { await DB.doc(colPath(c) + "/" + x.id).delete(); } catch {} }
+  await PG.wipe();
   const lang = S.prefs.lang;
   Object.keys(localStorage).filter(k => k.startsWith("cm:")).forEach(k => localStorage.removeItem(k));
   if (lang) store.set("prefs", {lang});
@@ -887,6 +828,10 @@ function confirmBox(msg, ok, okLabel = "Confirmer") {
   openSheet(`<h3 class="ttl" style="margin-top:8px;margin-bottom:12px">${esc(T(msg))}</h3><div class="row"><button class="btn" id="cfOk">${esc(T(okLabel))}</button><button class="btn ghost" data-close>${T("Annuler")}</button></div>`);
   $("#cfOk").addEventListener("click", () => { closeSheet(); ok(); });
 }
+
+// ---------- Progrès (progres.js) ----------
+const PG = window.PROGRES({$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE});
+views.progres = PG.view; after.progres = PG.after;
 
 // ---------- Événements ----------
 document.addEventListener("click", ev => {
@@ -948,7 +893,7 @@ document.addEventListener("click", ev => {
   if (d.addto) { if (a) { a.exos.push(mkEx(d.addto)); saveActive(); } closeSheet(); toast(T("Ajouté à la séance")); if (current() === "seance") rerenderWo(); return; }
   if (d.solo) { closeSheet(); return newWorkout(name(d.solo), [[d.solo, ""]]); }
   if (d.trad) return traduire(d.trad);
-  if ("export" in d) return exportData();
+  if ("export" in d) return PG.askExport();
   if (d.prog) { S.progEx = d.prog; closeSheet(); return; }
   if (d.ok) { const [i, j] = d.ok.split("-").map(Number); const s = a.exos[i].sets[j];
     if (!s.ok) { if (s.kg === "") s.kg = s.ph?.kg ?? ""; if (s.reps === "") s.reps = s.ph?.reps ?? ""; if (!(+s.reps > 0)) { toast(T("Indique le nombre de répétitions")); document.getElementById("rp-" + i + "-" + j)?.focus(); return; } s.ok = true; a.last = Date.now(); if (!a.debut) a.debut = a.last; unlockAudio(); startRest(S.prefs.repos); } else s.ok = false;
@@ -965,7 +910,7 @@ document.addEventListener("click", ev => {
   if (d.libm) { S.lib = {...S.lib, m: d.libm, cat: "", q: "", n: 30}; location.hash = "#exercices"; return; }
   if ("more" in d) { S.lib.n += 30; const y = scrollY; render(); scrollTo(0, y); return; }
   if (d.follow !== undefined) { S.prefs.split = d.follow || null; saveLocal(); if (!$("#sheet").hidden) closeSheet(); render(); return toast(T(d.follow ? "Split suivi : il apparaît sur l'accueil" : "Split retiré")); }
-  if (d.delpoids) { del("poids", d.delpoids); return render(); }
+  if (d.delpoids) { del("poids", d.delpoids); const y = scrollY; render(); return scrollTo(0, y); }
 });
 let qT = null;
 document.addEventListener("input", ev => {
@@ -987,7 +932,7 @@ document.addEventListener("change", ev => {
   if (t.id === "libC") { S.lib.cat = t.value; if (t.value === "warmup") S.lib.m = ""; S.lib.n = 30; libRefresh(); }
   if (t.id === "restSel") { S.prefs.repos = +t.value; saveLocal(); }
   if (t.id === "rapH") { S.prefs.rappel = t.value; saveLocal(); }
-  if (t.id === "progSel") { S.progEx = t.value; render(); }
+  if (t.id === "progSel") { S.progEx = t.value; const y = scrollY; render(); scrollTo(0, y); }
   if (t.id === "wJ" || t.id === "wN") { S.wiz = {j: +$("#wJ").value, n: $("#wN").value}; const y = scrollY; render(); scrollTo(0, y); }
 });
 document.addEventListener("submit", ev => {
@@ -1005,7 +950,8 @@ document.addEventListener("submit", ev => {
   if (ev.target.id !== "poidsF") return; ev.preventDefault();
   const kg = fromU(parseFloat($("#poidsKg").value.replace(",", "."))), date = $("#poidsD").value || today();
   if (!(kg > 20 && kg < 400)) return toast(T("Indique un poids valide"));
-  put("poids", {id: uid(), date, kg}); S.poids.sort((a, b) => a.date.localeCompare(b.date)); render();
+  // Une pesée par jour : une nouvelle saisie remplace celle du même jour.
+  put("poids", {id: S.poids.find(x => x.date === date)?.id || uid(), date, kg}); S.poids.sort((a, b) => a.date.localeCompare(b.date)); const y = scrollY; render(); scrollTo(0, y); toast(T("Poids enregistré"));
 });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
 $("#sheet").addEventListener("click", ev => { if (ev.target.id === "sheet") closeSheet(); });

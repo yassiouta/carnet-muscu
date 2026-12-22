@@ -190,6 +190,29 @@ ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:4px 0 4px 2
 .card.danger{border-color:light-dark(#f3c2b8,#5a2a20)}
 .btn.red{background:#c62828}
 .btn[disabled]{opacity:.5;pointer-events:none}
+/* progrès */
+.pghd{justify-content:space-between;margin-bottom:12px}.pghd h2{margin:0}
+.pgtabs{margin-top:14px;gap:0;border-bottom:1px solid #2a2d35;padding:0}.pgtabs button{flex:none;min-height:44px;padding:0 9px;border:0;background:none;color:#c9ccd4;font-weight:600;font-size:15px;border-bottom:3px solid transparent}.pgtabs button.on{color:#fff;border-color:var(--acc)}
+.pgtabs button:focus-visible,.pgper .chip:focus-visible{outline-offset:-3px}
+.pgper{margin-top:14px;gap:6px}.pgper .chip{padding:0 12px}.band .pgper .chip{background:#1f2229;border-color:#3a3e48;color:var(--chalk)}.band .pgper .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pgboard{margin-top:10px;background:#1f2229;border-radius:14px;overflow:hidden}
+.pgrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;border:0;background:none;color:var(--chalk);text-align:start;padding:10px 14px;min-height:60px}.pgrow+.pgrow{border-top:1px solid #2f333d}.pgrow:focus-visible{outline-offset:-3px}
+.pgn{font-weight:600}.pgv{font:600 22px "Barlow Condensed",Cairo,sans-serif;color:#aab0bc;white-space:nowrap;text-align:end}.pgv b{color:#fff;font-size:26px}.pgv i{font-style:normal;font-size:17px}.pgv .small{font:400 14px Inter,Cairo,sans-serif}
+.pgd{font-size:14px;font-weight:600;white-space:nowrap}.pgrow .pgd{grid-column:2;text-align:end;color:#aab0bc}.pgrow .pgd:empty{display:none}
+.pgstats{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.pgstats .stat .big{font-size:36px;white-space:nowrap}
+.pgch{position:relative;margin-top:6px}.pgch svg{display:block;width:100%;height:210px;direction:ltr;touch-action:pan-y}.pgch text{font-size:12px;fill:var(--mute)}
+.pgtip{position:absolute;top:-4px;left:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px;pointer-events:none;white-space:nowrap}.pgtip span,.pgtip b{display:block}.pgtip[hidden]{display:none}
+.pgleg{display:inline-block;width:18px;vertical-align:middle;margin-inline-end:6px}
+.pgtblw{padding:4px 12px;margin-top:12px}.pgtbl{width:100%;border-collapse:collapse;font-size:15px}.pgtbl th,.pgtbl td{padding:10px 4px;text-align:end;vertical-align:top}.pgtbl th[scope=row],.pgtbl.pgrec th{text-align:start;font-weight:600}.pgtbl thead th{font-size:13px;color:var(--mute)}.pgtbl small{font-weight:500;color:var(--mute)}.pgtbl tbody tr{border-top:1px solid var(--line)}
+.pgtbl .pgd{color:var(--mute)}@media(max-width:480px){.pgtbl{font-size:14px}.pgtbl .pgd{font-size:13px}}
+.pgform{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}.pgform .btn{grid-column:1/-1}
+.pgfields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pgdates{display:grid;gap:6px;margin:12px 0;max-width:420px}.pgdates span{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pgm{display:block;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:10px 0}.pgm span{display:block}
+.pgcmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pgcmp figure{margin:0}.pgcmp img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin-top:6px}.pgcmp select{font-size:16px;padding:0 6px}
+.pgthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:10px}.pgthumbs button{border:0;padding:0;background:none;border-radius:10px;overflow:hidden}.pgthumbs img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.pgbig{display:block;max-width:100%;max-height:55vh;margin:auto;border-radius:12px}.pghide{position:absolute;width:1px;height:1px;opacity:0}
+.pgchk label{display:flex;gap:12px;align-items:center;min-height:44px}.pgchk input{width:22px;height:22px;flex:none}
 </style>
 </head>
 <body>
@@ -212,6 +235,8 @@ ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:4px 0 4px 2
 <div class="sheet" id="sheet" hidden><div class="in" id="sheetIn" role="dialog" aria-modal="true"></div></div>
 <script src="content.js"></script>
 <script src="i18n.js"></script>
+<script src="progres-i18n.js"></script>
+<script src="progres.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!r) { r = true; location.reload(); } }); }</script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage("warm")).catch(() => {}));</script>
