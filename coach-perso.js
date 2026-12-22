@@ -168,7 +168,7 @@ window.COACH_PERSO = ctx => {
 
   // ---------- Charges conseillées (mêmes règles que le remplissage d'une séance) ----------
   const charge = (id, cible, o) => { const e = ctx.mkEx(id, cible, o), l = e.sets.filter(x => !x.t), kg = Math.max(0, ...l.map(x => +x.kg || 0)); return {...e, l, kg, txt: LRI(W(ctx.fromU(kg)))}; };
-  const cibleDe = (id, H) => { const l = [...(ctx.next()?.items || []), ...S.programmes.flatMap(p => p.exos), ...SPLITS.filter(s => s.id === S.prefs.split).flatMap(s => Object.keys(s.seances).flatMap(n => ctx.splitItems(s, n)))]; const c = l.find(x => x[0] === id)?.[1]; if (c) return c;
+  const cibleDe = (id, H) => { const l = [...(ctx.next()?.items || []), ...S.programmes.flatMap(p => p.exos), ...SPLITS.filter(s => s.id === S.prefs.split).flatMap(s => ctx.nomsDe(s).flatMap(n => ctx.splitItems(s, n)))]; const c = l.find(x => x[0] === id)?.[1]; if (c) return c;
     // Exercice hors programme : on garde les séries et la fourchette de reps de la dernière fois.
     const h = histOf(id).find(x => !x.dl); if (!h) return H.cible(id, 0, prof()); const n = h.sets.filter(x => !x.t).length || h.sets.length, b = [[6, 8], [8, 10], [10, 12], [12, 15], [15, 20]].find(y => y[1] >= h.reps); return n + "×" + (b && h.reps >= 5 ? b.join("–") : h.reps); };
   function conseilCharge(id, H, st) {
@@ -207,7 +207,7 @@ window.COACH_PERSO = ctx => {
     if (P.min) o.duree = dureeQ(P.min);
     const p = {...prof(), ...o}; p.niveau ||= "Débutant"; p.objectif ||= "masse"; p.materiel ||= "salle"; p.duree ||= 60;
     const nb = Math.min(6, Math.max(1, js?.length || P.days || +p.jours || S.prefs.joursSem?.length || 3)), jours = js || (S.prefs.joursSem?.length === nb ? S.prefs.joursSem : ctx.DEFJ[nb]); p.jours = nb;
-    const sp = SPLITS.find(s => s.id === (P.se.includes("Full body") ? "fullbody" : P.sp[0] === "ppl" && nb === 5 ? "pplul" : P.sp[0] || ctx.suggest(nb, p.niveau))), wk = ctx.planOf(sp, jours);
+    const sp = SPLITS.find(s => s.id === (P.se.includes("Full body") ? "fullbody" : P.sp[0] === "ppl" && nb === 5 ? "pplul" : P.sp[0] || ctx.suggest(nb, p.niveau))), wk = ctx.planOf(sp, jours, true);
     const steps = Object.keys(sp.seances).filter(n => wk.includes(n)).map(n => F("{0} : {1}", T(n) + " (" + liste(wk.map((y, i) => y === n ? jourNom(i) : "").filter(Boolean)) + ")", liste(ctx.adapt(sp.seances[n], p).items.map(([id, c]) => name(id) + " " + LRI(c)))));
     const q = {}; for (const k of ["objectif", "niveau", "jours", "materiel", "duree"]) q[k] = p[k];
     return {t: [F("Voici ton programme : {0}, {1} jours par semaine.", T(sp.nom), nb), F("Je l'ai réglé pour : {0}.", liste([T(OBJ[p.objectif].nom), T(p.niveau), T(ctx.MATL[p.materiel][0]), F("{0} min", p.duree), ...(p.eviter || []).map(z => T("Zones à ménager") + " : " + T(ctx.ZONES[z]))])), ...(p.objectif === "perte" ? [T("Pour ton objectif de perte de poids : garde ce programme de musculation et ajoute 2 à 3 séances de cardio de 20 à 30 minutes, plus 8 000 à 10 000 pas par jour.")] : [])],

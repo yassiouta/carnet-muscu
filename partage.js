@@ -3,7 +3,7 @@
 // Le contenu d'un lien est après le # : il n'est jamais envoyé au site. Il ne contient ni charges, ni notes, ni données du corps.
 // Les boutons de ce fichier portent data-pa="action" (et data-v), les champs data-pai.
 window.PARTAGE = ctx => {
-const {$, S, T, F, W, TN, LANG, LOC, esc, uid, today, parseDay, fmtNum, prof, put, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, histOf, volOf, BY, MUS, EQ, OBJ, SPLITS, splitItems, STANDALONE, register} = ctx;
+const {$, S, T, F, W, TN, LANG, LOC, esc, uid, today, parseDay, fmtNum, prof, put, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, histOf, volOf, BY, MUS, EQ, OBJ, SPLITS, splitItems, nomsDe, STANDALONE, register} = ctx;
 const keepY = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 const sp = () => S.prefs.sport || {};
 const okSets = e => e.sets.filter(x => x.ok && x.reps > 0 && x.t !== "w");
@@ -282,7 +282,7 @@ const ACT = {
   per: v => { SH.per = v; $("#sheetIn").querySelectorAll("[data-pa=per]").forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); draw(); },
   envoyer, recevoir, garder, copier,
   prog: v => { const p = S.programmes.find(x => x.id === v); if (p) lienSheet(p.nom, [[p.nom, p.exos]]); },
-  split: v => { const x = SPLITS.find(y => y.id === v); if (x) lienSheet(T(x.nom), Object.keys(x.seances).map(n => [T(n), splitItems(x, n)])); },
+  split: v => { const x = SPLITS.find(y => y.id === v); if (x) lienSheet(T(x.nom), nomsDe(x).map(n => [T(n), splitItems(x, n)])); },
   lienseance: v => { const s = S.seances.find(x => x.id === v); if (s) lienSheet(T(s.nom), [[T(s.nom), itemsS(s)]]); },
   lienenvoi: () => navigator.share({title: LK.titre, url: url()}).catch(e => { if (e.name !== "AbortError") copier(); })
 };
