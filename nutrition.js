@@ -159,11 +159,10 @@ const mbar = x => { const t = x.prot * 4 + x.glu * 4 + x.lip * 9 || 1; return `<
 const mleg = x => `<div class="nleg"><span><i class="p"></i>${T("Protéines")} <b>${gr(x.prot)}</b></span><span><i class="g"></i>${T("Glucides")} <b>${gr(x.glu)}</b></span><span><i class="l"></i>${T("Lipides")} <b>${gr(x.lip)}</b></span></div>`;
 const temps = p => F("{0} min", p.min) + (p.repos ? " + " + T("une nuit au frigo") : "");
 
+// Résumé affiché sur la ligne Nutrition de l'accueil.
 function nutHome() {
   const b = besoins(), o = OBJ[prof().objectif], m = JR.mange(today());
-  return `<section class="wrap" style="padding-top:20px"><a class="card ncta" href="#nutrition">
-    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2.5 2.5 0 0 0 5 0V3M8.5 3v18M17 21v-7h-2.5V7c0-2.5 1-4 2.5-4z"/></svg>
-    <span style="flex:1"><b style="font-size:18px">${T("Nutrition")}</b><br><span class="mute small">${m[0] && b ? F("Aujourd'hui : {0} sur {1}", kc(m[0]), kc(b.kcal)) : b && o ? esc(T(o.nom)) + " · " + kc(b.kcal) + " · " + F("{0} g de protéines", b.prot) : T("Journal alimentaire, plats de la semaine et liste de courses.")}</span></span><span aria-hidden="true" style="font-size:22px" class="chev">›</span></a></section>`;
+  return m[0] && b ? F("Aujourd'hui : {0} sur {1}", kc(m[0]), kc(b.kcal)) : b && o ? kc(b.kcal) + " · " + F("{0} g de protéines", b.prot) : T("Journal alimentaire, plats de la semaine et liste de courses.");
 }
 function suiviHtml(b) {
   const g = nutGoal(); if (!b || b.note || b.viseBas || !["masse", "perte"].includes(g)) return "";

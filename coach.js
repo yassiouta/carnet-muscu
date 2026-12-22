@@ -541,7 +541,7 @@ window.COACH = function (ctx) {
       }
     }
     // Réponses tirées des données de la personne (coach-perso.js)
-    if (ctx.perso) { const r = ctx.perso(P, st, " " + base(text).replace(/[’']/g, " ") + " ", t, {TG, tgOf, lab, edit, altOf, cible, resolve: x => resolve(x, c0)}); if (r) return r; }
+    if (ctx.perso) { const r = ctx.perso(P, st, " " + base(text).replace(/[’']/g, " ") + " ", t, {TG, tgOf, lab, edit, altOf, cible, resolve: x => resolve(x, c0), full: () => build({...P, se: ["Full body"]}, st)}); if (r) return r; }
     if (P.is("rec") && !P.is("verb") && (P.ex.length || !t)) {
       if (!P.ex.length) return {t: [T("De quel exercice veux-tu voir le record ? Écris par exemple « mon record au squat ». Tous tes records sont aussi dans Progrès.")]};
       const id = (P.ex[0].eq ? [resolve(P.ex[0], c0)] : P.ex[0].ids).find(i => ctx.rec(i)) || resolve(P.ex[0], c0), r = ctx.rec(id); st.last = [id];

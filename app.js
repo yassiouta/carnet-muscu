@@ -24,9 +24,25 @@ const fmtNum = n => (Math.round(n * 10) / 10).toLocaleString(LOC());
 const e1rm = (kg, r) => r > 0 ? kg * (1 + Math.min(r, 15) / 30) : 0;
 const store = {
   get(k, d) { try { const v = localStorage.getItem("cm:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem("cm:" + k, JSON.stringify(v)); } catch {} }
+  // Renvoie false si l'enregistrement a échoué (mémoire du navigateur pleine). Les traductions en cache se retéléchargent : on les sacrifie d'abord.
+  set(k, v) {
+    const ecrire = () => { try { localStorage.setItem("cm:" + k, JSON.stringify(v)); return true; } catch { return false; } };
+    if (ecrire()) { echecs.delete(k); alertePlein(); return true; }
+    try { Object.keys(localStorage).filter(x => x.startsWith("cm:trad:")).forEach(x => localStorage.removeItem(x)); } catch {}
+    if (ecrire()) { echecs.delete(k); alertePlein(); return true; }
+    if (!k.startsWith("trad:")) { echecs.add(k); rate = true; setTimeout(() => { rate = false; }); alertePlein(); }
+    return false;
+  }
 };
-function toast(msg) { document.querySelectorAll(".toast").forEach(x => x.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2200); }
+// Listes qui n'ont pas pu être enregistrées. Tant qu'il en reste, un bandeau le dit. rate : échec à l'instant, donc pas de message « enregistré ».
+const echecs = new Set(); let rate = false;
+function alertePlein() {
+  const el = document.querySelector("#plein"); if (!el) return;
+  const non = echecs.size > 0 && !DB; if (el.hidden === !non) return;
+  el.hidden = !non;
+  el.innerHTML = non ? `<b>${T("Mémoire pleine : tes derniers changements ne sont pas enregistrés.")}</b><span class="small">${T("Exporte tes données maintenant, avant de fermer l'app. Ensuite, libère de la place, par exemple en retirant la photo d'un exercice perso.")}</span><button class="btn sm" data-export>${T("Exporter mes données")}</button>` : "";
+}
+function toast(msg) { if (rate) return; document.querySelectorAll(".toast").forEach(x => x.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2200); }
 
 // ---------- État ----------
 let EX = [], BY = {};
@@ -82,9 +98,20 @@ function backupHtml() {
 }
 function exportData(plus) {
   const data = {app: "carnet-muscu", v: 1, date: new Date().toISOString(), seances: S.seances, poids: S.poids, programmes: S.programmes, profil: S.profil, exos: S.exos, mesures: S.mesures, nutri: S.nutri, bien: S.bien, prefs: S.prefs, ...plus};
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: "application/json"}));
-  a.download = "carnet-muscu-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove();
+  return donner(new File([JSON.stringify(data)], "carnet-muscu-" + today() + ".json", {type: "application/json"})).then(ok => {
+    if (!ok) return;
+    S.prefs.sauv = today(); saveLocal(); if (current() === "accueil" && $("#sheet").hidden) keepScroll(render);
+  });
 }
+// Rappel de sauvegarde : dès 3 séances, puis 30 jours après la dernière sauvegarde s'il y a eu des séances depuis. « Plus tard » le repousse de 7 jours.
+function sauvHtml() {
+  if (!STANDALONE || S.seances.length < 3) return "";
+  const p = S.prefs, jours = d => Math.round((parseDay(today()) - parseDay(d)) / 864e5);
+  if (p.sauvNon && jours(p.sauvNon) < 7 || p.sauv && (jours(p.sauv) < 30 || !S.seances.some(s => s.date > p.sauv))) return "";
+  return `<div class="card soft"><h3>${T("Sauvegarde tes données")}</h3><p class="small">${p.sauv ? F("Ta dernière sauvegarde date de {0} jours. Tes données sont seulement sur ce téléphone.", jours(p.sauv)) : T("Tu n'as pas encore de sauvegarde. Tes données sont seulement sur ce téléphone.")}</p><div class="row"><button class="btn sm" data-export>${T("Exporter mes données")}</button><button class="btn sm ghost" data-sauvnon>${T("Plus tard")}</button></div></div>`;
+}
+// Demande au navigateur de ne pas effacer les données de lui-même quand il manque de place.
+const proteger = () => { if (STANDALONE && S.seances.length) navigator.storage?.persist?.().catch(() => {}); };
 async function importData(file) {
   try {
     const d = JSON.parse(await file.text());
@@ -173,18 +200,33 @@ const lastOf = (id, H = histOf(id)) => H.find(x => !x.dl) || H[0];
 const setsTxt = sets => sets.map(x => (x.t === "w" ? T("éch.") + " " : x.t === "d" ? "↘ " : "") + (+x.kg ? W(+x.kg) + " × " : "") + x.reps).join(" · ");
 
 // ---------- Rendu ----------
-const views = {accueil: vAccueil, seance: vSeance, exercices: vExercices, muscles: vMuscles, splits: vSplits, depart: vDepart, parametres: vParametres, coach: vCoach};
+// Écrans sans onglet : celui sous lequel ils sont rangés.
+const PARENT = {splits: "seance", muscles: "plus", nutrition: "plus", complements: "plus", recup: "plus", motivation: "plus", profil: "plus"};
+const views = {accueil: vAccueil, plus: vPlus, seance: vSeance, exercices: vExercices, muscles: vMuscles, splits: vSplits, depart: vDepart, parametres: vParametres, coach: vCoach};
 function current() { const h = location.hash.slice(1); return views[h] ? h : "accueil"; }
 function render() {
   const v = current();
-  document.querySelectorAll("#tabs a, a.gear, a.coachb").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  document.querySelectorAll("#tabs a, a.gear, a.coachb").forEach(a => a.classList.toggle("on", a.dataset.v === (PARENT[v] || v)));
   document.body.classList.toggle("onb", v === "depart");
   try {
     $("#app").innerHTML = views[v]();
     hydrate($("#app"));
     after[v]?.();
   } catch (e) { showError(e); }
+  veille();
 }
+// L'écran reste allumé pendant une séance : verrouillé, l'iPhone fige l'app et le minuteur de repos ne sonne pas.
+let verrou = null, verrouEnCours = false;
+async function veille() {
+  const veut = () => !!S.active && current() === "seance" && !document.hidden;
+  if (verrouEnCours) return;
+  verrouEnCours = true;
+  try {
+    if (veut() && (!verrou || verrou.released)) verrou = await navigator.wakeLock?.request("screen");
+    if (!veut() && verrou) { const l = verrou; verrou = null; await l.release(); }
+  } catch {} finally { verrouEnCours = false; }
+}
+document.addEventListener("visibilitychange", veille);
 // Si un écran plante, on l'affiche au lieu d'une page vide ou figée, avec le détail à envoyer pour corriger.
 function showError(e) {
   console.error(e);
@@ -212,10 +254,8 @@ function nextOfSplit() {
   return {sp, nom: order[i]};
 }
 function vAccueil() {
-  const w = weekStats(), nx = nextOfSplit(), last = S.seances[0], js = S.prefs.joursSem, voulu = BE.reposVoulu(today()), rest = nx && (voulu || js?.length && !js.includes(wdOf())), nd = rest ? nextDay(voulu ? 1 : 0) : null;
-  const heroEx = nx ? (splitItems(nx.sp, nx.nom)[0]?.[0] || nx.sp.seances[nx.nom][0][0]) : "Barbell_Bench_Press_-_Medium_Grip";
-  return `<section class="band"><div class="wrap hero">
-    <div>
+  const w = weekStats(), nx = nextOfSplit(), js = S.prefs.joursSem, voulu = BE.reposVoulu(today()), rest = nx && (voulu || js?.length && !js.includes(wdOf())), nd = rest ? nextDay(voulu ? 1 : 0) : null;
+  return `<section class="band"><div class="wrap">
       <p class="mute">${esc(new Date().toLocaleDateString(LOC(), {weekday: "long", day: "numeric", month: "long"}))}</p>
       <h1>${S.active ? T("Ta séance est en cours") : rest ? T("Aujourd'hui : repos") : nx ? T("Aujourd'hui :") + " " + esc(T(nx.nom)) : T("Prêt pour l'entraînement ?")}</h1>
       <p class="mute">${S.active ? esc(T(S.active.nom)) + " · " + F("{0} exercices", S.active.exos.length) : rest ? nd ? F("Prochaine séance : {0}, {1}", esc(T(nx.nom)), esc(nd.d.toLocaleDateString(LOC(), {weekday: "long"}))) : F("Prochaine séance : {0}", esc(T(nx.nom))) : nx ? T("Programme suivi :") + " " + esc(T(nx.sp.nom)) : T("Lance une séance libre ou choisis un split à suivre.")}</p>
@@ -227,33 +267,33 @@ function vAccueil() {
         <div class="stat"><div class="big">${w.sets}</div><div class="mute small">${T("séries validées")}</div></div>
         <div class="stat"><div class="big">${TN(w.vol)}</div><div class="mute small">${T("volume soulevé")}</div></div>
       </div>
-    </div>
-    ${ph(heroEx, "anim")}
   </div></section>
-  ${EN.home()}
-  ${MO.home()}
-  ${!S.prefs.onboarded && !S.active ? `<section class="wrap" style="padding-top:20px"><div class="card" style="border:2px solid var(--acc)"><h3>${T("Nouveau : ton programme personnalisé")}</h3><p class="small">${T("Réponds à quelques questions (poids, objectif, jours, matériel) : l'app te propose un split avec ses exercices. Tes séances et tes poids sont conservés.")}</p><div class="row"><button class="btn sm" data-depart="0">${T("Répondre au questionnaire")}</button><button class="btn sm ghost" data-qhide>${T("Plus tard")}</button></div></div></section>` : ""}
-  <section class="wrap" style="padding-top:20px"><a class="card" href="#coach" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;border:2px solid var(--acc)">
-    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M8 8.5v3M16 8.5v3M8 10h8" stroke-linecap="round"/></svg>
-    <span style="flex:1"><b style="font-size:18px">${T("Demander au coach")}</b><br><span class="mute small">${T("Dis-lui ta séance avec tes mots, il la prépare. Pose aussi tes questions de muscu.")}</span></span><span aria-hidden="true" style="font-size:22px" class="chev">›</span></a></section>
-  ${NUT.home()}
-  ${BE.home()}
-  <section class="wrap" style="padding-top:20px"><button class="card" data-guide style="width:100%;text-align:start;display:flex;align-items:center;gap:14px;cursor:pointer;border:2px solid var(--acc)">
-    <span class="big" style="font-size:34px;color:var(--acc);flex:none">?</span>
-    <span style="flex:1"><b style="font-size:18px">${T("Guide de l'application")}</b><br><span class="mute small">${T("Comment bien utiliser l'app, étape par étape")}</span></span><span aria-hidden="true" style="font-size:22px" class="chev">›</span></button></section>
-  <section class="wrap sec"><div class="two">
-    <div class="card" id="objCard">${objCard()}</div>
-    <div class="card" id="calCard">${calHtml()}</div>
-  </div></section>
-  <section class="wrap sec">
-    <h2>${T("Dernière séance")}</h2>
-    ${last ? seanceCard(last, true) : `<div class="empty">${T("Aucune séance enregistrée. Ta première séance apparaîtra ici.")}</div>`}
-  </section>
-  <section class="wrap sec">
-    <h2>${T("Les bases pour progresser")}</h2>
-    <div class="grid">${CONSEILS.map(([t, d]) => `<div class="card"><h3>${esc(T(t))}</h3><p class="mute">${esc(T(d))}</p></div>`).join("")}</div>
-  </section>`;
+  <section class="wrap" style="padding-top:20px">${conseilDuJour()}
+   <div class="card ligs">${suivi()}</div>
+   <div class="card" id="calCard" style="margin-top:14px">${calHtml()}</div></section>`;
 }
+// Un seul encadré à la fois sur l'accueil, le plus important d'abord.
+function conseilDuJour() {
+  if (S.active) return "";
+  return sauvHtml() || EN.home() || (S.prefs.onboarded ? "" : `<div class="card soft"><h3>${T("Nouveau : ton programme personnalisé")}</h3><p class="small">${T("Réponds à quelques questions (poids, objectif, jours, matériel) : l'app te propose un split avec ses exercices. Tes séances et tes poids sont conservés.")}</p><div class="row"><button class="btn sm" data-depart="0">${T("Répondre au questionnaire")}</button><button class="btn sm ghost" data-qhide>${T("Plus tard")}</button></div></div>`);
+}
+// Une ligne à toucher : attrs est un lien (href) ou une action (data-…). sous est du HTML déjà échappé.
+const ligne = (attrs, titre, sous) => { const b = attrs.startsWith("href") ? "a" : "button"; return `<${b} class="lig" ${attrs}><span><b>${T(titre)}</b><span class="mute small">${sous}</span></span><span aria-hidden="true" class="chev">›</span></${b}>`; };
+const objSous = () => { const p = prof(), o = OBJ[p.objectif], cur = S.poids.at(-1)?.kg; return o ? esc(T(o.nom)) + (p.poidsCible ? " · " + (cur ? W(cur) + " / " : "") + W(p.poidsCible) : "") : T("Prise de muscle, perte de poids ou force"); };
+function suivi() {
+  const mo = MO.home();
+  return (mo ? ligne('href="#motivation"', "Motivation", mo) : "") + ligne(prof().objectif ? "data-objv" : "data-obj", "Mon objectif", objSous())
+    + ligne('href="#nutrition"', "Nutrition", NUT.home()) + ligne('href="#recup"', "Récupération", BE.home());
+}
+
+// ---- Plus : tout ce qui n'a pas d'onglet ----
+function vPlus() {
+  return `<section class="band"><div class="wrap"><h1>${T("Plus")}</h1></div></section>
+  <section class="wrap sec narrow"><h2>${T("Mon suivi")}</h2><div class="card ligs">${ligne('href="#nutrition"', "Nutrition", T("Journal alimentaire, plats de la semaine et liste de courses."))}${ligne('href="#recup"', "Récupération", T("Sommeil, eau, repos, fatigue, douleurs et mobilité"))}${ligne('href="#motivation"', "Motivation", T("Série, objectifs, défis, badges et rappels"))}${ligne('href="#profil"', "Mon profil sportif", T("Partage et confidentialité"))}</div>
+   <h2 style="margin-top:26px">${T("Apprendre")}</h2><div class="card ligs">${ligne('href="#splits"', "Les splits", T("Répartir les muscles sur la semaine"))}${ligne('href="#muscles"', "Guide des muscles", T("Comment travailler chaque muscle"))}${ligne("data-bases", "Les bases pour progresser", F("{0} conseils", CONSEILS.length))}${ligne("data-guide", "Guide de l'application", T("Comment bien utiliser l'app, étape par étape"))}</div>
+   <h2 style="margin-top:26px">${T("Application")}</h2><div class="card ligs">${ligne('href="#coach"', "Coach", T("Il prépare ta séance et répond à tes questions"))}${ligne('href="#parametres"', "Paramètres", T("Langue, unités, rappels et sauvegarde"))}</div></section>`;
+}
+const basesSheet = () => openSheet(`<h2 class="ttl">${T("Les bases pour progresser")}</h2><div class="list" style="margin-top:14px">${CONSEILS.map(([t, d]) => `<div class="card"><h3>${esc(T(t))}</h3><p class="mute">${esc(T(d))}</p></div>`).join("")}</div>`);
 function seanceCard(s, open) {
   const dur = s.fin && s.debut && s.fin - s.debut >= 30000 ? fmtDur(s.fin - s.debut) : "";
   return `<details class="hist" ${open ? "open" : ""}><summary><span><b>${esc(T(s.nom))}</b><br><span class="mute small">${esc(fmtDate(s.date))}${dur ? " · " + esc(dur) : ""} · ${W(volOf(s))}</span></span><span class="tag">${s.dl ? T("Décharge") + " · " : ""}${F(s.exos.length > 1 ? "{0} exos" : "{0} exo", s.exos.length)}</span></summary>
@@ -394,7 +434,7 @@ function itemPlan(e) {
 const itemsOk = s => s.exos.map(e => itemOf({...e, sets: e.sets.filter(x => x.ok)}));
 // exact : garder les exercices tels quels (séance du coach), sans appliquer les remplacements habituels.
 function newWorkout(nom, items, split, progId, exact) {
-  S.active = null;
+  S.active = null; MENU = null;
   const exos = items.map(([id, cible, o]) => ({...mkEx(exact || o?.s ? id : choix(id), cible, o), orig: id}));
   S.active = {id: uid(), nom, date: today(), debut: null, split: split || null, src: srcOf(nom, split, progId), base: JSON.stringify(exos.map(itemPlan)), exos};
   if (EN.dlOn()) S.active.dl = true;
@@ -434,7 +474,7 @@ function mkEx(id, cible, o = {}) {
 // Enregistre la séance terminée comme séance par défaut. Renvoie le nom enregistré, ou "" si rien n'a changé.
 function saveDefault(a, force) {
   if (a.dl) return ""; // une séance de décharge est volontairement réduite
-  const items = a.exos.map(itemPlan);
+  const items = a.exos.map(e => e.jour || itemPlan(e));
   if (!items.length || (!force && JSON.stringify(items) === a.base)) return "";
   const src = a.src || srcOf(a.nom, a.split);
   if (src?.key) { S.prefs.perso = {...S.prefs.perso, [src.key]: items}; saveLocal(); return T(src.key.split("|")[1]); }
@@ -454,7 +494,7 @@ function vSeance() {
     ${suivi ? `<section class="wrap sec"><h2>${T("Mon split :")} ${esc(T(suivi.nom))}</h2><p class="mute">${T("Modifie tes séances quand tu veux, sans les démarrer : exercices, séries, charges et répétitions.")}</p>
       <div class="grid">${Object.keys(suivi.seances).map(n => `<div class="card"><h3>${esc(T(n))}${S.prefs.perso?.[persoKey(suivi.id, n)] ? " ★" : ""}</h3>${itemsHtml(splitItems(suivi, n), true)}<div class="row"><button class="btn sm" data-start-split="${suivi.id}" data-nom="${esc(n)}">${T("Démarrer")}</button><button class="btn sm ghost" data-bsplit="${suivi.id}" data-nom="${esc(n)}">${T("Modifier")}</button></div></div>`).join("")}</div>
       ${hasPersoOf(suivi.id) ? `<p class="note">${T("★ = ta version perso, enregistrée par défaut.")}</p><button class="btn sm ghost" data-resetperso="${suivi.id}" style="border-style:dashed">${T("Rétablir l'original")}</button>` : ""}</section>` : ""}
-    <section class="wrap sec"><h2>${T("Depuis un split")}</h2>
+    <section class="wrap sec"><div class="row" style="justify-content:space-between"><h2>${T("Depuis un split")}</h2><a href="#splits">${T("Voir les splits")}</a></div>
       ${SPLITS.filter(sp => sp !== suivi).map(sp => { const perso = Object.keys(sp.seances).some(n => S.prefs.perso?.[persoKey(sp.id, n)]); return `<div style="margin:14px 0"><h3>${esc(T(sp.nom))}</h3><div class="row" style="margin-top:8px">${Object.keys(sp.seances).map(n => `<button class="btn sm ghost" data-start-split="${sp.id}" data-nom="${esc(n)}">${esc(T(n))}${S.prefs.perso?.[persoKey(sp.id, n)] ? " ★" : ""}</button>`).join("")}${perso ? `<button class="btn sm ghost" data-resetperso="${sp.id}" style="border-style:dashed">${T("Rétablir l'original")}</button>` : ""}</div>${perso ? `<p class="note">${T("★ = ta version perso, enregistrée par défaut.")}</p>` : ""}</div>`; }).join("")}
     </section>
     <section class="wrap sec"><div class="row" style="justify-content:space-between"><h2>${T("Mes programmes")}</h2><button class="btn sm" data-bnew>${T("+ Créer mon programme")}</button></div>
@@ -476,11 +516,12 @@ function vSeance() {
       <p class="note">${T("Repos par défaut entre les séries :")} <select class="f" id="restSel" style="display:inline-block;width:auto;min-height:36px">${[60, 90, 120, 150, 180, 240].map(s => `<option value="${s}" ${S.prefs.repos == s ? "selected" : ""}>${Math.floor(s / 60)}:${pad(s % 60)}</option>`).join("")}</select></p>
     </section>`;
 }
+let MENU = null; // exercice dont les options sont ouvertes
 function wexHtml(e, i) {
   const h = lastOf(e.id), hn = h?.sets.filter(x => !x.t) || [], l = S.active.exos, [sa, sb] = EN.ssOf(l, i), ss = sa !== sb;
-  return `<div class="wex ${ss ? "inss" : ""} ${e.ss && i < sb ? "ssn" : ""}" data-i="${i}">${ss ? `<p class="sslab">${T("Superset")} ${i - sa + 1}/${sb - sa + 1}</p>` : ""}<div class="row" style="justify-content:space-between;margin-bottom:8px">${GRP[e.id] ? `<span class="tag">${esc(T(GRP[e.id].lab))}</span>` : "<span></span>"}<button class="btn sm ghost" data-swap="${i}">⇄ ${T("Changer d'exercice")}</button></div><div class="hd">${ph(e.id)}<div style="flex:1"><h3><button style="all:unset;cursor:pointer" data-open="${esc(e.id)}">${esc(name(e.id))}</button></h3>
-    <div class="last">${e.cible ? T("Objectif") + " " + esc(T(e.cible)) + " · " : ""}${h ? F("Dernière fois ({0}) :", esc(fmtDate(h.date))) + " " + esc(setsTxt(h.sets)) + " · " + T("pré-rempli, essaie de faire mieux") : T("Première fois")}</div>${e.prog ? `<div class="last pr">▲ ${F("Progression conseillée : +{0}. Tu as réussi toutes tes reps la dernière fois.", fmtNum(e.prog) + KG)}</div>` : ""}${e.down ? `<div class="last pr">▼ ${T("Charge allégée de 10 % : tu as manqué tes reps deux séances de suite. Repars propre, puis remonte.")}</div>` : ""}</div>
-    <div><button class="x" title="${T("Monter")}" aria-label="${T("Monter")}" data-up="${i}">↑</button><button class="x" title="${T("Retirer")}" aria-label="${T("Retirer l'exercice")}" data-rmex="${i}">×</button></div></div>
+  return `<div class="wex ${ss ? "inss" : ""} ${e.ss && i < sb ? "ssn" : ""}" data-i="${i}">${ss ? `<p class="sslab">${T("Superset")} ${i - sa + 1}/${sb - sa + 1}</p>` : ""}<div class="hd">${ph(e.id)}<div style="flex:1">${GRP[e.id] ? `<span class="tag">${esc(T(GRP[e.id].lab))}</span>` : ""}<h3><button style="all:unset;cursor:pointer" data-open="${esc(e.id)}">${esc(name(e.id))}</button></h3>
+    <div class="last">${e.cible ? T("Objectif") + " " + esc(T(e.cible)) + " · " : ""}${h ? F("Dernière fois ({0}) :", esc(fmtDate(h.date))) + " " + esc(setsTxt(h.sets)) + " · " + T("pré-rempli, essaie de faire mieux") : T("Première fois")}</div>${e.prog ? `<div class="last pr">▲ ${F("Progression conseillée : +{0}. Tu as réussi toutes tes reps la dernière fois.", fmtNum(e.prog) + KG)}</div>` : ""}${e.down ? `<div class="last pr">▼ ${T("Charge allégée de 10 % : tu as manqué tes reps deux séances de suite. Repars propre, puis remonte.")}</div>` : ""}</div></div>
+    ${e.jour ? `<p class="small jour">${F("Remplace {0}, pour aujourd'hui seulement.", esc(name(e.jour[0])))} <button class="nlink" data-garder="${i}">${T("Garder pour les prochaines fois")}</button></p>` : ""}
     ${BE.wexMal(e.id)}<table class="sets"><thead><tr><th>${T("Série")}</th><th>${UT(isPdc(e.id) ? "Lest (kg)" : "Charge (kg)")}</th><th>${T("Reps")}</th><th>${T("Fait")}</th><th></th></tr></thead><tbody>
     ${e.sets.map((s, j) => { const p = s.t ? null : hn[e.sets.slice(0, j).filter(x => !x.t).length], pk = p ? roundU(+p.kg) : 0, up = s.ok && p && (+s.kg > pk || (+s.kg === pk && +s.reps > +p.reps)); return `<tr class="${s.ok ? "done" : ""}"><td>${EN.typeBtn(e.sets, j, `data-en="type" data-v="${i}-${j}"`)}${up ? `<b class="up" title="${T("Mieux que la dernière fois")}">▲</b>` : ""}</td>
       <td><input inputmode="decimal" id="kg-${i}-${j}" data-kg="${i}-${j}" value="${esc(s.kg)}" placeholder="${esc(EN.phKg(e, s) || (isPdc(e.id) ? "0" : ""))}" aria-label="${F("Charge série {0}", j + 1)}"></td>
@@ -488,7 +529,8 @@ function wexHtml(e, i) {
       <td><button class="chk" data-ok="${i}-${j}" aria-label="${T("Valider la série")}">✓</button></td>
       <td><button class="x" data-rmset="${i}-${j}" aria-label="${T("Supprimer la série")}">×</button></td></tr>`; }).join("")}
     </tbody></table>
-    <div class="opts" style="margin-top:8px"><button class="btn sm ghost" data-addset="${i}">${T("+ Série")}</button><button class="btn sm ghost" data-en="addw" data-v="${i}">${T("+ Échauffement")}</button><button class="btn sm ghost" data-en="addd" data-v="${i}">${T("+ Dropset")}</button>${i < l.length - 1 ? `<button class="btn sm ghost ${e.ss ? "act" : ""}" data-en="ss" data-v="${i}" aria-pressed="${!!e.ss}">${T("Superset ↓")}</button>` : ""}${EN.reposSel(e.id)}${BE.wexBtn(e.id)}</div></div>`;
+    <div class="opts" style="margin-top:8px"><button class="btn sm ghost" data-addset="${i}">${T("+ Série")}</button><button class="btn sm ghost" data-swap="${i}">⇄ ${T("Changer d'exercice")}</button><button class="btn sm ghost ${MENU === i ? "act" : ""}" data-menu="${i}" aria-expanded="${MENU === i}" aria-label="${T("Plus d'options")}">⋯</button></div>
+    ${MENU !== i ? "" : `<div class="opts" style="margin-top:8px"><button class="btn sm ghost" data-en="addw" data-v="${i}">${T("+ Échauffement")}</button><button class="btn sm ghost" data-en="addd" data-v="${i}">${T("+ Dropset")}</button>${i < l.length - 1 ? `<button class="btn sm ghost ${e.ss ? "act" : ""}" data-en="ss" data-v="${i}" aria-pressed="${!!e.ss}">${T("Superset ↓")}</button>` : ""}${EN.reposSel(e.id)}${BE.wexBtn(e.id)}${i ? `<button class="btn sm ghost" data-up="${i}">↑ ${T("Monter")}</button>` : ""}<button class="btn sm ghost" data-rmex="${i}">× ${T("Retirer l'exercice")}</button></div>`}</div>`;
 }
 let chronoT = null;
 after.seance = () => {
@@ -622,15 +664,17 @@ function vMuscles() {
 const JOURS = Array.from({length: 7}, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(LOC(), {weekday: "short"}));
 function vSplits() {
   return `<section class="band"><div class="wrap"><h1>${T("Les splits")}</h1><p class="mute" style="max-width:70ch">${T("Un split, c'est la façon de répartir les muscles sur la semaine. Le meilleur split est celui que tu peux suivre régulièrement. La règle la plus importante : travailler chaque muscle environ 2 fois par semaine donne en général les meilleurs résultats.")}</p>
-   <div class="chips" style="margin-top:14px">${SPLITS.map(x => `<a class="chip" href="#${x.id}" data-jump="${x.id}" style="text-decoration:none;color:var(--ink)">${esc(T(x.nom))}</a>`).join("")}</div></div></section>
+  </div></section>
    ${wizard()}
-   ${SPLITS.map(sp => `<section class="wrap sec" id="${sp.id}"><div class="row" style="justify-content:space-between"><h2>${esc(T(sp.nom))}</h2><span class="tag">${esc(T(sp.niveau))} · ${F("{0} jours/semaine", sp.jours)}</span></div>
+   <section class="wrap sec"><h2>${T("Tous les splits")}</h2><div class="list">${[...SPLITS].sort((x, y) => (y.id === S.prefs.split) - (x.id === S.prefs.split)).map(sp => `<div class="card spl" id="${sp.id}"><button class="splh" data-spl="${sp.id}" aria-expanded="${S.spl === sp.id}"><span><b>${esc(T(sp.nom))}</b><span class="mute small">${esc(T(sp.niveau))} · ${F("{0} jours/semaine", sp.jours)}</span>${S.prefs.split === sp.id ? `<span class="tag">${T("Split suivi actuellement")}</span>` : ""}</span><span aria-hidden="true">${S.spl === sp.id ? "−" : "+"}</span></button>${S.spl === sp.id ? splitHtml(sp) : ""}</div>`).join("")}</div></section>`;
+}
+function splitHtml(sp) {
+  return `
      <p style="max-width:75ch">${esc(T(sp.principe))}</p><p class="mute"><b>${T("Pour qui :")}</b> ${esc(T(sp.pour))}</p>
      <div class="week">${(S.prefs.split === sp.id ? planOf(sp) : sp.semaine).map((d, i) => `<div class="${d === "Repos" ? "rest" : ""}"><span>${JOURS[i]}</span>${esc(T(d))}</div>`).join("")}</div>
      <div class="two"><div class="card"><h3>${T("Avantages")}</h3><ul>${sp.plus.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul></div><div class="card"><h3>${T("Inconvénients")}</h3><ul>${sp.moins.map(x => `<li>${esc(T(x))}</li>`).join("")}</ul></div></div>
      <div class="grid" style="margin-top:14px">${Object.keys(sp.seances).map(n => [n, splitItems(sp, n)]).map(([n, list]) => `<div class="card"><h3>${esc(T(n))}${S.prefs.perso?.[persoKey(sp.id, n)] ? " ★" : ""}</h3><div class="list" style="margin:10px 0">${list.map(([id0, c, o]) => { const id = o?.s ? id0 : choix(id0), g = !o?.s && GRP[id0]; return `<button class="pick" ${g ? `data-altpref="${esc(id0)}"` : `data-open="${esc(id)}"`}>${ph(id, "anim")}<span style="flex:1">${g ? `<span class="tag">${esc(T(g.lab))}</span><br>` : ""}<b>${esc(name(id))}</b><br><span class="mute small">${esc(T(c))} · ${esc(T(EQ[BY[id]?.q] || ""))}${g ? ` · <span style="color:var(--acc2)">${F("{0} autres choix", g.ids.length - 1)}</span>` : ""}</span></span></button>`; }).join("")}</div><button class="btn sm" data-start-split="${sp.id}" data-nom="${esc(n)}">${T("Démarrer cette séance")}</button> <button class="btn sm ghost" data-bsplit="${sp.id}" data-nom="${esc(n)}">${T("Modifier")}</button></div>`).join("")}</div>
-     <div class="row" style="margin-top:14px">${S.prefs.split === sp.id ? `<span class="tag">${T("Split suivi actuellement")}</span><button class="btn sm ghost" data-follow="">${T("Ne plus suivre")}</button>` : `<button class="btn ghost" data-follow="${sp.id}">${T("Suivre ce split")}</button>`}</div>
-   </section>`).join("")}`;
+     <div class="row" style="margin-top:14px">${S.prefs.split === sp.id ? `<span class="tag">${T("Split suivi actuellement")}</span><button class="btn sm ghost" data-follow="">${T("Ne plus suivre")}</button>` : `<button class="btn ghost" data-follow="${sp.id}">${T("Suivre ce split")}</button>`}</div>`;
 }
 
 function wizard() {
@@ -739,7 +783,7 @@ function finishWorkout(auto) {
     }
     const prs = done.filter(e => { const h = histOf(e.id); const prev = h.length ? Math.max(...h.map(x => x.rm)) : 0; return h.length && Math.max(0, ...e.sets.filter(x => x.t !== "w").map(x => e1rm(x.kg, x.reps))) > prev; }).map(e => name(e.id));
     const s = {id: a.id, nom: a.nom, date: a.date, debut: a.debut || Date.now(), fin: finOf(a), split: a.split, notes: a.notes || "", exos: done, ...(a.dl ? {dl: true} : {})};
-    put("seances", s); S.seances.sort((x, y) => (y.date + y.debut).localeCompare(x.date + x.debut));
+    put("seances", s); proteger(); S.seances.sort((x, y) => (y.date + y.debut).localeCompare(x.date + x.debut));
     const defNom = saveDefault(a), free = !a.dl && !defNom && !(a.src || srcOf(a.nom, a.split));
     S.active = null; saveActive(); clearInterval(restT); clearInterval(chronoT); $("#timer").innerHTML = "";
     if (auto) { toast(F("Séance « {0} » oubliée : enregistrée automatiquement", T(s.nom))); render(); return true; }
@@ -993,12 +1037,16 @@ async function icsFile(evs, fichier) {
     return ["BEGIN:VEVENT", "UID:cm-" + e.uid + "-" + uid() + "@carnet-muscu", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART:" + st(e.d), "DTEND:" + st(new Date(e.d.getTime() + e.min * 60000)), "RRULE:" + e.rrule, "SUMMARY:" + ttl, ...(msg ? ["DESCRIPTION:" + msg] : []), "URL:" + location.href.split("#")[0], ...(e.libre ? ["TRANSP:TRANSPARENT"] : []), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + (msg || ttl), "TRIGGER:" + (e.avant ? "-PT" + e.avant + "M" : "PT0M"), "END:VALARM", "END:VEVENT"];
   });
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Carnet de muscu//FR", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
-  // Dans l'app installée sur l'écran d'accueil d'un iPhone, un téléchargement peut ne rien faire : on passe d'abord par la feuille de partage.
-  const f = new File([ics], fichier, {type: "text/calendar"});
+  await donner(new File([ics], fichier, {type: "text/calendar"}));
+}
+// Donne un fichier à la personne. Dans l'app installée sur l'écran d'accueil d'un iPhone, un téléchargement peut ne rien faire :
+// on passe d'abord par la feuille de partage. Renvoie false si la personne a annulé.
+async function donner(f) {
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({files: [f]})) {
-    try { return await navigator.share({files: [f]}); } catch (e) { if (e.name === "AbortError") return; }
+    try { await navigator.share({files: [f]}); return true; } catch (e) { if (e.name === "AbortError") return false; }
   }
-  const a = document.createElement("a"), url = URL.createObjectURL(f); a.href = url; a.download = fichier; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  const a = document.createElement("a"), url = URL.createObjectURL(f); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return true;
 }
 function resetSheet() {
   openSheet(`<h2 class="ttl">${T("Réinitialiser l'application ?")}</h2><p>${F("Toutes tes données seront effacées de ce téléphone : {0} séances, tes programmes, ton poids et tes réglages. Cette action est définitive.", S.seances.length)}</p>
@@ -1043,6 +1091,7 @@ document.addEventListener("click", ev => {
   const d = t.dataset, a = S.active;
   if ("close" in d) { if (BLD?.sub) return builder(); closeSheet(); if (t.tagName === "A") return; return; }
   if ("guide" in d) return guideSheet();
+  if ("bases" in d) return basesSheet();
   if (d.depart !== undefined) return startDepart(+d.depart);
   if ("qhide" in d) { S.prefs.onboarded = "plus tard"; saveLocal(); return render(); }
   if ("qskip" in d) { S.prefs.onboarded = "passé"; saveLocal(); S.q = null; localStorage.removeItem("cm:q"); location.hash = "#accueil"; return; }
@@ -1068,13 +1117,21 @@ document.addEventListener("click", ev => {
   if (d.alt) { const c = ALTCTX; if (c.type === "bld") { const x = BLD.exos[c.i], {s, ...o} = x[2]; if (d.alt !== x[0]) BLD.exos[c.i] = [d.alt, x[1], {...o, w: s.filter(y => y.t === "w").length, d: s.filter(y => y.t === "d").length}]; builder(); $("#bC-" + c.i)?.closest(".wex").scrollIntoView({block: "center"}); return; } closeSheet(); S.prefs.choix = S.prefs.choix || {};
     if (c.type === "pref") { S.prefs.choix[c.key] = d.alt; saveLocal(); const y = scrollY; render(); scrollTo(0, y); return toast(T("Exercice choisi :") + " " + name(d.alt)); }
     if (c.type === "coach") { const it = CO.draft?.items[c.i]; if (it) { it[0] = d.alt; CO.draft.own.push(d.alt); coRefresh(); } return; }
-    if (c.type === "swap" && a) { const e = a.exos[c.i], ne = {...mkEx(d.alt, e.cible, itemOf(e)[2]), orig: e.orig, ...(e.plan ? {plan: true} : {})}; a.exos[c.i] = ne; if (e.orig) { S.prefs.choix[e.orig] = d.alt; saveLocal(); } saveActive(); rerenderWo(); return toast(T("Remplacé par") + " " + name(d.alt)); }
+    // Remplacement pour cette séance seulement. jour : l'exercice prévu, gardé pour la séance par défaut.
+    if (c.type === "swap" && a) { const e = a.exos[c.i], j = e.jour || (e.orig ? itemPlan(e) : null); if (d.alt === e.id) return;
+      a.exos[c.i] = j?.[0] === d.alt ? {...mkEx(...j), orig: e.orig} : {...mkEx(d.alt, e.cible, itemOf(e)[2]), orig: e.orig, ...(e.plan ? {plan: true} : {}), ...(j ? {jour: j} : {})};
+      saveActive(); rerenderWo(); return toast(T("Remplacé par") + " " + name(d.alt)); }
     return; }
+  if (d.garder) { const e = a.exos[+d.garder]; delete e.jour; S.prefs.choix = {...S.prefs.choix, [e.orig]: e.id}; saveLocal(); saveActive(); rerenderWo(); return toast(T("Exercice choisi :") + " " + name(e.id)); }
+  if (d.menu) { MENU = MENU === +d.menu ? null : +d.menu; rerenderWo(); return document.querySelector(`[data-menu="${d.menu}"]`)?.focus({preventScroll: true}); }
+  if ("sauvnon" in d) { S.prefs.sauvNon = today(); saveLocal(); return keepScroll(render); }
+  if (d.spl) { S.spl = S.spl === d.spl ? null : d.spl; keepScroll(render); return document.querySelector(`[data-spl="${d.spl}"]`)?.focus({preventScroll: true}); }
   if ("obj" in d) return objSheet();
+  if ("objv" in d) return openSheet(objCard());
   if ("objtips" in d) return objTips();
   if (d.cal) { S.cal.m += +d.cal; if (S.cal.m < 0) { S.cal.m = 11; S.cal.y--; } if (S.cal.m > 11) { S.cal.m = 0; S.cal.y++; } $("#calCard").innerHTML = calHtml(); return; }
   if (d.day) return openSheet(`<h2 class="ttl">${esc(fmtDate(d.day))}</h2><div class="list" style="margin-top:12px">${S.seances.filter(s => s.date === d.day).map(s => seanceCard(s, true)).join("")}</div>`);
-  if (d.jump) { ev.preventDefault(); document.getElementById(d.jump)?.scrollIntoView({behavior: "smooth"}); return; }
+  if (d.jump) { ev.preventDefault(); S.spl = d.jump; keepScroll(render); document.getElementById(d.jump)?.scrollIntoView({behavior: "smooth"}); return; }
   if ("bnew" in d) { BLD = {id: uid(), nom: "", exos: []}; return builder(); }
   if (d.bedit) { const p = S.programmes.find(x => x.id === d.bedit); return openBld({id: p.id, nom: p.nom, exos: p.exos}); }
   if (d.bsplit) return openSplit(d.bsplit, d.nom);
@@ -1127,8 +1184,8 @@ document.addEventListener("click", ev => {
     saveActive(); return rerenderWo(); }
   if (d.addset) { const e = a.exos[+d.addset], l = e.sets.at(-1); e.sets.push({kg: l?.kg || "", reps: l?.reps || "", ok: false, ph: {kg: l?.ph?.kg || "", reps: l?.ph?.reps || ""}}); saveActive(); return rerenderWo(); }
   if (d.rmset) { const [i, j] = d.rmset.split("-").map(Number); a.exos[i].sets.splice(j, 1); saveActive(); return rerenderWo(); }
-  if (d.rmex) { const p = a.exos[+d.rmex - 1]; if (p?.ss && !a.exos[+d.rmex].ss) delete p.ss; a.exos.splice(+d.rmex, 1); saveActive(); return rerenderWo(); }
-  if (d.up) { const i = +d.up; if (i > 0) { [i - 2, i - 1, i].forEach(k => delete a.exos[k]?.ss); [a.exos[i - 1], a.exos[i]] = [a.exos[i], a.exos[i - 1]]; saveActive(); rerenderWo(); } return; }
+  if (d.rmex) { const p = a.exos[+d.rmex - 1]; if (p?.ss && !a.exos[+d.rmex].ss) delete p.ss; a.exos.splice(+d.rmex, 1); MENU = null; saveActive(); return rerenderWo(); }
+  if (d.up) { const i = +d.up; if (i > 0) { [i - 2, i - 1, i].forEach(k => delete a.exos[k]?.ss); [a.exos[i - 1], a.exos[i]] = [a.exos[i], a.exos[i - 1]]; MENU = i - 1; saveActive(); rerenderWo(); } return; }
   if (d.rest !== undefined) { const v = +d.rest; if (v === 0) restEnd = Date.now(); else { restEnd += v * 1000; restLen = Math.max(restLen, Math.round((restEnd - Date.now()) / 1000)); } return; }
   if ("finish" in d) return void finishWorkout();
   if ("cancel" in d) return confirmBox("Abandonner la séance en cours ? Les séries non enregistrées seront perdues.", () => { S.active = null; saveActive(); $("#timer").innerHTML = ""; clearInterval(restT); render(); }, "Abandonner");
@@ -1175,7 +1232,7 @@ document.addEventListener("submit", ev => {
     S.wiz = {j: p.jours, n: p.niveau};
     const sid = suggest(p.jours, p.niveau), sp = SPLITS.find(x => x.id === sid);
     openSheet(`<h2 class="ttl">${T("Objectif enregistré")}</h2><p>${F("Pour {0} séances par semaine au niveau {1}, le programme conseillé est :", p.jours, esc(T(p.niveau).toLowerCase()))}</p><h3 style="font-size:30px">${esc(T(sp.nom))}</h3><p class="mute">${esc(T(POURQUOI[sid]))}</p>${S.prefs.split && (old.niveau !== p.niveau || old.objectif !== p.objectif) ? `<p class="small">${T("Tu peux aussi garder ton split actuel et adapter ses séries, reps et exercices à ton nouvel objectif et à ton niveau. Tes versions perso de ce split seront remplacées.")}</p><button class="btn ghost wide" data-readapt="${S.prefs.split}" style="margin-bottom:10px">${T("Adapter mon split actuel")}</button>` : ""}<div class="row"><button class="btn" data-follow="${sid}">${T("Suivre ce programme")}</button><button class="btn ghost" data-close>${T("Plus tard")}</button></div>`);
-    if (current() === "accueil") { $("#objCard").innerHTML = objCard(); }
+    if (current() === "accueil") keepScroll(render);
     return; }
   if (ev.target.id !== "poidsF") return; ev.preventDefault();
   const kg = fromU(parseFloat($("#poidsKg").value.replace(",", "."))), date = $("#poidsD").value || today();
@@ -1230,7 +1287,7 @@ fetch("exercises.json").then(r => r.json()).then(list => {
   const boot = d => { if (d?.active && !S.active) { S.active = d.active; saveActive(); } autoFinish();
     // Première ouverture : questionnaire de départ (jamais imposé à quelqu'un qui a déjà des données).
     if (!S.prefs.onboarded && !S.seances.length && !S.profil.length && !S.programmes.length && !S.active && !location.hash) history.replaceState(null, "", "#depart");
-    render(); PA.ouvrir(); setInterval(autoFinish, 60000); setTimeout(chargerInstr, 1500); };
+    render(); proteger(); PA.ouvrir(); setInterval(autoFinish, 60000); setTimeout(chargerInstr, 1500); };
   window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
   setSync(T("Enregistré sur cet appareil"));
   initDb();

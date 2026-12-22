@@ -296,15 +296,11 @@ function view() {
 }
 
 // ---------- Accueil ----------
+// Résumé affiché sur la ligne Récupération de l'accueil.
 function home() {
-  const d = today(), j = jour(d), w = eau.get(d), c = conseil(), mal = douleurs(true).filter(aVoir).length;
-  const l = [j.rec ? T("Récupération") + " " + bdi(j.rec + "/5") : "", somOk(j) ? T("Sommeil") + " " + hm(j.som) : "", w ? T("Eau") + " " + bdi(litres(w)) : ""].filter(Boolean).join(" · ");
-  return `<section class="wrap" style="padding-top:20px"><div class="card" style="border:2px solid var(--acc)"><a class="ncta" href="#recup" style="border:0">
-    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-    <span style="flex:1"><b style="font-size:18px">${T("Récupération et bien-être")}</b><br><span class="mute small">${l || T("Sommeil, eau, repos, fatigue, douleurs et mobilité")}</span></span><span aria-hidden="true" style="font-size:22px" class="chev">›</span></a>
-    ${j.rec ? c ? `<p class="small" style="margin-bottom:0"><b>${T(c[1])}.</b> ${esc(c[2])}</p>` : "" : `<div class="beq"><b class="small">${T("À quel point as-tu récupéré aujourd'hui ?")}</b>${boutons("rec", 0, "vite")}<div class="row note" style="justify-content:space-between"><span>${T(ECH.rec[1][0])}</span><span>${T(ECH.rec[1][4])}</span></div></div>`}
-    ${retardEau() ? `<div class="row" style="justify-content:space-between;margin-top:10px"><span class="small">${F("Pense à boire : {0} sur {1}", bdi(litres(w)), bdi(litres(eauBut(d))))}</span><button class="btn sm ghost" data-be="eauj" data-v="250"><bdi>+ 250 ml</bdi></button></div>` : ""}
-    ${mal ? `<p class="small bewarn">${T("Une douleur forte ou qui dure est notée.")} <button class="nlink" data-be="onglet" data-v="mal">${T("Voir")}</button></p>` : ""}</div></section>`;
+  const d = today(), j = jour(d), w = eau.get(d), mal = douleurs(true).some(aVoir);
+  const l = [j.rec ? T("Récupération") + " " + bdi(j.rec + "/5") : "", somOk(j) ? T("Sommeil") + " " + hm(j.som) : "", w || retardEau() ? T("Eau") + " " + bdi(litres(w) + " / " + litres(eauBut(d))) : ""].filter(Boolean).join(" · ");
+  return (l || T("Sommeil, eau, repos, fatigue, douleurs et mobilité")) + (mal ? ` <span class="bewarn">${T("Une douleur forte ou qui dure est notée.")}</span>` : "");
 }
 const reglages = () => `<button class="btn sm ghost" data-be="rappel" style="margin-top:10px">${T("Rappels pour boire")}</button>`;
 
@@ -314,8 +310,7 @@ const ACT = {
   jour: v => { S.beD = addD(jourBE(), +v); refresh(); },
   voir: v => { S.beD = v; ACT.onglet("jour"); },
   note: v => { const [k, n] = v.split("-"), d = jourBE(); noter(d, {[k]: jour(d)[k] === +n ? 0 : +n}); refresh(); },
-  vite: v => { noter(today(), {rec: +v.split("-")[1]}); refresh(); },
-  eau: v => { eau.add(jourBE(), +v); refresh(); }, eauj: v => { eau.add(today(), +v); refresh(); },
+  eau: v => { eau.add(jourBE(), +v); refresh(); },
   repos: () => { const d = today(); noter(d, {repos: !jour(d).repos}); refresh(); },
   rappel: rappelSheet, rh: v => { S.prefs.eauR = {...heuresRappel().r, h: +v}; saveLocal(); rappelSheet(); }, rics: rappelIcs,
   mal: v => malSheet(v), malmaj: v => malSheet("", S.bien.find(x => x.id === v)),

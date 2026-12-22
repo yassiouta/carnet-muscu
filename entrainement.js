@@ -87,7 +87,7 @@ function dlSettings() {
 }
 function home() {
   const ob = S.active ? [] : oublies(), dl = dlCard(); if (!dl && !ob.length) return "";
-  return `<section class="wrap" style="padding-top:8px">${dl}${ob.length ? oubliHtml(ob) : ""}</section>`;
+  return dl || oubliHtml(ob);
 }
 
 // ---------- Séance par muscles ----------

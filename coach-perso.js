@@ -299,6 +299,15 @@ window.COACH_PERSO = ctx => {
     const is = re => re.test(x), has = P.ex.length || P.mu.length || P.se.length;
     const exo = () => { const c = P.ex[0], ids = c.eq ? [H.resolve(c)] : c.ids; return ids.find(i => histOf(i).length) || H.resolve(c); };
     const seance = is(/seance|session|workout|حصه|حصتي/), prog = is(/programme|\bprogram\b|\bplan d.entrainement|\bsplit\b|training plan|برنامج|تقسيم/);
+    // Une seule machine prise (« le banc est occupé ») : on remplace l'exercice concerné de la séance en cours.
+    const un = !P.ex.length && x.match(/\b(?:la|le|l|ma|mon|une?|the|my) (machine|banc|bench|poulie|cable|rack|cage|barre|barbell)\b.{0,14}(?:pris|occup|taken|busy|in use)|(?:الجهاز|المقعد|البنش|الاله).{0,10}(مشغول|محجوز)/);
+    if (un) {
+      const mot = un[1] || (/مقعد|بنش/.test(un[0]) ? "banc" : "machine"), l = (S.active?.exos || []).filter(e => ctx.BY[e.id] && e.sets.some(s => !s.ok));
+      const va = {machine: b => b.q === "machine", banc: b => /Bench|Incline|Decline/.test(b.id), poulie: b => b.q === "cable", rack: b => b.q === "barbell"}[{bench: "banc", cable: "poulie", cage: "rack", barre: "rack", barbell: "rack"}[mot] || mot];
+      const e = l.find(y => va(ctx.BY[y.id]));
+      if (e) return {...H.altOf(e.id, {...P, eq: [], no: {ex: [], mu: [], eq: []}}, st), end: T("Dans ta séance, touche « Changer d'exercice » : il est remplacé pour aujourd'hui seulement."), acts: [{l: T("Reprendre la séance"), href: "#seance"}]};
+      return {t: [T("Quel exercice voulais-tu faire ? Dis-le-moi et je te donne des exercices équivalents.")], chips: ["La presse à cuisses est prise", "Remplacer le développé couché"].map(T)};
+    }
     // Matériel ou exercice occupé
     if (is(/(est|sont|deja|toujours|encore|tout|tous|toutes) (pris|occup)|(is|are|already) (taken|busy|in use|occupied)|مشغول|محجوز/) && (P.ex.length || P.eq.length)) {
       if (P.ex.length) return H.altOf(exo(), {...P, eq: [], no: {ex: [], mu: [], eq: []}}, st);
@@ -337,7 +346,7 @@ window.COACH_PERSO = ctx => {
     // Séance du jour avec un autre matériel ou moins de temps
     if (!has && !P.days) {
       if (is(/hotel|voyage|travel|فندق|سفر/) && !P.eq.length) P.eq = ["d", "w", "e"]; else if (is(/maison|chez moi|\bhome\b|بيت|منزل/) && P.eq.includes("w")) P.eq = [...new Set([...P.eq, "e"])];
-      if ((P.eq.length || P.no.eq.length || P.min) && !P.is("add") && !P.is("del") && (is(/adapte|adapt\b|ma seance|my workout|aujourd|today|je suis|j.?ai (que|seulement|juste|pas)|je n.?ai|i.?m |i am|i (only )?have|only|عدل|حصتي|اليوم|عندي|لدي|انا/) || st.draft)) return adapterSeance(P, st, H);
+      if ((P.eq.length || P.no.eq.length || P.min) && !P.is("add") && !P.is("del") && (is(/adapte|adapt\b|ma seance|my workout|aujourd|today|ce (soir|matin|midi)|tonight|je suis|j.?ai (que|seulement|juste|pas|\d)|je n.?ai|i.?m |i am|i (only )?have|only|عدل|حصتي|اليوم|عندي|لدي|انا/) || st.draft)) return adapterSeance(P, st, H) || (P.min ? H.full() : null);
     }
     return null;
   };

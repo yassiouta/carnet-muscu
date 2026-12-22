@@ -1880,3 +1880,32 @@ Object.assign(window.I18N.ar, {"Oups, cet écran n'a pas pu s'afficher": "عذر
 
 Object.assign(window.I18N.en, {"Demande au coach": "Ask the coach", "Touche la bulle en haut de l'écran et écris ta demande avec tes mots, ou dicte-la avec le micro du clavier : « pecs et triceps en 45 min », « développé incliné, écarté poulie et dips », « jambes sans squat ». Le coach prépare la séance, tu la modifies puis tu la démarres ou tu l'enregistres. Il répond aussi à tes questions de musculation.": "Tap the bubble at the top of the screen and write your request in your own words, or dictate it with the keyboard mic: “chest and triceps in 45 min”, “incline press, cable fly and dips”, “legs without squat”. The coach builds the workout; you edit it, then start or save it. It also answers your lifting questions.", "Coach": "Coach", "Nouvelle discussion": "New chat", "Décris ta séance ou pose une question sur la musculation. Le coach marche sans internet et ne connaît que la muscu.": "Describe your workout or ask a lifting question. The coach works offline and only knows lifting.", "Ex : pecs et triceps, 45 min": "E.g. chest, 45 min", "Ton message": "Your message", "Envoyer": "Send", "Enregistrer": "Save", "Je n'ai pas réussi à répondre. Reformule ta demande.": "I couldn't answer. Try rephrasing.", "Enregistrée dans Séance › Mes programmes": "Saved in Workout › My programs", "Demander au coach": "Ask the coach", "Dis-lui ta séance avec tes mots, il la prépare. Pose aussi tes questions de muscu.": "Describe your workout in your own words and it builds it. Ask your lifting questions too."});
 Object.assign(window.I18N.ar, {"Demande au coach": "اسأل المدرب", "Touche la bulle en haut de l'écran et écris ta demande avec tes mots, ou dicte-la avec le micro du clavier : « pecs et triceps en 45 min », « développé incliné, écarté poulie et dips », « jambes sans squat ». Le coach prépare la séance, tu la modifies puis tu la démarres ou tu l'enregistres. Il répond aussi à tes questions de musculation.": "اضغط على الفقاعة أعلى الشاشة واكتب طلبك بكلماتك، أو أملِه بميكروفون لوحة المفاتيح: «صدر وترايسبس في 45 دقيقة»، «بنش مايل، تفتيح كيبل ومتوازي»، «أرجل بدون سكوات». يجهّز المدرب الحصة، ثم تعدّلها وتبدأها أو تحفظها. ويجيب أيضًا عن أسئلتك حول كمال الأجسام.", "Coach": "المدرب", "Nouvelle discussion": "محادثة جديدة", "Décris ta séance ou pose une question sur la musculation. Le coach marche sans internet et ne connaît que la muscu.": "صف حصتك أو اطرح سؤالًا عن كمال الأجسام. المدرب يعمل بدون إنترنت ولا يعرف إلا كمال الأجسام.", "Ex : pecs et triceps, 45 min": "مثال: صدر وترايسبس، 45 دقيقة", "Ton message": "رسالتك", "Envoyer": "إرسال", "Enregistrer": "حفظ", "Je n'ai pas réussi à répondre. Reformule ta demande.": "لم أتمكن من الإجابة. أعد صياغة طلبك.", "Enregistrée dans Séance › Mes programmes": "تم الحفظ في الحصة › برامجي", "Demander au coach": "اسأل المدرب", "Dis-lui ta séance avec tes mots, il la prépare. Pose aussi tes questions de muscu.": "صف حصتك بكلماتك وسيجهّزها لك. واطرح أسئلتك أيضًا."});
+
+// Accueil allégé, écran Plus, sauvegarde et remplacement du jour : [français (clé), anglais, arabe].
+for (const [fr, en, ar] of [
+  ["Mémoire pleine : tes derniers changements ne sont pas enregistrés.", "Storage full: your latest changes are not saved.", "الذاكرة ممتلئة: لم تُحفظ تغييراتك الأخيرة."],
+  ["Exporte tes données maintenant, avant de fermer l'app. Ensuite, libère de la place, par exemple en retirant la photo d'un exercice perso.", "Export your data now, before closing the app. Then free up space, for example by removing the photo of a custom exercise.", "صدّر بياناتك الآن قبل إغلاق التطبيق. ثم وفّر مساحة، مثلًا بحذف صورة تمرين أنشأته."],
+  ["Sauvegarde tes données", "Back up your data", "احفظ نسخة من بياناتك"],
+  ["Ta dernière sauvegarde date de {0} jours. Tes données sont seulement sur ce téléphone.", "Your last backup was {0} days ago. Your data is only on this phone.", "مرّ على آخر نسخة احتياطية {0} يومًا. بياناتك موجودة على هذا الهاتف فقط."],
+  ["Tu n'as pas encore de sauvegarde. Tes données sont seulement sur ce téléphone.", "You don't have a backup yet. Your data is only on this phone.", "ليست لديك نسخة احتياطية بعد. بياناتك موجودة على هذا الهاتف فقط."],
+  ["Prise de muscle, perte de poids ou force", "Build muscle, lose weight or gain strength", "بناء العضلات أو خسارة الوزن أو القوة"],
+  ["Plus", "More", "المزيد"],
+  ["Mon suivi", "My tracking", "متابعتي"],
+  ["Série, objectifs, défis, badges et rappels", "Streak, goals, challenges, badges and reminders", "السلسلة والأهداف والتحديات والشارات والتذكيرات"],
+  ["Partage et confidentialité", "Sharing and privacy", "المشاركة والخصوصية"],
+  ["Apprendre", "Learn", "تعلّم"],
+  ["Répartir les muscles sur la semaine", "Spread your muscles over the week", "توزيع العضلات على أيام الأسبوع"],
+  ["Comment travailler chaque muscle", "How to train each muscle", "كيف تدرّب كل عضلة"],
+  ["{0} conseils", "{0} tips", "عدد النصائح: {0}"],
+  ["Application", "App", "التطبيق"],
+  ["Il prépare ta séance et répond à tes questions", "Builds your workout and answers your questions", "يجهّز حصتك ويجيب عن أسئلتك"],
+  ["Langue, unités, rappels et sauvegarde", "Language, units, reminders and backup", "اللغة والوحدات والتذكيرات والنسخ الاحتياطي"],
+  ["Remplace {0}, pour aujourd'hui seulement.", "Replaces {0}, for today only.", "بديل عن {0} لهذا اليوم فقط."],
+  ["Garder pour les prochaines fois", "Keep for next time", "الاحتفاظ به للمرات القادمة"],
+  ["Plus d'options", "More options", "خيارات أخرى"],
+  ["Tous les splits", "All splits", "كل التقسيمات"],
+  ["Dans ta séance, touche « Changer d'exercice » : il est remplacé pour aujourd'hui seulement.", "In your workout, tap \"Change exercise\": it's replaced for today only.", "في حصتك، المس «تغيير التمرين»: يُستبدل لهذا اليوم فقط."],
+  ["Quel exercice voulais-tu faire ? Dis-le-moi et je te donne des exercices équivalents.", "Which exercise did you want to do? Tell me and I'll give you equivalent ones.", "أي تمرين كنت تريد؟ أخبرني وسأعطيك تمارين مكافئة."],
+  ["La presse à cuisses est prise", "The leg press is taken", "leg press مشغول"],
+  ["Remplacer le développé couché", "Replace the bench press", "بديل bench press"]
+]) { window.I18N.en[fr] = en; window.I18N.ar[fr] = ar; }
