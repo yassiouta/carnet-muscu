@@ -256,6 +256,14 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 .nres h3{margin:16px 0 8px}.nres .list{margin-top:12px}.ndeux{grid-template-columns:1fr 1fr;gap:12px}
 .ncourse label{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.ncourse input{width:22px;height:22px;accent-color:var(--acc);flex:none}.ncourse span{flex:1}.ncourse b{display:inline;margin:0;white-space:nowrap}.ncourse .ok{opacity:.5}.ncourse .ok span{text-decoration:line-through}
 .nscan{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3;margin:12px 0}.nscan video{width:100%;height:100%;object-fit:cover}.nscan i{position:absolute;inset:32% 10%;border:3px solid var(--acc);border-radius:12px}
+/* compléments */
+.ncomp{margin-top:12px}.cligne{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.cligne:last-child{border-bottom:0}.cligne .nopen{flex:1;width:auto}.cligne.off .nopen{opacity:.6}
+.ccoche,.cmoins{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:700;color:inherit}.ccoche{border-color:var(--acc);color:var(--acc)}.ccoche.on{background:#1b8a53;border-color:#1b8a53;color:#fff}
+.calert{margin:10px 0;padding:10px 12px;border-radius:12px;font-size:14px;background:light-dark(#fdeee6,#3a2219);border:1px solid light-dark(#f3c2b8,#5a2a20)}.calert b{display:block}
+.cpts{margin:6px 0;padding-inline-start:20px}.cpts li{margin:6px 0}.ch{margin:18px 0 4px}.csrc a{text-underline-offset:3px}.cpt{font-weight:700}
+.ctab{margin:12px 0}.ctab div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.ctab b{flex:0 0 34%}.ctab i{font-style:normal;color:var(--mute)}
+.csem+.csem{margin-top:16px}.cpoints{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}.cpoints span{display:grid;place-items:center;height:32px;border-radius:8px;border:1.5px solid var(--line);font-size:13px;font-weight:700;color:var(--mute)}.cpoints .ok{background:#1b8a53;border-color:#1b8a53;color:#fff}.cpoints .mi{border-color:#1b8a53}.cpoints .non{border-style:dashed}
+.chist{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--line)}.chist:last-child{border-bottom:0}.ccase{display:flex;align-items:center;gap:10px}.ccase input{width:22px;height:22px;accent-color:var(--acc)}
 .nlink{all:unset;cursor:pointer;text-decoration:underline}.nlink:focus-visible{outline:2px solid var(--acc)}
 /* progrès */
 .pghd{justify-content:space-between;margin-bottom:12px}.pghd h2{margin:0}
@@ -324,6 +332,8 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 <script src="nutrition-aliments.js"></script>
 <script src="nutrition-i18n.js"></script>
 <script src="nutrition-journal.js"></script>
+<script src="complements-data.js"></script>
+<script src="complements.js"></script>
 <script src="nutrition.js"></script>
 <script src="progres-i18n.js"></script>
 <script src="progres.js"></script>

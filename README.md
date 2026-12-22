@@ -6,4 +6,6 @@ Photos et exercices : [free-exercise-db](https://github.com/yuhonas/free-exercis
 
 Produits de marque et codes-barres : [Open Food Facts](https://world.openfoodfacts.org/) (licence ODbL). C'est la seule partie de la nutrition qui demande internet : chaque produit est lu à la demande et gardé sur le téléphone. Ne pas recopier ces données dans nutrition-aliments.js, sinon la licence s'étend à toute la base. Lecture des codes-barres : voir lib/LICENCES.txt.
 
+Compléments alimentaires : doses, limites et effets viennent des sources citées dans `complements-data.js` (Anses, EFSA, EMA, NIH, études). Vérifier la source avant de changer un chiffre. Aucune marque.
+
 Valeurs nutritionnelles : [USDA FoodData Central](https://fdc.nal.usda.gov/) (domaine public).
