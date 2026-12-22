@@ -9,8 +9,8 @@ const keepY = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 
 // ---------- Volume par muscle ----------
 // Séries par semaine visées (fiches du guide). « sec » : muscle surtout travaillé indirectement, pas d'alerte.
-const CIBLE = {pectoraux: [10, 20], dos: [12, 20], epaules: [10, 20], biceps: [8, 14], triceps: [8, 14], quadriceps: [10, 20], ischios: [8, 16], fessiers: [8, 16], mollets: [8, 16], abdos: [6, 12], trapezes: [6, 12, "sec"], lombaires: [3, 6, "sec"], avantbras: [4, 10, "sec"]};
-const DB2M = {chest: "pectoraux", lats: "dos", "middle back": "dos", shoulders: "epaules", biceps: "biceps", triceps: "triceps", quadriceps: "quadriceps", hamstrings: "ischios", glutes: "fessiers", abductors: "fessiers", adductors: "fessiers", calves: "mollets", abdominals: "abdos", traps: "trapezes", "lower back": "lombaires", forearms: "avantbras"};
+const CIBLE = {pectoraux: [10, 20], dos: [12, 20], hautdos: [8, 24], epaules: [10, 20], biceps: [8, 14], triceps: [8, 14], quadriceps: [10, 20], ischios: [8, 16], fessiers: [8, 16], mollets: [8, 16], abdos: [6, 12], trapezes: [6, 12, "sec"], lombaires: [3, 6, "sec"], avantbras: [4, 10, "sec"]};
+const DB2M = {chest: "pectoraux", lats: "dos", "middle back": "dos", "upper back": "hautdos", shoulders: "epaules", biceps: "biceps", triceps: "triceps", quadriceps: "quadriceps", hamstrings: "ischios", glutes: "fessiers", abductors: "fessiers", adductors: "fessiers", calves: "mollets", abdominals: "abdos", traps: "trapezes", "lower back": "lombaires", forearms: "avantbras"};
 const mNom = id => T(MUSCLES.find(m => m.id === id)?.nom || id);
 // Un débutant progresse avec moins de séries : le minimum est abaissé.
 const cibleM = id => { const [lo, hi] = CIBLE[id]; return [prof().niveau === "Débutant" ? Math.round(lo * .6) : lo, hi]; };
@@ -22,6 +22,8 @@ function volume(days) {
     const b = BY[e.id]; if (!b || b.c === "stretching" || b.c === "cardio") continue;
     const n = e.sets.reduce((a, x) => a + (!x.ok || isW(x) ? 0 : isD(x) ? .5 : 1), 0), part = {};
     b.s.forEach(m => { if (DB2M[m]) part[DB2M[m]] = .5; }); b.p.forEach(m => { if (DB2M[m]) part[DB2M[m]] = 1; });
+    // Haut du dos : ces séries comptent aussi dans dos, trapèzes ou épaules. Tout rowing le travaille directement.
+    if (viseMuscle(b, "upper back") || b.p.includes("middle back")) part.hautdos = 1; else if (b.s.includes("middle back") || b.s.includes("traps")) part.hautdos = .5;
     for (const k in part) v[k] += n * part[k];
   }
   // Moyenne par semaine, sans pénaliser quelqu'un qui vient de commencer.
@@ -40,7 +42,7 @@ function oublies() {
 }
 function volHtml() {
   const days = S.volD || 14, {v, n} = volume(days), ob = oublies();
-  return `<section class="wrap sec" id="volM"><h2>${T("Volume par muscle")}</h2><p class="mute small">${T("Séries validées par semaine. Le muscle principal compte pour 1 série, un muscle secondaire pour une demie. Les échauffements ne comptent pas, un dropset compte pour une demie.")}</p>
+  return `<section class="wrap sec" id="volM"><h2>${T("Volume par muscle")}</h2><p class="mute small">${T("Séries validées par semaine. Le muscle principal compte pour 1 série, un muscle secondaire pour une demie. Les échauffements ne comptent pas, un dropset compte pour une demie.")} ${T("Le haut du dos réunit des séries déjà comptées dans dos, trapèzes ou épaules.")}</p>
    <div class="seg" style="margin-bottom:12px">${[[7, "7 jours"], [14, "2 semaines"], [28, "4 semaines"]].map(([d, l]) => `<button class="chip ${d === days ? "on" : ""}" data-en="vold" data-v="${d}">${T(l)}</button>`).join("")}</div>
    ${n ? `${ob.length ? oubliHtml(ob) : ""}<div class="card vols">${Object.keys(CIBLE).map(k => { const [lo, hi] = cibleM(k), st = CIBLE[k][2] && v[k] < lo ? "sec" : statut(k, v[k]), mx = Math.max(hi * 1.25, v[k]); return `<button class="vol ${st}" data-en="mus" data-v="${k}"><span class="vl"><b>${esc(mNom(k))}</b><span><b><bdi>${fmtNum(v[k])}</bdi></b> <span class="mute">/ <bdi>${lo}–${hi}</bdi></span> <span class="vs">${T(st === "sec" ? "Indirect" : STAT[st])}</span></span></span><span class="vb"><i class="vz" style="inset-inline-start:${lo / mx * 100}%;width:${(hi - lo) / mx * 100}%"></i><i class="vf" style="width:${v[k] / mx * 100}%"></i></span></button>`; }).join("")}</div>
    <p class="note">${T("La zone claire montre le volume conseillé pour ton niveau. Touche un muscle pour ouvrir son guide.")}</p>` : `<div class="empty">${T("Aucune séance sur cette période.")}</div>`}</section>`;
@@ -92,8 +94,8 @@ function home() {
 
 // ---------- Séance par muscles ----------
 // Pour chaque muscle, les cibles dans l'ordre (libellés des groupes d'alternatives, ou identifiants d'exercices).
-const PLAN = {pectoraux: ["Milieu des pecs", "Haut des pecs", "Pecs en isolation (écarté)", "Bas des pecs"], dos: ["Dos : largeur (tirage vertical)", "Dos : épaisseur (rowing)", "Dos : grand dorsal en isolation"], epaules: ["Épaules : développé", "Épaules : côté (largeur)", "Arrière d'épaule"], biceps: ["Biceps", "Biceps en étirement", "Biceps et avant-bras (marteau)"], triceps: ["Triceps à la poulie", "Triceps chef long (bras en haut)", "Triceps lourd"], quadriceps: ["Quadriceps : squat", "Quadriceps : machine", "Quadriceps en isolation", "Jambes : unilatéral (fentes)"], ischios: ["Ischios : charnière de hanche", "Ischios : leg curl"], fessiers: ["Fessiers", "Jambes : unilatéral (fentes)"], mollets: ["Mollets", "=Seated_Calf_Raise"], abdos: ["Abdominaux", "Gainage"], trapezes: ["Trapèzes"], lombaires: ["=Hyperextensions_Back_Extensions"], avantbras: ["=Palms-Up_Barbell_Wrist_Curl_Over_A_Bench", "=Reverse_Barbell_Curl"]};
-const ORDRE = ["quadriceps", "pectoraux", "dos", "ischios", "fessiers", "epaules", "trapezes", "triceps", "biceps", "mollets", "lombaires", "avantbras", "abdos"];
+const PLAN = {pectoraux: ["Milieu des pecs", "Haut des pecs", "Pecs en isolation (écarté)", "Bas des pecs"], dos: ["Dos : largeur (tirage vertical)", "Dos : épaisseur (rowing)", "Dos : grand dorsal en isolation"], hautdos: ["=Wide-Grip_Seated_Cable_Row", "=Face_Pull", "=Middle_Back_Shrug", "Trapèzes"], epaules: ["Épaules : développé", "Épaules : côté (largeur)", "Arrière d'épaule"], biceps: ["Biceps", "Biceps en étirement", "Biceps et avant-bras (marteau)"], triceps: ["Triceps à la poulie", "Triceps chef long (bras en haut)", "Triceps lourd"], quadriceps: ["Quadriceps : squat", "Quadriceps : machine", "Quadriceps en isolation", "Jambes : unilatéral (fentes)"], ischios: ["Ischios : charnière de hanche", "Ischios : leg curl"], fessiers: ["Fessiers", "Jambes : unilatéral (fentes)"], mollets: ["Mollets", "=Seated_Calf_Raise"], abdos: ["Abdominaux", "Gainage"], trapezes: ["Trapèzes"], lombaires: ["=Hyperextensions_Back_Extensions"], avantbras: ["=Palms-Up_Barbell_Wrist_Curl_Over_A_Bench", "=Reverse_Barbell_Curl"]};
+const ORDRE = ["quadriceps", "pectoraux", "dos", "hautdos", "ischios", "fessiers", "epaules", "trapezes", "triceps", "biceps", "mollets", "lombaires", "avantbras", "abdos"];
 let GEN = null;
 function genItems(mus, n) {
   const p = prof(), used = new Set(), by = {}, ms = ORDRE.filter(m => mus.includes(m)); let left = Math.max(n, ms.length);

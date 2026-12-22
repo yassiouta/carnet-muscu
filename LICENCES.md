@@ -3,6 +3,8 @@
 ## Photos et instructions des exercices
 [free-exercise-db](https://github.com/yuhonas/free-exercise-db), domaine public (Unlicense).
 
+Cinq exercices du haut du dos (`img/ajouts.json`) utilisent des illustrations de [RepDB](https://repdb.co), offre gratuite : usage commercial permis dans une app, avec un lien visible (« Exercise data by RepDB (repdb.co) », en bas des Paramètres et dans le README). Interdit : republier ces images comme base de données, ou s'en servir pour générer d'autres images par IA. Leurs noms et instructions sont écrits par nous.
+
 ## Schéma du corps
 Tracés adaptés de [react-body-highlighter](https://github.com/giavinh79/react-body-highlighter) :
 

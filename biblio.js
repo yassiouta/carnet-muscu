@@ -29,7 +29,7 @@ const R = [
   [/./, "carry", "strongman"], [/^Sled_Overhead_Backward/, "carry"],
   // Épaules
   [/Rotation/, "cuff", null, /Reverse_Flyes|Pallof|Wrist/], [/Upright.*Row|Row_To_Neck/, "upright"], [/Shrug/, "shrug"],
-  [/Face_Pull|Rear.*Delt|Rear_Lateral|Reverse.*Fly|Pull_Apart|Back_Flyes/, "rear"], [/Anti-Gravity|Halo|Battling|Kettlebell_Figure|Pass_Between|Handstand/, "gen"],
+  [/Face_Pull|Rear.*Delt|Rear_Lateral|Reverse.*Fly|Pull_Apart|Back_Flyes|Y_Raise/, "rear"], [/Anti-Gravity|Halo|Battling|Kettlebell_Figure|Pass_Between|Handstand/, "gen"],
   [/Front.*Raise$|Front_.*Raise|Front_Delt_Raise|Front_Barbell_Raise|Incline_Shoulder_Raise|Straight_Raises|Alternating_Deltoid|Single_Dumbbell_Raise/, "front", null, /Pullover/],
   [/Lateral_Raise|Side_Lateral|Side_Laterals|Scaption|Power_Partials|Low-Pulley_Deltoid|^Dumbbell_Raise/, "lateral"],
   // Abdos, avant-bras
@@ -66,7 +66,7 @@ const MINI = [[/Muscle_Up|One_Arm_Chin|Single-Arm_Push-Up|Handstand|Pistol|Turki
 const niveau = e => { if (!e.l) return ""; let n = NIV.indexOf(e.l); if (["oly", "swing"].includes(fam(e.id))) n = Math.max(n, 1); for (const [re, v] of MINI) if (re.test(e.id)) n = Math.max(n, v); return NIV[n] || e.l; };
 const XR = [
   ["smith", /Smith/], ["trap", /Trap_Bar/], ["pup", /Preacher/], ["bi", /Incline_(?!Push)/], ["bd", /Decline_(?!Push)/], ["b", /Bench|Flyes|Pullover|Skullcrusher|Seated_.*(Dumbbell|Barbell)/],
-  ["par", /Dips_-|Parallel_Bar/], ["bar", /Pull-?_?[Uu]ps?$|Pullups|Chin-Up|Chins|(Grip|Arm|Gorilla)_Chin|Hanging_(Leg|Pike)|Muscle_Up|Scapular/], ["box", /Box(?!ing)|Step.[Uu]p|Depth_Jump|Bench_Jump/], ["corde", /Rope_(?!Climb|Jump)|_Rope(?!s)|Face_Pull/],
+  ["par", /Dips_-|Parallel_Bar/], ["bar", /Pull-?_?[Uu]ps?$|Pullups|Chin-Up|Chins|(Grip|Arm|Gorilla)_Chin|Hanging_(Leg|Pike)|Muscle_Up|Scapular/], ["box", /Box(?!ing)|Step.[Uu]p|Depth_Jump|Bench_Jump/], ["corde", /Rope_(?!Climb|Jump)|_Rope(?!s)|^Face_Pull/],
   ["ball", /Exercise_Ball|Stability_Ball|Physioball|Ball_Leg_Curl/], ["plate", /Plate_(?!Movers)/], ["strap", /Suspended|with_Straps/], ["ring", /Ring_Dips/], ["chain", /Chain/], ["band", /Bands?(_|$)/], ["sled", /Sled(?!ge)|Prowler|Drag_(?!Curl)/], ["wheel", /Ab_Roller/],
   ["rack", /^(Barbell_(Full_)?Squat|Front_Barbell_Squat|Box_Squat|Rack_Pull|Standing_Military_Press|Barbell_Bench_Press|Pin_Presses)/], ["mur", /Wall/], ["chaise", /Chair_(?!Squat)/]
 ];
@@ -79,7 +79,7 @@ function materiel(e) {
 
 // ---------- Schéma des muscles ----------
 function corps(e) {
-  const p = new Set(e.p), s = new Set(second(e)), cl = m => { const l = m.split(" "), has = set => [...set].some(x => m === x || (!["lower back", "middle back"].includes(m) && l.includes(x))); return has(p) ? "p" : has(s) ? "s" : ""; };
+  const zones = l => new Set(l.flatMap(m => m === "upper back" ? ["traps", "middle back"] : m)), p = zones(e.p), s = zones(second(e)), cl = m => { const l = m.split(" "), has = set => [...set].some(x => m === x || (!["lower back", "middle back"].includes(m) && l.includes(x))); return has(p) ? "p" : has(s) ? "s" : ""; };
   const vue = (k, lab) => `<figure><svg viewBox="0 0 100 200" aria-hidden="true">${D.CORPS[k].map(([m, ps]) => ps.map(pt => `<polygon class="${m ? cl(m) : ""}" points="${pt}"/>`).join("")).join("")}</svg><figcaption>${T(lab)}</figcaption></figure>`;
   const noms = l => l.map(m => esc(T(MUS[m] || m))).join(LANG === "ar" ? "، " : ", ");
   return `<h3 class="bh">${T("Muscles sollicités")}</h3><div class="card corps"><div class="vues" dir="ltr">${vue("av", "Face")}${vue("ar", "Dos (vue arrière)")}</div>
@@ -148,7 +148,7 @@ const barre = q => q === "barbell" || q === "e-z curl bar";
 const VIDE = {q: "", m: "", eq: "", cat: "", lvl: "", mv: "", n: 30};
 function filtered() {
   const l = S.lib, t = l.q.trim();
-  return EX().filter(e => (l.cat === "warmup" ? WU.has(e.id) : !l.cat || e.c === l.cat) && (!l.m || e.p.includes(l.m)) && (!l.eq || e.q === l.eq || (l.eq === "barbell" && barre(e.q)))
+  return EX().filter(e => (l.cat === "warmup" ? WU.has(e.id) : !l.cat || e.c === l.cat) && (!l.m || viseMuscle(e, l.m)) && (!l.eq || e.q === l.eq || (l.eq === "barbell" && barre(e.q)))
     && (!l.lvl || niveau(e) === l.lvl) && (!l.mv || (l.mv === "compound" || l.mv === "isolation" ? e.m === l.mv : type(e.id) === l.mv)) && (!t || cherche(e, t)))
     .sort((a, b) => rang(b) - rang(a) || name(a.id).localeCompare(name(b.id)));
 }

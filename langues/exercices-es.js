@@ -1,5 +1,10 @@
 // Noms espagnols des exercices.
 window.EX_NOMS = {
+  "Wide-Grip_Seated_Cable_Row": "Remo sentado en polea, agarre ancho",
+  "Chest_Supported_Machine_Row": "Remo en máquina con apoyo en el pecho",
+  "Suspended_Face_Pull": "Face pull en suspensión",
+  "Suspended_Y_Raise": "Elevación en Y en suspensión",
+  "Smith_Machine_Shrug": "Encogimientos en máquina Smith, barra delante",
   "Swimming_Breaststroke": "Natación, braza",
   "Prowler_Sprint": "Sprint con trineo (prowler)",
   "Rowing_On_Water": "Remo en el agua",
