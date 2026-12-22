@@ -190,6 +190,16 @@ ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:4px 0 4px 2
 .card.danger{border-color:light-dark(#f3c2b8,#5a2a20)}
 .btn.red{background:#c62828}
 .btn[disabled]{opacity:.5;pointer-events:none}
+/* nutrition */
+.ncta{text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;border:2px solid var(--acc)}.ncta svg{flex:none}
+.nplat{display:flex;flex-direction:column;gap:8px}.nplat .btn{align-self:flex-start;margin-top:auto}.nplat .nq{margin:0}
+.nopen{all:unset;cursor:pointer;display:block;width:100%}.nopen:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nbar{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;margin:6px 0}.nbar i{display:block;height:100%}
+.nbar .p,.nleg .p{background:#ff4b2b}.nbar .g,.nleg .g{background:#e0a020}.nbar .l,.nleg .l{background:#3f86c9}
+.nleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.nleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
+.ntags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.nlib{padding:12px 14px}
+.ning{list-style:none;padding:0;margin:8px 0}.ning li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.ning b{white-space:nowrap}
+.nlink{all:unset;cursor:pointer;text-decoration:underline}.nlink:focus-visible{outline:2px solid var(--acc)}
 </style>
 </head>
 <body>
@@ -212,6 +222,8 @@ ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:4px 0 4px 2
 <div class="sheet" id="sheet" hidden><div class="in" id="sheetIn" role="dialog" aria-modal="true"></div></div>
 <script src="content.js"></script>
 <script src="i18n.js"></script>
+<script src="nutrition-data.js"></script>
+<script src="nutrition.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!r) { r = true; location.reload(); } }); }</script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage("warm")).catch(() => {}));</script>

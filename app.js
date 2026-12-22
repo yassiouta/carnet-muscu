@@ -219,6 +219,7 @@ function vAccueil() {
     ${ph(heroEx, "anim")}
   </div></section>
   ${!S.prefs.onboarded && !S.active ? `<section class="wrap" style="padding-top:20px"><div class="card" style="border:2px solid var(--acc)"><h3>${T("Nouveau : ton programme personnalisé")}</h3><p class="small">${T("Réponds à quelques questions (poids, objectif, jours, matériel) : l'app te propose un split avec ses exercices. Tes séances et tes poids sont conservés.")}</p><div class="row"><button class="btn sm" data-depart="0">${T("Répondre au questionnaire")}</button><button class="btn sm ghost" data-qhide>${T("Plus tard")}</button></div></div></section>` : ""}
+  ${NUT.home()}
   <section class="wrap" style="padding-top:20px"><button class="card" data-guide style="width:100%;text-align:start;display:flex;align-items:center;gap:14px;cursor:pointer;border:2px solid var(--acc)">
     <span class="big" style="font-size:34px;color:var(--acc);flex:none">?</span>
     <span style="flex:1"><b style="font-size:18px">${T("Guide de l'application")}</b><br><span class="mute small">${T("Comment bien utiliser l'app, étape par étape")}</span></span><span aria-hidden="true" style="font-size:22px" class="chev">›</span></button></section>
@@ -1019,6 +1020,10 @@ function applyLang() {
 }
 $("#langSel")?.addEventListener("change", ev => { S.prefs.lang = ev.target.value; saveLocal(); location.reload(); });
 applyLang(); applyTheme();
+
+// ---------- Nutrition (nutrition.js) ----------
+const NUT = window.NUTRITION({$, S, T, F, W, UN, LANG, LOC, OBJ, esc, uid, today, parseDay, fmtNum, fromU, roundU, prof, put, saveLocal, render, current, openSheet, closeSheet, toast});
+views.nutrition = NUT.view;
 
 // ---------- Démarrage ----------
 window.claude?.hot?.snapshot?.(() => ({active: S.active}));
