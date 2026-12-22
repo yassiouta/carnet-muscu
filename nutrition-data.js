@@ -157,6 +157,12 @@ window.NUTRI_TIPS = {
   force: [
     [["Mange assez pour récupérer", "Eat enough to recover", "كُل ما يكفي للتعافي"], ["La force monte mal en déficit. Reste à tes besoins ou juste au-dessus.", "Strength is hard to build in a deficit. Stay at your needs or just above.", "يصعب زيادة القوة مع نقص السعرات. ابقَ عند احتياجك أو أعلى قليلًا."]],
     [["Glucides avant les grosses séances", "Carbs before big sessions", "كربوهيدرات قبل التمارين الكبيرة"], ["Un repas avec riz, pâtes ou pommes de terre 2 à 3 heures avant t'aide à garder de l'énergie jusqu'à la dernière série.", "A meal with rice, pasta or potatoes 2 to 3 hours before helps you keep energy to the last set.", "وجبة فيها أرز أو معكرونة أو بطاطس قبل التمرين بساعتين إلى 3 ساعات تساعدك على الحفاظ على طاقتك حتى آخر مجموعة."]]],
+  recomp: [
+    [["Reste près de tes besoins", "Stay close to your needs", "ابقَ قريبًا من احتياجك"], ["Un tout petit déficit suffit pour perdre du gras en prenant du muscle. Le poids bouge peu : regarde aussi tes charges et ton tour de taille.", "A very small deficit is enough to lose fat while building muscle. Your weight will barely move, so also watch your lifts and waist.", "نقص بسيط جدًا يكفي لخسارة الدهون مع بناء العضلات. وزنك لن يتغير كثيرًا، فراقب أيضًا أوزان تمارينك ومحيط خصرك."]],
+    [["Protéines d'abord", "Protein first", "البروتين أولًا"], ["Environ 2 g par kg de poids chaque jour : c'est ce qui compte le plus pour une recomposition.", "About 2 g per kg of body weight every day: that matters most for recomposition.", "حوالي 2 غ لكل كغ من وزنك يوميًا: هذا أهم شيء لإعادة تكوين الجسم."]]],
+  endurance: [
+    [["Des glucides pour tenir", "Carbs to keep going", "كربوهيدرات للاستمرار"], ["Riz, pâtes, avoine, fruits : garde-en à chaque repas, surtout la veille et le jour des longues séances.", "Rice, pasta, oats, fruit: have some at every meal, especially the day before and the day of long sessions.", "أرز ومعكرونة وشوفان وفواكه: تناولها في كل وجبة، خاصة قبل يوم التمارين الطويلة وفي يومها."]],
+    [["Bois avant d'avoir soif", "Drink before you're thirsty", "اشرب قبل أن تعطش"], ["Bois régulièrement pendant la séance. Au-delà d'une heure d'effort, un peu de sucre et de sel aide aussi.", "Drink regularly while training. Beyond an hour of effort, a little sugar and salt also helps.", "اشرب بانتظام أثناء التمرين. بعد ساعة من الجهد يساعد أيضًا القليل من السكر والملح."]]],
   forme: [
     [["Varie les couleurs", "Vary the colours", "نوّع الألوان"], ["Vise au moins 5 portions de fruits et légumes par jour, et des légumineuses plusieurs fois par semaine.", "Aim for at least 5 portions of fruit and veg a day, and pulses several times a week.", "استهدف 5 حصص على الأقل من الفواكه والخضار يوميًا، والبقوليات عدة مرات في الأسبوع."]],
     [["La règle du 80/20", "The 80/20 rule", "قاعدة 80/20"], ["Des aliments simples la plupart du temps, et du plaisir de temps en temps. C'est ce qui tient sur la durée.", "Simple foods most of the time, treats now and then. That's what lasts.", "أطعمة بسيطة معظم الوقت، ومتعة من حين لآخر. هذا ما يدوم."]]],
@@ -171,17 +177,13 @@ window.NUTRI_TIPS = {
   // Textes de l'écran : clé française, anglais, arabe.
   const X = [
     ["Nutrition", "Nutrition", "التغذية"],
-    ["Des plats adaptés à ton objectif, avec les bonnes portions.", "Dishes that fit your goal, with the right portions.", "أطباق تناسب هدفك وبالكميات المناسبة."],
     ["Mes plats du jour", "My meals today", "وجباتي اليوم"],
     ["Mes besoins par jour", "My daily needs", "احتياجي اليومي"],
-    ["kcal par jour", "kcal per day", "سعرة في اليوم"],
     ["Calories", "Calories", "السعرات"], ["Protéines", "Protein", "البروتين"], ["Glucides", "Carbs", "الكربوهيدرات"], ["Lipides", "Fat", "الدهون"], ["Fibres", "Fibre", "الألياف"],
     ["Mes infos", "My details", "معلوماتي"], ["Mes choix alimentaires", "My food choices", "اختياراتي الغذائية"],
     ["Calculer mes besoins", "Work out my needs", "احسب احتياجي"],
     ["Ajoute ton poids, ta taille et ton âge : l'app calcule tes calories et ajuste les portions de chaque plat.", "Add your weight, height and age: the app works out your calories and adjusts every portion.", "أضف وزنك وطولك وعمرك: يحسب التطبيق سعراتك ويضبط كمية كل طبق."],
     ["Choisis d'abord ton objectif pour recevoir des plats adaptés.", "Pick your goal first to get matching dishes.", "اختر هدفك أولًا لتحصل على أطباق مناسبة."],
-    ["Environ {0} kcal pour garder ton poids, {1} kcal pour ton objectif.", "About {0} kcal to keep your weight, {1} kcal for your goal.", "حوالي {0} سعرة للحفاظ على وزنك، و{1} سعرة لهدفك."],
-    ["Environ {0} kcal pour garder ton poids.", "About {0} kcal to keep your weight.", "حوالي {0} سعرة للحفاظ على وزنك."],
     ["C'est une estimation : ton poids sur 2 à 3 semaines dira si elle est juste.", "This is an estimate: your weight over 2 to 3 weeks will tell if it's right.", "هذا تقدير: وزنك خلال أسبوعين إلى 3 أسابيع سيبيّن إن كان صحيحًا."],
     ["Petit-déjeuner", "Breakfast", "الفطور"], ["Déjeuner", "Lunch", "الغداء"], ["Dîner", "Dinner", "العشاء"], ["Collation", "Snack", "وجبة خفيفة"],
     ["Autre plat", "Another dish", "طبق آخر"], ["Nouveau menu", "New menu", "قائمة جديدة"], ["Total du menu", "Menu total", "مجموع القائمة"],
@@ -215,9 +217,8 @@ window.NUTRI_TIPS = {
     ["Appliquer", "Apply", "تطبيق"], ["Calories mises à jour", "Calories updated", "تم تحديث السعرات"],
     ["Note ton poids 2 à 3 fois par semaine dans Progrès : après 2 semaines, l'app te dira s'il faut manger un peu plus ou un peu moins.", "Log your weight 2 to 3 times a week in Progress: after 2 weeks the app will tell you whether to eat a little more or a little less.", "سجّل وزنك مرتين إلى 3 مرات أسبوعيًا في صفحة التقدم: بعد أسبوعين سيخبرك التطبيق إن كان عليك الأكل أكثر أو أقل قليلًا."],
     ["Ajustement déjà appliqué : {0} kcal", "Adjustment already applied: {0} kcal", "التعديل المطبّق: {0} سعرة"], ["Annuler l'ajustement", "Undo adjustment", "إلغاء التعديل"],
-    ["Mange selon ton objectif", "Eat for your goal", "كُل حسب هدفك"],
-    ["Sur l'Accueil, ouvre Nutrition. L'app calcule tes calories et tes protéines, te propose des plats avec les quantités pour toi, et les change si ton objectif change. Tu peux écarter les aliments que tu ne manges pas.", "On Home, open Nutrition. The app works out your calories and protein, suggests dishes with your own quantities, and changes them if your goal changes. You can exclude foods you don't eat.", "من الصفحة الرئيسية افتح التغذية. يحسب التطبيق سعراتك وبروتينك، ويقترح أطباقًا بكمياتك، ويغيّرها إذا تغيّر هدفك. يمكنك استبعاد الأطعمة التي لا تأكلها."]
+    ["Mange selon ton objectif", "Eat for your goal", "كُل حسب هدفك"]
   ];
   for (const [fr, en, ar] of X) { window.I18N.en[fr] = en; window.I18N.ar[fr] = ar; }
-  window.GUIDE.splice(-2, 0, ["Mange selon ton objectif", "Sur l'Accueil, ouvre Nutrition. L'app calcule tes calories et tes protéines, te propose des plats avec les quantités pour toi, et les change si ton objectif change. Tu peux écarter les aliments que tu ne manges pas.", "nutrition"]);
+  window.GUIDE.splice(-2, 0, ["Mange selon ton objectif", "Sur l'Accueil, ouvre Nutrition. Journal : note ce que tu manges et bois. Plats : tes menus de la semaine, avec tes portions. Courses : la liste faite toute seule. Besoins : tes calories et tes protéines selon ton objectif.", "nutrition"]);
 })();

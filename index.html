@@ -199,6 +199,21 @@ ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:4px 0 4px 2
 .nleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.nleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
 .ntags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.nlib{padding:12px 14px}
 .ning{list-style:none;padding:0;margin:8px 0}.ning li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.ning b{white-space:nowrap}
+.nong{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#1f2229;border-radius:12px;padding:4px;margin-top:14px}.nong button{border:0;background:none;color:#c9ccd4;min-height:40px;border-radius:9px;font-weight:700;font-size:14px;padding:0 4px}.nong button.on{background:var(--acc);color:#fff}
+.nband{padding-bottom:18px}.days button.nauj:not(.on){border-color:var(--acc)}
+.ndate{justify-content:space-between;margin-bottom:12px}.ndate b{font-size:18px}
+.ntrio{display:flex;justify-content:space-between;gap:10px;text-align:center}.ntrio div{flex:1}.ntrio .big{display:block;font-size:32px}.ntrio .note{display:block}
+.nprog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}.nprog.gros{height:10px;border-radius:5px;margin:10px 0 14px}.nprog i{display:block;height:100%;border-radius:inherit}
+.ngrille{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.nobj{font-size:13px}.nobj .row{gap:4px}
+.neau,.nrepas{margin-top:12px}
+.nlig{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;text-align:start}.nlig>b{white-space:nowrap}
+.nrepas>.row:last-of-type{margin-top:10px}
+.nprevu{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line);background:none}.nprevu .tag{white-space:nowrap;flex:none}html[lang=ar] .days button{font-size:11px;padding:0}
+.nbars{position:relative;gap:4px;height:130px}.nbars button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;line-height:18px;color:var(--mute)}.nbars button:focus-visible{outline:2px solid var(--acc)}.nbars i{max-height:calc(100% - 18px)}
+.nseuil{position:absolute;inset-inline:0;border-top:2px dashed var(--mute);opacity:.6;pointer-events:none}
+.nres h3{margin:16px 0 8px}.nres .list{margin-top:12px}.ndeux{grid-template-columns:1fr 1fr;gap:12px}
+.ncourse label{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.ncourse input{width:22px;height:22px;accent-color:var(--acc);flex:none}.ncourse span{flex:1}.ncourse b{display:inline;margin:0;white-space:nowrap}.ncourse .ok{opacity:.5}.ncourse .ok span{text-decoration:line-through}
+.nscan{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3;margin:12px 0}.nscan video{width:100%;height:100%;object-fit:cover}.nscan i{position:absolute;inset:32% 10%;border:3px solid var(--acc);border-radius:12px}
 .nlink{all:unset;cursor:pointer;text-decoration:underline}.nlink:focus-visible{outline:2px solid var(--acc)}
 </style>
 </head>
@@ -223,6 +238,9 @@ ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:4px 0 4px 2
 <script src="content.js"></script>
 <script src="i18n.js"></script>
 <script src="nutrition-data.js"></script>
+<script src="nutrition-aliments.js"></script>
+<script src="nutrition-i18n.js"></script>
+<script src="nutrition-journal.js"></script>
 <script src="nutrition.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!r) { r = true; location.reload(); } }); }</script>

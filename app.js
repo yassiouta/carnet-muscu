@@ -50,6 +50,7 @@ const S = {
   poids: store.get("poids", []),
   programmes: store.get("programmes", []),
   profil: store.get("profil", []),
+  nutri: store.get("nutri", []),
   prefs: store.get("prefs", {repos: 90, split: null}),
   active: store.get("active", null),
   lib: {q: "", m: "chest", eq: "", cat: "strength", n: 30},
@@ -63,19 +64,19 @@ const roundU = kg => UL ? Math.round(toU(kg) * 2) / 2 : Math.round(kg * 100) / 1
 const W = kg => fmtNum(toU(kg)) + KG;
 const TN = kg => UL ? fmtNum(toU(kg) / 1000) + " k lb" : fmtNum(kg / 1000) + " " + T("t");
 const UT = s => UL ? T(s).replace(/\((kg|كغ)\)/, "(lb)") : T(s);
-function saveLocal() { store.set("seances", S.seances); store.set("poids", S.poids); store.set("programmes", S.programmes); store.set("profil", S.profil); store.set("prefs", S.prefs); }
+function saveLocal() { store.set("seances", S.seances); store.set("poids", S.poids); store.set("programmes", S.programmes); store.set("profil", S.profil); store.set("nutri", S.nutri); store.set("prefs", S.prefs); }
 function saveActive() { store.set("active", S.active); }
 
 // ---------- Base de données (privée, par personne) ----------
 let DB = null, ME = null;
-const COLS = ["seances", "poids", "programmes", "profil"];
+const COLS = ["seances", "poids", "programmes", "profil", "nutri"];
 const STANDALONE = !window.claude;
 function backupHtml() {
   return `<section class="wrap sec"><h2>${T("Sauvegarde")}</h2><div class="card"><p class="small" style="margin-top:0">${T("Tes données sont enregistrées seulement sur ce téléphone. Fais une sauvegarde de temps en temps : tu pourras la restaurer si tu changes de téléphone ou si tu effaces les données du navigateur.")}</p>
     <div class="row"><button class="btn sm" data-export>${T("Exporter mes données")}</button><label class="btn sm ghost" style="cursor:pointer">${T("Restaurer une sauvegarde")}<input type="file" id="importF" accept=".json,application/json" hidden></label></div></div></section>`;
 }
 function exportData() {
-  const data = {app: "carnet-muscu", v: 1, date: new Date().toISOString(), seances: S.seances, poids: S.poids, programmes: S.programmes, profil: S.profil, prefs: S.prefs};
+  const data = {app: "carnet-muscu", v: 1, date: new Date().toISOString(), seances: S.seances, poids: S.poids, programmes: S.programmes, profil: S.profil, nutri: S.nutri, prefs: S.prefs};
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: "application/json"}));
   a.download = "carnet-muscu-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove();
 }
@@ -84,7 +85,7 @@ async function importData(file) {
     const d = JSON.parse(await file.text());
     if (d.app !== "carnet-muscu" || !Array.isArray(d.seances)) throw 0;
     confirmBox(F("Remplacer les données de ce téléphone par cette sauvegarde ({0} séances) ?", d.seances.length), () => {
-      for (const k of ["seances", "poids", "programmes"]) S[k] = Array.isArray(d[k]) ? d[k] : [];
+      for (const k of ["seances", "poids", "programmes", "nutri"]) S[k] = Array.isArray(d[k]) ? d[k] : [];
       if (d.profil) S.profil = d.profil; if (d.prefs) S.prefs = {...S.prefs, ...d.prefs, lang: S.prefs.lang};
       saveLocal(); render(); toast(T("Sauvegarde restaurée"));
     });
@@ -1022,7 +1023,7 @@ $("#langSel")?.addEventListener("change", ev => { S.prefs.lang = ev.target.value
 applyLang(); applyTheme();
 
 // ---------- Nutrition (nutrition.js) ----------
-const NUT = window.NUTRITION({$, S, T, F, W, UN, LANG, LOC, OBJ, esc, uid, today, parseDay, fmtNum, fromU, roundU, prof, put, saveLocal, render, current, openSheet, closeSheet, toast});
+const NUT = window.NUTRITION({$, S, T, F, W, UN, LANG, LOC, OBJ, esc, uid, today, parseDay, fmtNum, fromU, roundU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, toast});
 views.nutrition = NUT.view;
 
 // ---------- Démarrage ----------
