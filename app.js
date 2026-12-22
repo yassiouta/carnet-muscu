@@ -1014,7 +1014,8 @@ async function resetAll() {
   const lang = S.prefs.lang;
   Object.keys(localStorage).filter(k => k.startsWith("cm:")).forEach(k => localStorage.removeItem(k));
   if (lang) store.set("prefs", {lang});
-  location.hash = ""; location.reload();
+  // Sans passer par location.hash : l'accueil se réafficherait avant le rechargement et réenregistrerait les données effacées.
+  history.replaceState(null, "", location.pathname); location.reload();
 }
 
 // ---------- Son de fin de repos ----------
