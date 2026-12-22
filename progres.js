@@ -2,7 +2,7 @@
 // app.js fournit l'état et les outils (ctx). Les boutons de ce fichier portent data-pg="action" (et data-v), les champs data-pgi.
 // Tout est en kg et en cm dans les données. Les photos sont dans IndexedDB : localStorage est trop petit pour elles.
 window.PROGRES = ctx => {
-const {$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra} = ctx;
+const {$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra, share} = ctx;
 const num = v => parseFloat(String(v ?? "").replace(",", ".")) || 0;
 const keepY = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 const ms = d => parseDay(d).getTime();
@@ -320,7 +320,7 @@ function historique() {
 const TABS = {resume: ["Résumé", resume], corps: ["Corps", corps], perf: ["Performances", perf], histo: ["Historique", historique]};
 function view() {
   const t = TABS[G.tab] ? G.tab : "resume";
-  return `<section class="band pgband"><div class="wrap"><h1>${T("Mes progrès")}</h1><div class="chips pgtabs">${Object.entries(TABS).map(([k, [n]]) => `<button class="${k === t ? "on" : ""}" data-pg="tab" data-v="${k}" aria-pressed="${k === t}">${T(n)}</button>`).join("")}</div>
+  return `<section class="band pgband"><div class="wrap"><div class="row" style="justify-content:space-between"><h1>${T("Mes progrès")}</h1>${share?.() || ""}</div><div class="chips pgtabs">${Object.entries(TABS).map(([k, [n]]) => `<button class="${k === t ? "on" : ""}" data-pg="tab" data-v="${k}" aria-pressed="${k === t}">${T(n)}</button>`).join("")}</div>
     ${t === "histo" ? "" : perHtml()}${t === "resume" ? boardHtml() : ""}</div></section>${TABS[t][1]()}
    ${STANDALONE ? `<section class="wrap sec"><p class="note">${T("Sauvegarde et restauration de tes données :")} <a href="#parametres">${T("Paramètres")}</a></p></section>` : ""}`;
 }

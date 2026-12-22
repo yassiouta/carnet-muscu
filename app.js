@@ -256,7 +256,7 @@ function seanceCard(s, open) {
   return `<details class="hist" ${open ? "open" : ""}><summary><span><b>${esc(T(s.nom))}</b><br><span class="mute small">${esc(fmtDate(s.date))}${dur ? " · " + esc(dur) : ""} · ${W(volOf(s))}</span></span><span class="tag">${s.dl ? T("Décharge") + " · " : ""}${F(s.exos.length > 1 ? "{0} exos" : "{0} exo", s.exos.length)}</span></summary>
   <div class="list" style="margin-top:8px">${s.exos.map(e => `<div><b>${esc(name(e.id))}</b><div class="mute small">${esc(setsTxt(e.sets.filter(x => x.ok))) || "—"}</div></div>`).join("")}</div>
   ${s.notes ? `<p class="mute small">${T("Note :")} ${esc(s.notes)}</p>` : ""}
-  <div class="row" style="margin-top:10px"><button class="btn sm ghost" data-en="edit" data-v="${esc(s.id)}">${T("Modifier")}</button><button class="btn sm ghost" data-repeat="${esc(s.id)}">${T("Refaire cette séance")}</button><button class="btn sm ghost" data-saveprog="${esc(s.id)}">${T("Enregistrer comme programme")}</button><button class="btn sm ghost" data-delseance="${esc(s.id)}">${T("Supprimer")}</button></div></details>`;
+  <div class="row" style="margin-top:10px"><button class="btn sm ghost" data-en="edit" data-v="${esc(s.id)}">${T("Modifier")}</button><button class="btn sm ghost" data-repeat="${esc(s.id)}">${T("Refaire cette séance")}</button><button class="btn sm ghost" data-saveprog="${esc(s.id)}">${T("Enregistrer comme programme")}</button>${PA.btn("seance", s.id)}<button class="btn sm ghost" data-delseance="${esc(s.id)}">${T("Supprimer")}</button></div></details>`;
 }
 
 
@@ -391,7 +391,8 @@ function vSeance() {
       ${SPLITS.map(sp => { const perso = Object.keys(sp.seances).some(n => S.prefs.perso?.[persoKey(sp.id, n)]); return `<div style="margin:14px 0"><h3>${esc(T(sp.nom))}</h3><div class="row" style="margin-top:8px">${Object.keys(sp.seances).map(n => `<button class="btn sm ghost" data-start-split="${sp.id}" data-nom="${esc(n)}">${esc(T(n))}${S.prefs.perso?.[persoKey(sp.id, n)] ? " ★" : ""}</button>`).join("")}${perso ? `<button class="btn sm ghost" data-resetperso="${sp.id}" style="border-style:dashed">${T("Rétablir l'original")}</button>` : ""}</div>${perso ? `<p class="note">${T("★ = ta version perso, enregistrée à la fin de ta dernière séance.")}</p>` : ""}</div>`; }).join("")}
     </section>
     <section class="wrap sec"><div class="row" style="justify-content:space-between"><h2>${T("Mes programmes")}</h2><button class="btn sm" data-bnew>${T("+ Créer mon programme")}</button></div>
-      ${S.programmes.length ? `<div class="grid">${S.programmes.map(p => `<div class="card"><h3>${esc(p.nom)}</h3><p class="mute small">${p.exos.map(x => esc(name(x[0]))).join(", ")}</p><div class="row"><button class="btn sm" data-start-prog="${esc(p.id)}">${T("Démarrer")}</button><button class="btn sm ghost" data-bedit="${esc(p.id)}">${T("Modifier")}</button><button class="btn sm ghost" data-delprog="${esc(p.id)}">${T("Supprimer")}</button></div></div>`).join("")}</div>`
+      <p style="margin-top:0">${PA.btn("recevoir", "", "btn sm ghost", "Recevoir un programme")}</p>
+      ${S.programmes.length ? `<div class="grid">${S.programmes.map(p => `<div class="card"><h3>${esc(p.nom)}</h3><p class="mute small">${p.exos.map(x => esc(name(x[0]))).join(", ")}</p><div class="row"><button class="btn sm" data-start-prog="${esc(p.id)}">${T("Démarrer")}</button><button class="btn sm ghost" data-bedit="${esc(p.id)}">${T("Modifier")}</button>${PA.btn("prog", p.id)}<button class="btn sm ghost" data-delprog="${esc(p.id)}">${T("Supprimer")}</button></div></div>`).join("")}</div>`
       : `<div class="empty">${T("Crée ton propre programme, ou après une séance appuie sur « Enregistrer comme programme ».")}</div>`}
     </section>`;
   }
@@ -643,7 +644,7 @@ function finishWorkout(auto) {
     const defNom = saveDefault(a), free = !a.dl && !defNom && !(a.src || srcOf(a.nom, a.split));
     S.active = null; saveActive(); clearInterval(restT); clearInterval(chronoT); $("#timer").innerHTML = "";
     if (auto) { toast(F("Séance « {0} » oubliée : enregistrée automatiquement", T(s.nom))); render(); return true; }
-    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${fmtDur(s.fin - s.debut)}</div><div><b>${T("Volume")}</b>${W(volOf(s))}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.filter(y => y.t !== "w").length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}${defNom ? `<p class="small">${F("« {0} » est enregistrée comme ta séance par défaut : la prochaine fois, tu repars de cette version.", esc(defNom))}</p>` : ""}${free ? `<button class="btn ghost wide" data-savedef="${esc(s.id)}" style="margin-bottom:10px">${T("Enregistrer comme séance par défaut")}</button>` : ""}${BE.finSeance(s)}<button class="btn wide" data-close>${T("Fermer")}</button>`);
+    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${fmtDur(s.fin - s.debut)}</div><div><b>${T("Volume")}</b>${W(volOf(s))}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.filter(y => y.t !== "w").length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}${defNom ? `<p class="small">${F("« {0} » est enregistrée comme ta séance par défaut : la prochaine fois, tu repars de cette version.", esc(defNom))}</p>` : ""}${free ? `<button class="btn ghost wide" data-savedef="${esc(s.id)}" style="margin-bottom:10px">${T("Enregistrer comme séance par défaut")}</button>` : ""}${BE.finSeance(s)}${PA.btn("seance", s.id, "btn ghost wide", "Partager ma séance")}<div style="height:10px"></div><button class="btn wide" data-close>${T("Fermer")}</button>`);
     location.hash = "#progres"; return true;
 }
 
@@ -846,6 +847,7 @@ function vParametres() {
    <div class="card set"><div class="row" style="justify-content:space-between"><h3>${T("Mon profil")}</h3>${p.objectif || p.niveau ? `<button class="btn sm" data-depart="1">${T("Modifier mes réponses")}</button>` : ""}</div>
     ${p.objectif || p.niveau ? `<div class="kpis">${line("Objectif", esc(T(OBJ[p.objectif]?.nom || "")))}${line("Niveau", esc(T(p.niveau || "")))}${line("Poids", S.poids.length ? W(S.poids.at(-1).kg) : "")}${line("Taille", p.taille ? p.taille + " cm" : "")}${line("Âge", p.age ? p.age + " " + T("ans") : "")}${line("Matériel", p.materiel ? esc(T(MATL[p.materiel][0])) : "")}${line("Durée", p.duree ? F("{0} min", p.duree) : "")}${line("Zones à ménager", (p.eviter || []).map(z => esc(T(ZONES[z]))).join(", "))}${line("Muscles prioritaires", (p.prio || []).map(m => esc(EN.mNom(m))).join(", "))}</div>` : `<p class="mute">${T("Réponds au questionnaire pour recevoir un programme adapté.")}</p><button class="btn" data-depart="0">${T("Répondre au questionnaire")}</button>`}
    </div>
+   ${PA.settings()}
    <div class="card set"><h3>${T("Programme et jours d'entraînement")}</h3><p class="small">${sp ? T("Split suivi :") + " <b>" + esc(T(sp.nom)) + "</b>" : T("Aucun split suivi.")} <a href="#splits">${T("Changer")}</a></p>
     <div class="days">${JOURS.map((j, i) => `<button class="${js.includes(i) ? "on" : ""}" data-pday="${i}" aria-pressed="${js.includes(i)}">${esc(j)}</button>`).join("")}</div>
     <p class="note">${js.length ? F("{0} jours par semaine", js.length) + (sp ? " · " + planOf(sp).map((x, i) => x !== "Repos" ? JOURS[i] + " " + T(x) : "").filter(Boolean).map(esc).join(", ") : "") : T("Touche les jours où tu t'entraînes : ils s'affichent dans le calendrier et sur l'accueil.")}</p></div>
@@ -935,7 +937,7 @@ function confirmBox(msg, ok, okLabel = "Confirmer") {
 
 const keepScroll = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 // ---------- Progrès (progres.js) ----------
-const PG = window.PROGRES({$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra: () => EN.volHtml()});
+const PG = window.PROGRES({$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra: () => EN.volHtml(), share: () => PA.btn("progres", "")});
 views.progres = PG.view; after.progres = PG.after;
 
 // ---------- Événements ----------
@@ -1108,6 +1110,10 @@ const BE = window.BIENETRE({$, S, T, F, LANG, LOC, esc, uid, today, parseDay, fm
   voirEtirements: () => { S.lib = {...BI.VIDE, cat: "stretching", n: 30}; location.hash = "#exercices"; }});
 views.recup = BE.view;
 
+// ---------- Profil et partage (partage.js) ----------
+const PA = window.PARTAGE({$, S, T, F, W, TN, LANG, LOC, esc, uid, today, parseDay, fmtNum, prof, put, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, histOf, volOf, BY, MUS, EQ, OBJ, SPLITS, splitItems, STANDALONE, register: () => EN.register()});
+views.profil = PA.view;
+
 // ---------- Démarrage ----------
 window.claude?.hot?.snapshot?.(() => ({active: S.active}));
 fetch("exercises.json").then(r => r.json()).then(list => {
@@ -1115,7 +1121,7 @@ fetch("exercises.json").then(r => r.json()).then(list => {
   const boot = d => { if (d?.active && !S.active) { S.active = d.active; saveActive(); } autoFinish();
     // Première ouverture : questionnaire de départ (jamais imposé à quelqu'un qui a déjà des données).
     if (!S.prefs.onboarded && !S.seances.length && !S.profil.length && !S.programmes.length && !S.active && !location.hash) history.replaceState(null, "", "#depart");
-    render(); setInterval(autoFinish, 60000); };
+    render(); PA.ouvrir(); setInterval(autoFinish, 60000); };
   window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
   setSync(T("Enregistré sur cet appareil"));
   initDb();
