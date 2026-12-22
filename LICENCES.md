@@ -28,3 +28,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.```
+
+## Nutrition
+Aliments courants et plats : [USDA FoodData Central](https://fdc.nal.usda.gov/), domaine public.
+Produits de marque et codes-barres : [Open Food Facts](https://world.openfoodfacts.org/), licence ODbL, lus à la demande et jamais mélangés à notre base.
+Lecture des codes-barres : voir [lib/LICENCES.txt](lib/LICENCES.txt).
