@@ -85,7 +85,8 @@ async function importData(file) {
     const d = JSON.parse(await file.text());
     if (d.app !== "carnet-muscu" || !Array.isArray(d.seances)) throw 0;
     confirmBox(F("Remplacer les données de ce téléphone par cette sauvegarde ({0} séances) ?", d.seances.length), () => {
-      for (const k of ["seances", "poids", "programmes", "nutri"]) S[k] = Array.isArray(d[k]) ? d[k] : [];
+      for (const k of ["seances", "poids", "programmes"]) S[k] = Array.isArray(d[k]) ? d[k] : [];
+      if (Array.isArray(d.nutri)) S.nutri = d.nutri;
       if (d.profil) S.profil = d.profil; if (d.prefs) S.prefs = {...S.prefs, ...d.prefs, lang: S.prefs.lang};
       saveLocal(); render(); toast(T("Sauvegarde restaurée"));
     });
