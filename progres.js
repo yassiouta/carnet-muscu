@@ -353,5 +353,5 @@ document.addEventListener("submit", ev => {
   if (ev.target.id === "phF") { ev.preventDefault(); savePhoto(); }
 });
 loadPhotos();
-return {view, after, askExport, importPhotos, wipe, nPhotos: () => PH.length};
+return {view, after, regul: j => regul([addD(today(), 1 - j), today()]), askExport, importPhotos, wipe, nPhotos: () => PH.length};
 };

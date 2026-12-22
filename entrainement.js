@@ -285,5 +285,5 @@ document.addEventListener("change", ev => {
 });
 document.addEventListener("submit", ev => { if (ev.target.id === "xF") { ev.preventDefault(); saveEx(); } });
 
-return {home, volHtml, dlOn, dlSettings, register, exBtns, editAdd, typeBtn, wuSets, dropSet, phKg, rnd, reposDe, reposSel, ssOf, apresSerie, CIBLE, mNom, volume, oublies, weeksOn, genItems};
+return {home, volHtml, dlOn, dlSettings, register, exBtns, editAdd, typeBtn, wuSets, dropSet, phKg, rnd, reposDe, reposSel, ssOf, apresSerie, CIBLE, mNom, cibleM, volume, oublies, weeksOn, dlEvery, dlWhy, genItems};
 };

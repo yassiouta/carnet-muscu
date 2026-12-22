@@ -254,11 +254,12 @@ async function partager() {
   if (navigator.share) { try { return await navigator.share({text: txt}); } catch (e) { if (e.name === "AbortError") return; } }
   try { await navigator.clipboard.writeText(txt); toast(T("Liste copiée")); } catch { toast(T("Impossible d'envoyer la liste depuis ce navigateur")); }
 }
+const facteur = (id, part, b) => b ? Math.max(.4, Math.min(2.4, b.kcal * part / BASE[id].kcal)) : 1;
 function platSheet(id, i) {
   const p = PLAT[id], b = besoins(), slots = REPAS[nbRepas()], ids = menuDe(jourSel());
   if (i === undefined) { i = ids.includes(id) ? ids.indexOf(id) : slots.findIndex(s => s[0] === p.t); if (i < 0) i = undefined; }
   const dans = i !== undefined && ids[i] === id;
-  const x = dans ? portions(ids, slots, b?.kcal)[i] : portion(p, b && i !== undefined ? Math.max(.4, Math.min(2.4, b.kcal * slots[i][1] / BASE[id].kcal)) : 1);
+  const x = dans ? portions(ids, slots, b?.kcal)[i] : portion(p, i !== undefined ? facteur(id, slots[i][1], b) : 1);
   openSheet(`<h2 class="ttl">${esc(L3(p.n))}</h2><p class="mute">${kc(x.kcal)} · ${temps(p)}${p.eco ? " · " + T("Petit budget") : ""}</p>
     ${mbar(x)}${mleg(x)}<p class="note">${T("Fibres")} ${gr(x.fib)}</p><div class="ntags">${puces(p).map(t => `<span class="tag g">${T(t)}</span>`).join("")}</div>
     <h3 style="margin-top:16px">${T("Ingrédients pour ta portion")}</h3><ul class="ning">${x.q.map(([a, g]) => `<li><span>${esc(L3(ALI[a][0]))}</span><b><bdi>${quant(a, g)}</bdi></b></li>`).join("")}</ul>
@@ -327,6 +328,15 @@ document.addEventListener("submit", ev => {
   closeSheet(); nutRefresh();
 });
 
+// Pour le coach : besoins, total noté aujourd'hui et idées de plats (3 au hasard parmi ceux qui conviennent le mieux).
+function idees(t, o) {
+  const l = candidats(t, nutGoal()), f = l.filter(p => (!o.prot || BASE[p.id].pp >= 25) && (!o.vite || p.min <= 15 && !p.repos) && (!o.eco || p.eco)), src = [...(f.length ? f : l)];
+  if (o.kcal > 0) src.sort((a, b) => Math.max(0, BASE[a.id].kcal - o.kcal) - Math.max(0, BASE[b.id].kcal - o.kcal));
+  const top = src.slice(0, 8), r = []; while (top.length && r.length < 3) r.push(top.splice(Math.floor(Math.random() * top.length), 1)[0]);
+  // Même portion que dans la fiche du plat.
+  const slots = REPAS[nbRepas()], b = besoins(), ids = menuDe(jourSel()), part = slots.find(s => s[0] === t)?.[1];
+  return r.map(p => { const k = ids.indexOf(p.id), x = k >= 0 ? portions(ids, slots, b?.kcal)[k] : portion(p, part ? facteur(p.id, part, b) : 1); return {id: p.id, nom: L3(p.n), kcal: Math.round(x.kcal / 10) * 10, prot: x.prot, min: p.min}; });
+}
 // L'eau est notée ici ou dans Récupération : un seul compteur, dans le journal.
-return {view: vNutrition, home: nutHome, eau: {get: JR.eauDe, but: d => JR.eauBut(besoins(), d), add: JR.boire}};
+return {view: vNutrition, home: nutHome, eau: {get: JR.eauDe, but: d => JR.eauBut(besoins(), d), add: JR.boire}, coach: {besoins, mange: () => JR.mange(today()), idees}};
 };

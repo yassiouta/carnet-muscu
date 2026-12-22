@@ -598,8 +598,10 @@ function coachEngine() {
   return COACH = COACH || window.COACH({BY, EX, FR, GRP, TECH, MUS, MUSCLES, SPLITS, OBJ, ZONES, ALTS: window.ALTS, T, F, name, choix, okEx, prof, suggest, uid, repos: () => S.prefs.repos,
     cands: id => [...new Set([id, ...(SUBS[id] || []), ...(GRP[id]?.ids || []), ...simIds(id, true).slice(1).filter(x => FR[x])])],
     poids: () => S.poids.at(-1)?.kg, rec: recOf, lastTxt: id => setsTxt(histOf(id)[0].sets),
-    next: () => { const nx = nextOfSplit(); return nx && {nom: nx.nom, split: nx.sp.id, items: splitItems(nx.sp, nx.nom).map(([id, c]) => [choix(id), c])}; }});
+    perso: window.COACH_PERSO({S, T, F, W, LOC, fromU, fmtNum, name, today, parseDay, prof, histOf, EN, NUT: () => NUT.coach, MUSCLES, OBJ, SPLITS, BY, ZONES, MATL, DEFJ, uid, suggest, planOf, adapt, splitItems, mkEx, repsRange, setsTxt, regul: PG.regul, next: coNext}),
+    next: coNext});
 }
+function coNext() { const nx = nextOfSplit(); return nx && {nom: nx.nom, split: nx.sp.id, items: splitItems(nx.sp, nx.nom).map(([id, c]) => [choix(id), c])}; }
 const coPick = id => `<button class="pick" data-open="${esc(id)}">${ph(id)}<span><b>${esc(name(id))}</b><br><span class="mute small">${esc(T(MUS[BY[id]?.p[0]] || ""))} · ${esc(T(EQ[BY[id]?.q] || "Sans matériel"))}</span></span></button>`;
 const coChips = l => l?.length ? `<div class="cochips">${l.map(c => `<button class="chip" data-say="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : "";
 function coDraft() {
@@ -614,7 +616,7 @@ function vCoach() {
   const m = CO.msgs, lastD = m.findLastIndex(x => x.draft);
   return `<section class="wrap narrow sec coach"><div class="row" style="justify-content:space-between"><h1>${T("Coach")}</h1>${m.length ? `<button class="btn sm ghost" data-coclear>${T("Nouvelle discussion")}</button>` : ""}</div>
    <p class="mute small">${T("Décris ta séance ou pose une question sur la musculation. Le coach marche sans internet et ne connaît que la muscu.")}</p>
-   <div id="coLog" role="log">${m.length ? m.map((x, i) => x.me ? `<div class="msg me" dir="auto">${esc(x.me)}</div>` : `<div class="msg">${(x.t || []).map((t, k) => x.list ? `<p class="copt">${esc(t)}</p>` : `<p>${esc(t)}</p>`).join("")}${x.steps ? `<ol class="steps">${x.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}${x.ex?.length ? `<div class="list">${x.ex.filter(id => BY[id]).map(coPick).join("")}</div>` : ""}${x.end ? `<p>${esc(x.end)}</p>` : ""}${x.acts ? `<div class="row">${x.acts.map(a => a.follow ? `<button class="btn sm" data-follow="${esc(a.follow)}">${esc(a.l)}</button>` : `<a class="btn sm ghost" href="${esc(a.href)}">${esc(a.l)}</a>`).join("")}</div>` : ""}</div>${i === lastD ? coDraft() : ""}${i === m.length - 1 ? coChips(x.chips) : ""}`).join("")
+   <div id="coLog" role="log">${m.length ? m.map((x, i) => x.me ? `<div class="msg me" dir="auto">${esc(x.me)}</div>` : `<div class="msg">${(x.t || []).map((t, k) => x.list ? `<p class="copt">${esc(t)}</p>` : `<p>${esc(t)}</p>`).join("")}${x.steps ? `<ol class="steps">${x.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}${x.ex?.length ? `<div class="list">${x.ex.filter(id => BY[id]).map(coPick).join("")}</div>` : ""}${x.end ? `<p>${esc(x.end)}</p>` : ""}${x.acts ? `<div class="row">${x.acts.map((a, k) => a.prog || a.jours ? `<button class="btn sm" data-coact="${i}-${k}">${esc(a.l)}</button>` : a.plat ? `<button class="btn sm ghost" data-nu="plat" data-id="${esc(a.plat)}">${esc(a.l)}</button>` : a.en ? `<button class="btn sm" data-en="${esc(a.en)}">${esc(a.l)}</button>` : a.follow ? `<button class="btn sm" data-follow="${esc(a.follow)}">${esc(a.l)}</button>` : `<a class="btn sm ghost" href="${esc(a.href)}">${esc(a.l)}</a>`).join("")}</div>` : ""}</div>${i === lastD ? coDraft() : ""}${i === m.length - 1 ? coChips(x.chips) : ""}`).join("")
      : `<div class="msg"><p>${T("Bonjour ! Dis-moi ce que tu veux travailler, ou cite tes exercices, et je prépare ta séance. Je réponds aussi à tes questions de musculation.")}</p></div>${coChips(coachEngine().start())}`}</div>
    <form id="coF" class="coform"><textarea class="f" id="coQ" rows="1" dir="auto" enterkeyhint="send" placeholder="${T("Ex : pecs et triceps, 45 min")}" aria-label="${T("Ton message")}"></textarea><button class="btn" aria-label="${T("Envoyer")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button></form></section>`;
 }
@@ -625,6 +627,18 @@ function say(text) {
   text = String(text).trim().slice(0, 600); if (!text) return;
   let r; try { r = coachEngine().reply(text, CO); } catch (e) { console.error(e); r = {t: [T("Je n'ai pas réussi à répondre. Reformule ta demande.")]}; }
   CO.msgs.push({me: text}, r); saveCoach(); render();
+}
+
+// Boutons des réponses : suivre un programme complet, ou changer les jours d'entraînement.
+function coAct(a) {
+  const jours = js => { S.prefs.joursSem = [...js]; const p = {...prof(), id: "profil", jours: js.length}; put("profil", p); S.profil = [p]; };
+  if (a.jours) { jours(a.jours); saveLocal(); render(); return toast(T("Jours enregistrés")); }
+  const go = () => {
+    const old = prof(), p = {...old, id: "profil", ...a.prog.p}; if (old.objectif !== p.objectif) p.poidsDepart = S.poids.at(-1)?.kg || old.poidsDepart || null;
+    reposObj(old.objectif, p.objectif); put("profil", p); S.profil = [p]; jours(a.prog.js);
+    S.prefs.split = a.prog.split; S.prefs.onboarded = true; adaptSplit(a.prog.split, prof()); saveLocal(); render(); toast(T("Programme suivi : il apparaît sur l'accueil"));
+  };
+  S.prefs.split || prof().objectif || hasPersoOf(a.prog.split) ? confirmBox("Suivre ce programme remplace ton programme actuel, tes séances de split modifiées et tes réglages (objectif, niveau, jours, matériel). Ton historique est conservé.", go, "Suivre ce programme") : go();
 }
 
 // ---- Fin de séance ----
@@ -994,6 +1008,7 @@ document.addEventListener("click", ev => {
   if (d.coup) { const i = +d.coup, l = CO.draft.items; if (i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]]; return coRefresh(); }
   if (d.corm) { CO.draft.items.splice(+d.corm, 1); return coRefresh(); }
   if ("coadd" in d) { pickMode = "coach"; return openPicker(); }
+  if (d.coact) { const [i, k] = d.coact.split("-"); return coAct(CO.msgs[i].acts[k]); }
   if ("cosave" in d) { const c = CO.draft; put("programmes", {id: c.id, nom: c.nom.trim() || T("Ma séance"), exos: c.items.map(x => [...x])}); return toast(T("Enregistrée dans Séance › Mes programmes")); }
   if ("costart" in d) { const c = CO.draft, sv = S.programmes.some(p => p.id === c.id), go = () => newWorkout(c.key || c.nom.trim() || T("Ma séance"), c.items, c.split || null, sv ? c.id : null, true); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
   if ("comerge" in d) { CO.draft.items.forEach(([id, c]) => { if (!a.exos.some(e => e.id === id)) a.exos.push(mkEx(id, c)); }); saveActive(); location.hash = "#seance"; return toast(T("Ajouté à la séance")); }
