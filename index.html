@@ -190,6 +190,24 @@ ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:4px 0 4px 2
 .card.danger{border-color:light-dark(#f3c2b8,#5a2a20)}
 .btn.red{background:#c62828}
 .btn[disabled]{opacity:.5;pointer-events:none}
+/* coach */
+.coachb{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:#c9ccd4;flex:none}
+.coachb svg{width:22px;height:22px}.coachb.on{background:#262932;color:var(--acc)}
+@media(max-width:520px){.coachb{order:2}.top .wrap{gap:8px}}@media(max-width:360px){.top .logo{font-size:19px;gap:6px}.top .lang{padding:0 2px}}
+#coLog{display:grid;gap:12px;margin:14px 0 18px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px;padding:10px 14px;max-width:94%;justify-self:start;overflow-wrap:anywhere}
+.msg.me{background:var(--iron);color:var(--chalk);border-color:#2a2d35;border-radius:16px 4px 16px 16px;justify-self:end;max-width:85%;white-space:pre-wrap}
+[dir=rtl] .msg{border-radius:16px 4px 16px 16px}[dir=rtl] .msg.me{border-radius:4px 16px 16px}
+.msg .list{margin:8px 0}.msg .pick{background:var(--bg)}
+.msg .copt{padding-inline-start:18px;position:relative}.msg .copt:before{content:"";position:absolute;inset-inline-start:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.cochips{display:flex;flex-wrap:wrap;gap:8px}.cochips .chip{text-align:start;min-height:40px;padding:6px 14px}
+.codraft{border:2px solid var(--acc);padding:12px}.codraft #coNom{font:700 22px "Barlow Condensed",Cairo,sans-serif}
+.codraft .pick .f{min-height:40px;margin-top:6px;max-width:150px}.codraft .pick .x[disabled]{opacity:.25}
+.cobare{all:unset;cursor:pointer;flex:none}.cobare:focus-visible{outline:3px solid var(--acc)}
+.coact{display:flex;flex:none}@media(max-width:520px){.coact{flex-direction:column}.coact .x{height:34px}}
+.coform{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:8px 0;z-index:15}
+.coform textarea{flex:1;width:100%;font-size:16px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;resize:none;padding:10px 14px;line-height:1.4;min-height:48px}.coform .btn{width:48px;height:48px;padding:0;flex:none}
+@media(min-width:821px){.coform{bottom:0;padding-bottom:16px}}
 </style>
 </head>
 <body>
@@ -204,6 +222,7 @@ ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:4px 0 4px 2
   <a href="#progres" data-v="progres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 16l5-5 4 3 6-7"/></svg><span data-t="Progrès">Progrès</span></a>
  </nav>
  <span class="sync" id="sync">…</span>
+ <a class="coachb" href="#coach" data-v="coach" aria-label="Coach" data-ta="Coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M8 8.5v3M16 8.5v3M8 10h8"/></svg></a>
  <a class="gear" href="#parametres" data-v="parametres" aria-label="Paramètres" data-ta="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
  <select class="lang" id="langSel" aria-label="Langue / Language / اللغة"><option value="fr">FR</option><option value="en">EN</option><option value="ar">عربي</option></select>
 </div></header>
@@ -212,6 +231,7 @@ ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:4px 0 4px 2
 <div class="sheet" id="sheet" hidden><div class="in" id="sheetIn" role="dialog" aria-modal="true"></div></div>
 <script src="content.js"></script>
 <script src="i18n.js"></script>
+<script src="coach.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!r) { r = true; location.reload(); } }); }</script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage("warm")).catch(() => {}));</script>

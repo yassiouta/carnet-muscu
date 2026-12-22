@@ -161,11 +161,11 @@ function histOf(id) {
 const setsTxt = sets => sets.map(x => (+x.kg ? W(+x.kg) + " × " : "") + x.reps).join(" · ");
 
 // ---------- Rendu ----------
-const views = {accueil: vAccueil, seance: vSeance, exercices: vExercices, muscles: vMuscles, splits: vSplits, progres: vProgres, depart: vDepart, parametres: vParametres};
+const views = {accueil: vAccueil, seance: vSeance, exercices: vExercices, muscles: vMuscles, splits: vSplits, progres: vProgres, depart: vDepart, parametres: vParametres, coach: vCoach};
 function current() { const h = location.hash.slice(1); return views[h] ? h : "accueil"; }
 function render() {
   const v = current();
-  document.querySelectorAll("#tabs a, a.gear").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  document.querySelectorAll("#tabs a, a.gear, a.coachb").forEach(a => a.classList.toggle("on", a.dataset.v === v));
   document.body.classList.toggle("onb", v === "depart");
   try {
     $("#app").innerHTML = views[v]();
@@ -219,6 +219,9 @@ function vAccueil() {
     ${ph(heroEx, "anim")}
   </div></section>
   ${!S.prefs.onboarded && !S.active ? `<section class="wrap" style="padding-top:20px"><div class="card" style="border:2px solid var(--acc)"><h3>${T("Nouveau : ton programme personnalisé")}</h3><p class="small">${T("Réponds à quelques questions (poids, objectif, jours, matériel) : l'app te propose un split avec ses exercices. Tes séances et tes poids sont conservés.")}</p><div class="row"><button class="btn sm" data-depart="0">${T("Répondre au questionnaire")}</button><button class="btn sm ghost" data-qhide>${T("Plus tard")}</button></div></div></section>` : ""}
+  <section class="wrap" style="padding-top:20px"><a class="card" href="#coach" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;border:2px solid var(--acc)">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M8 8.5v3M16 8.5v3M8 10h8" stroke-linecap="round"/></svg>
+    <span style="flex:1"><b style="font-size:18px">${T("Demander au coach")}</b><br><span class="mute small">${T("Dis-lui ta séance avec tes mots, il la prépare. Pose aussi tes questions de muscu.")}</span></span><span aria-hidden="true" style="font-size:22px" class="chev">›</span></a></section>
   <section class="wrap" style="padding-top:20px"><button class="card" data-guide style="width:100%;text-align:start;display:flex;align-items:center;gap:14px;cursor:pointer;border:2px solid var(--acc)">
     <span class="big" style="font-size:34px;color:var(--acc);flex:none">?</span>
     <span style="flex:1"><b style="font-size:18px">${T("Guide de l'application")}</b><br><span class="mute small">${T("Comment bien utiliser l'app, étape par étape")}</span></span><span aria-hidden="true" style="font-size:22px" class="chev">›</span></button></section>
@@ -318,8 +321,9 @@ function srcOf(nom, split, progId) {
   return p ? {prog: p.id} : null;
 }
 function cibleOf(e) { const n = e.sets.length || 1, r = (e.cible || "").split("×")[1] || e.sets.find(x => x.ok)?.reps || e.sets[0]?.reps || ""; return n + "×" + r; }
-function newWorkout(nom, items, split, progId) {
-  const exos = items.map(([id, cible]) => ({...mkEx(choix(id), cible), orig: id}));
+// exact : garder les exercices tels quels (séance du coach), sans appliquer les remplacements habituels.
+function newWorkout(nom, items, split, progId, exact) {
+  const exos = items.map(([id, cible]) => ({...mkEx(exact ? id : choix(id), cible), orig: id}));
   S.active = {id: uid(), nom, date: today(), debut: null, split: split || null, src: srcOf(nom, split, progId), base: JSON.stringify(exos.map(e => [e.id, cibleOf(e)])), exos};
   saveActive(); location.hash = "#seance"; render();
 }
@@ -350,7 +354,7 @@ function vSeance() {
   const a = S.active;
   if (!a) {
     return `<section class="band"><div class="wrap"><h1>${T("Nouvelle séance")}</h1><p class="mute">${T("Choisis un point de départ. Tu pourras ajouter, retirer et réordonner les exercices pendant la séance.")}</p>
-      <div class="row" style="margin-top:14px"><button class="btn" data-free>${T("Démarrer une séance libre")}</button><button class="btn ghost" data-bnew>${T("+ Créer mon programme")}</button></div><p class="note" style="color:#aab0bc">${T("Créer un programme ne lance pas de séance : tu le prépares, puis tu le démarres quand tu es à la salle.")}</p></div></section>
+      <div class="row" style="margin-top:14px"><a class="btn" href="#coach">${T("Demander au coach")}</a><button class="btn ghost" data-free>${T("Démarrer une séance libre")}</button><button class="btn ghost" data-bnew>${T("+ Créer mon programme")}</button></div><p class="note" style="color:#aab0bc">${T("Créer un programme ne lance pas de séance : tu le prépares, puis tu le démarres quand tu es à la salle.")}</p></div></section>
     <section class="wrap sec"><h2>${T("Depuis un split")}</h2>
       ${SPLITS.map(sp => { const perso = Object.keys(sp.seances).some(n => S.prefs.perso?.[persoKey(sp.id, n)]); return `<div style="margin:14px 0"><h3>${esc(T(sp.nom))}</h3><div class="row" style="margin-top:8px">${Object.keys(sp.seances).map(n => `<button class="btn sm ghost" data-start-split="${sp.id}" data-nom="${esc(n)}">${esc(T(n))}${S.prefs.perso?.[persoKey(sp.id, n)] ? " ★" : ""}</button>`).join("")}${perso ? `<button class="btn sm ghost" data-resetperso="${sp.id}" style="border-style:dashed">${T("Rétablir l'original")}</button>` : ""}</div>${perso ? `<p class="note">${T("★ = ta version perso, enregistrée à la fin de ta dernière séance.")}</p>` : ""}</div>`; }).join("")}
     </section>
@@ -616,6 +620,43 @@ function openPicker() {
    <div style="position:sticky;bottom:0;padding-top:8px;background:var(--bg)"><button class="btn wide" data-pickdone>${T("Ajouter la sélection")}</button></div>`);
 }
 function refreshPicker() { const l = $("#pickL"); if (!l) return; l.innerHTML = pickerHtml(); hydrate(l); }
+
+// ---- Coach : discussion et séance en préparation (moteur dans coach.js) ----
+let COACH = null;
+const CO = store.get("coach", {msgs: [], draft: null, last: []});
+const saveCoach = () => { CO.msgs = CO.msgs.slice(-40); store.set("coach", CO); };
+function coachEngine() {
+  return COACH = COACH || window.COACH({BY, EX, FR, GRP, TECH, MUS, MUSCLES, SPLITS, OBJ, ZONES, ALTS: window.ALTS, T, F, name, choix, okEx, prof, suggest, uid, repos: () => S.prefs.repos,
+    cands: id => [...new Set([id, ...(SUBS[id] || []), ...(GRP[id]?.ids || []), ...simIds(id, true).slice(1).filter(x => FR[x])])],
+    poids: () => S.poids.at(-1)?.kg, rec: recOf, lastTxt: id => setsTxt(histOf(id)[0].sets),
+    next: () => { const nx = nextOfSplit(); return nx && {nom: nx.nom, split: nx.sp.id, items: splitItems(nx.sp, nx.nom).map(([id, c]) => [choix(id), c])}; }});
+}
+const coPick = id => `<button class="pick" data-open="${esc(id)}">${ph(id)}<span><b>${esc(name(id))}</b><br><span class="mute small">${esc(T(MUS[BY[id]?.p[0]] || ""))} · ${esc(T(EQ[BY[id]?.q] || "Sans matériel"))}</span></span></button>`;
+const coChips = l => l?.length ? `<div class="cochips">${l.map(c => `<button class="chip" data-say="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : "";
+function coDraft() {
+  const d = CO.draft; if (!d) return "";
+  return `<div class="card codraft" id="coDraft"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><input class="f" id="coNom" value="${esc(d.nom)}" aria-label="${T("Nom de la séance")}"><span class="tag" style="flex:none">≈ ${F("{0} min", coachEngine().minutes(d.items))}</span></div>
+   <div class="list" style="margin:12px 0">${d.items.map(([id, c], i) => `<div class="pick"><button class="cobare" data-open="${esc(id)}" aria-label="${esc(name(id))}">${ph(id)}</button><span style="flex:1"><b>${esc(name(id))}</b><input class="f" dir="ltr" id="coC-${i}" data-coc="${i}" value="${esc(c)}" aria-label="${T("Séries × reps, ex : 3×10")}"></span><span class="coact"><button class="x" data-coswap="${i}" aria-label="${T("Changer d'exercice")}">⇄</button><button class="x" data-coup="${i}" aria-label="${T("Monter")}" ${i ? "" : "disabled"}>↑</button><button class="x" data-corm="${i}" aria-label="${T("Retirer")}">×</button></span></div>`).join("") || `<p class="mute">${T("Ajoute les exercices de ta séance.")}</p>`}</div>
+   <button class="btn sm ghost wide" data-coadd>${T("+ Ajouter un exercice")}</button>
+   <div class="row" style="margin-top:10px"><button class="btn" data-costart style="flex:1" ${d.items.length ? "" : "disabled"}>${T("Démarrer")}</button><button class="btn ghost" data-cosave style="flex:1" ${d.items.length ? "" : "disabled"}>${T("Enregistrer")}</button></div>
+   ${S.active ? `<button class="btn dark wide" data-comerge style="margin-top:10px">${T("Ajouter à ma séance en cours")}</button>` : ""}</div>`;
+}
+function vCoach() {
+  const m = CO.msgs, lastD = m.findLastIndex(x => x.draft);
+  return `<section class="wrap narrow sec coach"><div class="row" style="justify-content:space-between"><h1>${T("Coach")}</h1>${m.length ? `<button class="btn sm ghost" data-coclear>${T("Nouvelle discussion")}</button>` : ""}</div>
+   <p class="mute small">${T("Décris ta séance ou pose une question sur la musculation. Le coach marche sans internet et ne connaît que la muscu.")}</p>
+   <div id="coLog" role="log">${m.length ? m.map((x, i) => x.me ? `<div class="msg me" dir="auto">${esc(x.me)}</div>` : `<div class="msg">${(x.t || []).map((t, k) => x.list ? `<p class="copt">${esc(t)}</p>` : `<p>${esc(t)}</p>`).join("")}${x.steps ? `<ol class="steps">${x.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}${x.ex?.length ? `<div class="list">${x.ex.filter(id => BY[id]).map(coPick).join("")}</div>` : ""}${x.end ? `<p>${esc(x.end)}</p>` : ""}${x.acts ? `<div class="row">${x.acts.map(a => a.follow ? `<button class="btn sm" data-follow="${esc(a.follow)}">${esc(a.l)}</button>` : `<a class="btn sm ghost" href="${esc(a.href)}">${esc(a.l)}</a>`).join("")}</div>` : ""}</div>${i === lastD ? coDraft() : ""}${i === m.length - 1 ? coChips(x.chips) : ""}`).join("")
+     : `<div class="msg"><p>${T("Bonjour ! Dis-moi ce que tu veux travailler, ou cite tes exercices, et je prépare ta séance. Je réponds aussi à tes questions de musculation.")}</p></div>${coChips(coachEngine().start())}`}</div>
+   <form id="coF" class="coform"><textarea class="f" id="coQ" rows="1" dir="auto" enterkeyhint="send" placeholder="${T("Ex : pecs et triceps, 45 min")}" aria-label="${T("Ton message")}"></textarea><button class="btn" aria-label="${T("Envoyer")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button></form></section>`;
+}
+// Après un message, on montre le début de la dernière réponse (elle peut être plus haute que l'écran).
+after.coach = () => setTimeout(() => { const l = document.querySelectorAll("#coLog .msg.me"), el = l[l.length - 1]; if (el && current() === "coach") scrollTo(0, el.getBoundingClientRect().top + scrollY - 76); }, 0);
+function coRefresh() { saveCoach(); const y = scrollY, el = $("#coDraft"); if (!el) return; el.outerHTML = coDraft(); hydrate($("#coDraft")); scrollTo(0, y); }
+function say(text) {
+  text = String(text).trim().slice(0, 600); if (!text) return;
+  let r; try { r = coachEngine().reply(text, CO); } catch (e) { console.error(e); r = {t: [T("Je n'ai pas réussi à répondre. Reformule ta demande.")]}; }
+  CO.msgs.push({me: text}, r); saveCoach(); render();
+}
 
 // ---- Fin de séance ----
 // Une séance oubliée (chrono jamais arrêté) s'arrête à la dernière série validée, pas au moment où on revient dans l'app.
@@ -918,6 +959,7 @@ document.addEventListener("click", ev => {
   if (d.swap) { const e = a.exos[+d.swap]; return altSheet(e.id, {type: "swap", i: +d.swap, cur: e.id}); }
   if (d.alt) { const c = ALTCTX; closeSheet(); S.prefs.choix = S.prefs.choix || {};
     if (c.type === "pref") { S.prefs.choix[c.key] = d.alt; saveLocal(); const y = scrollY; render(); scrollTo(0, y); return toast(T("Exercice choisi :") + " " + name(d.alt)); }
+    if (c.type === "coach") { const it = CO.draft?.items[c.i]; if (it) { it[0] = d.alt; CO.draft.own.push(d.alt); coRefresh(); } return; }
     if (c.type === "swap" && a) { const e = a.exos[c.i], ne = {...mkEx(d.alt, e.cible), orig: e.orig}; a.exos[c.i] = ne; if (e.orig) { S.prefs.choix[e.orig] = d.alt; saveLocal(); } saveActive(); rerenderWo(); return toast(T("Remplacé par") + " " + name(d.alt)); }
     return; }
   if ("obj" in d) return objSheet();
@@ -933,6 +975,15 @@ document.addEventListener("click", ev => {
   if ("bsave" in d) { if (!BLD.exos.length) return toast(T("Ajoute au moins un exercice")); put("programmes", {id: BLD.id, nom: BLD.nom.trim() || T("Mon programme"), exos: BLD.exos}); BLD = null; closeSheet(); render(); return toast(T("Programme enregistré")); }
   if (d.open) { ev.preventDefault(); return exSheet(d.open); }
   if (d.startSplit) { const sp = SPLITS.find(x => x.id === d.startSplit); const go = () => newWorkout(d.nom, splitItems(sp, d.nom), sp.id); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
+  if (d.say) return say(d.say);
+  if ("coclear" in d) { CO.msgs = []; CO.draft = null; CO.last = []; saveCoach(); render(); return scrollTo(0, 0); }
+  if (d.coswap) { const it = CO.draft.items[+d.coswap]; return altSheet(it[0], {type: "coach", i: +d.coswap, cur: it[0]}); }
+  if (d.coup) { const i = +d.coup, l = CO.draft.items; if (i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]]; return coRefresh(); }
+  if (d.corm) { CO.draft.items.splice(+d.corm, 1); return coRefresh(); }
+  if ("coadd" in d) { pickMode = "coach"; return openPicker(); }
+  if ("cosave" in d) { const c = CO.draft; put("programmes", {id: c.id, nom: c.nom.trim() || T("Ma séance"), exos: c.items.map(x => [...x])}); return toast(T("Enregistrée dans Séance › Mes programmes")); }
+  if ("costart" in d) { const c = CO.draft, sv = S.programmes.some(p => p.id === c.id), go = () => newWorkout(c.key || c.nom.trim() || T("Ma séance"), c.items, c.split || null, sv ? c.id : null, true); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
+  if ("comerge" in d) { CO.draft.items.forEach(([id, c]) => { if (!a.exos.some(e => e.id === id)) a.exos.push(mkEx(id, c)); }); saveActive(); location.hash = "#seance"; return toast(T("Ajouté à la séance")); }
   if ("free" in d) return newWorkout(T("Séance du") + " " + new Date().toLocaleDateString(LOC(), {day: "numeric", month: "long"}), []);
   if (d.startProg) { const p = S.programmes.find(x => x.id === d.startProg); const go = () => newWorkout(p.nom, p.exos, null, p.id); return a ? confirmBox("Une séance est déjà en cours. La remplacer ?", go, "Remplacer") : go(); }
   if (d.delprog) return confirmBox("Supprimer ce programme ?", () => { del("programmes", d.delprog); render(); }, "Supprimer");
@@ -944,6 +995,7 @@ document.addEventListener("click", ev => {
   if ("addex" in d) { pickMode = "seance"; return openPicker(); }
   if (d.pickm !== undefined) { pickM = pickM === d.pickm ? "" : d.pickm; $("#sheetIn").querySelectorAll("[data-pickm]").forEach(c => c.classList.toggle("on", c.dataset.pickm === pickM)); return refreshPicker(); }
   if (d.pick) { pickSel.has(d.pick) ? pickSel.delete(d.pick) : pickSel.add(d.pick); t.classList.toggle("sel"); return; }
+  if ("pickdone" in d && pickMode === "coach") { pickMode = "seance"; pickSel.forEach(id => { if (!CO.draft.items.some(x => x[0] === id)) { CO.draft.items.push([id, coachEngine().cible(id, CO.draft.items.length)]); CO.draft.own.push(id); } }); closeSheet(); return coRefresh(); }
   if ("pickdone" in d) { if (pickMode === "prog") { pickMode = "seance"; pickSel.forEach(id => BLD.exos.push([id, isPdc(id) ? "3×max" : "3×10"])); return builder(); } if (a) { pickSel.forEach(id => a.exos.push(mkEx(id))); saveActive(); } closeSheet(); return rerenderWo(); }
   if (d.addto) { if (a) { a.exos.push(mkEx(d.addto)); saveActive(); } closeSheet(); toast(T("Ajouté à la séance")); if (current() === "seance") rerenderWo(); return; }
   if (d.solo) { closeSheet(); return newWorkout(name(d.solo), [[d.solo, ""]]); }
@@ -973,6 +1025,9 @@ document.addEventListener("input", ev => {
   if (d.kg || d.reps) { const [i, j] = (d.kg || d.reps).split("-").map(Number); a.exos[i].sets[j][d.kg ? "kg" : "reps"] = t.value.replace(",", "."); saveActive(); return woSum(); }
   if (t.id === "woName") { a.nom = t.value; return saveActive(); }
   if (t.id === "bNom") { BLD.nom = t.value; return; }
+  if (t.id === "coNom") { CO.draft.nom = t.value; delete CO.draft.key; return saveCoach(); }
+  if (d.coc) { CO.draft.items[+d.coc][1] = t.value.replace(/\s*[x*]\s*/gi, "×"); return saveCoach(); }
+  if (t.id === "coQ") { t.style.height = "auto"; t.style.height = Math.min(140, t.scrollHeight + 3) + "px"; return; }
   if (d.bc) { BLD.exos[+d.bc][1] = t.value; return; }
   if (t.id === "woNotes") { a.notes = t.value; return saveActive(); }
   if (d.qf) { S.q.d[d.qf] = t.value; return store.set("q", S.q); }
@@ -991,6 +1046,7 @@ document.addEventListener("change", ev => {
   if (t.id === "wJ" || t.id === "wN") { S.wiz = {j: +$("#wJ").value, n: $("#wN").value}; const y = scrollY; render(); scrollTo(0, y); }
 });
 document.addEventListener("submit", ev => {
+  if (ev.target.id === "coF") { ev.preventDefault(); return say($("#coQ").value); }
   if (ev.target.id === "objF") { ev.preventDefault();
     const num = v => parseFloat(String(v).replace(",", ".")) || null;
     const cur = fromU(num($("#oCur").value)) || null, old = prof();
@@ -1007,7 +1063,7 @@ document.addEventListener("submit", ev => {
   if (!(kg > 20 && kg < 400)) return toast(T("Indique un poids valide"));
   put("poids", {id: uid(), date, kg}); S.poids.sort((a, b) => a.date.localeCompare(b.date)); render();
 });
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
+document.addEventListener("keydown", ev => { if (ev.target.id === "coQ" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); return say(ev.target.value); } if (ev.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
 $("#sheet").addEventListener("click", ev => { if (ev.target.id === "sheet") closeSheet(); });
 
 // ---------- Langue : sélecteur, sens d'écriture, menu ----------
