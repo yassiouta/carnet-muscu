@@ -18,6 +18,8 @@ Valeurs nutritionnelles : [USDA FoodData Central](https://fdc.nal.usda.gov/) (do
 
 Profil sportif, partage et confidentialité dans `partage.js` : aucun serveur, une image ou un lien est préparé sur le téléphone puis envoyé par la personne. Un lien de programme (`#p=…`) ne contient ni charges ni données personnelles, sauf le pseudo si la personne le laisse coché. Le poids, les mensurations et les photos du corps sont désactivés par défaut.
 
+Prochaines séances : l'accueil, le calendrier, les paramètres et le coach passent par `aVenir` / `semaineAVenir` (`app.js`). Les jours viennent de la semaine choisie, l'ordre vient de la rotation du split. Au singulier, `F` remplace le texte pluriel par celui de `SING`.
+
 ## Nom, logo et écran d'ouverture
 
 Nom : Musclario. Il est écrit dans `index.html` (titre, `apple-mobile-web-app-title`, `#ouverture`), `manifest.webmanifest`, `app.js` et `partage.js`. L'adresse et les clés `cm:` du stockage ne changent pas, sinon les données des téléphones seraient perdues.

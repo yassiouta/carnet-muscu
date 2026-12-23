@@ -229,7 +229,7 @@ function boardHtml() {
   const mois = today().slice(0, 7), nM = S.seances.filter(s => s.date.startsWith(mois)).length, reg = regul(r), pc = progCharge(r), vol = volIn(r);
   const tile = (v, l, n) => `<div class="stat"><div class="big">${v}</div><div class="mute small">${l}${n ? `<br>${n}` : ""}</div></div>`;
   return `<div class="pgboard">${rows.join("")}</div><button class="btn sm ghost" data-pg="dash" style="margin-top:10px">${T("Choisir les exercices affichés")}</button>
-   <div class="stats pgstats">${tile(nM, T("séances ce mois-ci"), F("{0} sur la période", seancesIn(r).length))}
+   <div class="stats pgstats">${tile(nM, F("séances ce mois-ci", nM), F("{0} sur la période", seancesIn(r).length))}
    ${tile(reg == null ? "—" : `<bdi dir="ltr">${reg} %</bdi>`, T("taux de régularité"), F("objectif : {0} par semaine", objSem()))}
    ${tile(pc ? sgn(pc.v, " %") : "—", T("progression des charges"), pc ? F("moyenne sur {0} exercices", pc.n) : T("dès 2 séances du même exercice"))}
    ${tile(bdi(TN(vol)), T("volume soulevé"), T("sur la période"))}</div>`;

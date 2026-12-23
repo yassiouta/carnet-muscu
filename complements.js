@@ -129,8 +129,8 @@ function formSheet(x) {
   FORM = x; const c = C[x.k], us = [...new Set([...(c ? c.u : UNITES), x.u])], f = c && FICHES.find(y => y.k.includes(x.k));
   const opt = (o, cur) => Object.entries(o).map(([k, l]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${T(l)}</option>`).join("");
   openSheet(`<h2 class="ttl">${c ? esc(L3(c.n)) : T(fiche(x.id) ? "Modifier le complément" : "Nouveau complément")}</h2>${c?.aide && !mineur() ? `<p class="mute small">${esc(L3(c.aide))}</p>` : ""}${mineur() ? `<div class="card soft">${T(MINEUR)}</div>` : ""}
-    <form id="coF" class="list" style="margin-top:12px">${c ? "" : `<label><b>${T("Nom")}</b><input class="f" id="coN" maxlength="60" value="${esc(x.n || "")}"></label>`}
-    <div class="two ndeux"><label><b>${T("Quantité par prise")}</b><input class="f" id="coQ" inputmode="decimal" value="${esc(x.q || "")}"></label>
+    <form id="cpF" class="list" style="margin-top:12px">${c ? "" : `<label><b>${T("Nom")}</b><input class="f" id="coN" maxlength="60" value="${esc(x.n || "")}"></label>`}
+    <div class="two ndeux"><label><b>${T("Quantité par prise")}</b><input class="f" id="cpQ" inputmode="decimal" value="${esc(x.q || "")}"></label>
     <label><b>${T("Unité")}</b><select class="f" id="coU">${us.map(u => `<option value="${u}" ${u === x.u ? "selected" : ""}>${T(u)}</option>`).join("")}</select></label>
     <label><b>${T("Prises par jour")}</b><select class="f" id="coFois">${[1, 2, 3, 4].map(n => `<option ${n === x.fois ? "selected" : ""}>${n}</option>`).join("")}</select></label>
     <label><b>${T("Moment")}</b><select class="f" id="coM">${opt(QUAND, x.quand)}</select></label></div>
@@ -143,7 +143,7 @@ function formSheet(x) {
   alerteForm();
 }
 function lire() {
-  const c = C[FORM.k], x = {...FORM, t: "s", n: c ? c.n[0] : $("#coN").value.trim(), q: Math.round(nb($("#coQ").value) * 100) / 100, u: $("#coU").value, fois: +$("#coFois").value, quand: $("#coM").value, jours: $("#coJ").value, note: $("#coT").value.trim(), caf: c ? 0 : Math.max(0, nb($("#coC").value)), jr: !!$("#coJr")?.checked};
+  const c = C[FORM.k], x = {...FORM, t: "s", n: c ? c.n[0] : $("#coN").value.trim(), q: Math.round(nb($("#cpQ").value) * 100) / 100, u: $("#coU").value, fois: +$("#coFois").value, quand: $("#coM").value, jours: $("#coJ").value, note: $("#coT").value.trim(), caf: c ? 0 : Math.max(0, nb($("#coC").value)), jr: !!$("#coJr")?.checked};
   delete x._local; return x;
 }
 // Prévient dès la saisie si la dose prévue, avec le reste de la liste, dépasse une limite.
@@ -168,9 +168,9 @@ document.addEventListener("click", ev => {
     case "hist": S.coH = (S.coH || 7) + 14; return nutRefresh();
   }
 });
-document.addEventListener("input", ev => { if (ev.target.closest?.("#coF")) alerteForm(); });
+document.addEventListener("input", ev => { if (ev.target.closest?.("#cpF")) alerteForm(); });
 document.addEventListener("submit", ev => {
-  if (ev.target.id !== "coF") return; ev.preventDefault();
+  if (ev.target.id !== "cpF") return; ev.preventDefault();
   const x = lire();
   if (!x.n) return toast(T("Donne un nom au complément"));
   if (!(x.q > 0 && x.q <= 100000)) return toast(T("Indique une quantité"));

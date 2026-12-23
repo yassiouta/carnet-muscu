@@ -385,7 +385,7 @@ window.COACH = function (ctx) {
     return cands(g[0]).find(id => fits(id, c) && !used.has(id) && BY[id].p[0] === BY[g[0]].p[0] && BY[id].f === BY[g[0]].f);
   }
   const tgOf = id => Object.keys(TG).find(k => k !== "hautpecs" && k !== "arriere" && (k !== "hautdos" || BY[id]?.p[0] === "upper back") && vise(k, BY[id]));
-  const countOf = (min, p) => { min = min || p.duree || 60; return min <= 30 ? 3 : min <= 45 ? 4 : min <= 60 ? 5 : min <= 75 ? 6 : min <= 90 ? 7 : 8; };
+  const countOf = (min, p) => { min = min || p.duree || 60; return min <= 20 ? 2 : min <= 30 ? 3 : min <= 45 ? 4 : min <= 60 ? 5 : min <= 75 ? 6 : min <= 90 ? 7 : 8; };
   function cible(id, i, p) {
     const e = BY[id], beg = p.niveau === "Débutant";
     if (/Plank/.test(id)) return "3×45 s";
@@ -411,6 +411,8 @@ window.COACH = function (ctx) {
   }
   const title = tgs => tgs.length ? tgs.slice(0, 3).map(t => T(TG[t][0])).join(" + ") : T("Ma séance");
   const minutes = items => Math.round((8 + items.reduce((a, [id, cb]) => a + (parseInt(cb) || 3) * (40 + (ctx.repos() || 90)) / 60 + 1, 0)) / 5) * 5;
+  // Temps demandé : on retire des séries, en partant de la fin, jusqu'à tenir dedans (2 séries au moins).
+  const tenir = (items, min) => { while (minutes(items) > min) { const mx = Math.max(...items.map(i => parseInt(i[1]) || 0)), x = mx > 2 && items.findLast(i => parseInt(i[1]) === mx); if (!x) break; x[1] = x[1].replace(/^\d+/, mx - 1); } };
   const names = ids => ids.map(name).join(", ");
   const pack = c => ({eq: c.eq, zones: c.zones, noeq: c.noeq, nomu: c.nomu, no: [...c.no]});
 
@@ -431,6 +433,7 @@ window.COACH = function (ctx) {
       else extra = fill(items, tgs, cap, c, o.seed || 0, P.se.length ? P.mu : []);
     }
     extra.forEach(id => items.push([id, setsTo(P.set || [], cible(id, items.length, c.p))]));
+    if (P.min && !P.set && !P.ex.some(x => x.sets)) tenir(items, P.min);
     if (!items.length) return {t: [T("Je n'ai pas trouvé d'exercice qui correspond à tous ces critères. Essaie avec un autre matériel ou un autre muscle.")]};
     st.draft = {id: ctx.uid(), nom: P.se.length ? [...P.se.map(x => T(x)), ...P.mu.map(m => T(TG[m][0]))].slice(0, 3).join(" + ") : title(tgs), items, own, tgs, n: cap, c: pack(c), seed: o.seed || 0, set: P.set};
     st.last = own.slice(0, 1);
@@ -478,7 +481,8 @@ window.COACH = function (ctx) {
       // Tout a été choisi par la personne : on propose un équivalent pour chaque exercice.
       if (d.items.every(i => d.own.includes(i[0]))) { const u = new Set(d.items.map(i => i[0])); d.items = d.items.map(i => { const l = (GRP[i[0]]?.ids || cands(i[0]).slice(0, 6)).filter(y => !u.has(y) && fits(y, c)), id = l[0]; if (!id) return i; u.add(id); return [id, i[1]]; }); d.own = d.items.map(i => i[0]); return shown(T("Voici une autre version de ta séance.")); }
       const ids = fill(d.items.filter(i => d.own.includes(i[0])), d.tgs, d.items.length, c, d.seed); d.items = d.items.map((i, k) => { if (d.own.includes(i[0])) return i; const id = ids.shift(); return id ? [id, setsTo(d.set || [], cible(id, k, c.p))] : null; }).filter(Boolean); return shown(T("Voici une autre version de ta séance.")); }
-    const size = P.min ? countOf(P.min, c.p) : P.n ? P.n : P.is("only") && d.own.length ? d.own.length : P.is("short") ? Math.max(1, d.items.length - 1) : P.is("long") || P.is("add") ? Math.max(d.items.length + 1, d.items.length < 4 ? countOf(0, c.p) : 0) : 0;
+    const seuls = !P.min && P.is("only") && d.own.length; // « seulement 20 minutes » parle du temps, pas des exercices
+    const size = P.min ? countOf(P.min, c.p) : P.n ? P.n : seuls ? d.own.length : P.is("short") ? Math.max(1, d.items.length - 1) : P.is("long") || P.is("add") ? Math.max(d.items.length + 1, d.items.length < 4 ? countOf(0, c.p) : 0) : 0;
     const eqc = P.eq.length || P.no.eq.length || P.no.ex.length || P.no.mu.length || P.zones?.length;
     if (!size && !eqc) return null;
     if (eqc) {
@@ -486,11 +490,12 @@ window.COACH = function (ctx) {
       d.items = d.items.map((i, k) => { if (fits(i[0], c)) return i; const id = cands(i[0]).find(y => fits(y, c) && !used.has(y)); if (!id) return null; used.add(id); return [id, cible(id, k, c.p)]; }).filter(Boolean); d.c = pack(c);
     }
     if (size) {
-      if (P.is("only")) d.items = d.items.filter(i => d.own.includes(i[0]));
+      if (seuls) d.items = d.items.filter(i => d.own.includes(i[0]));
       // On retire d'abord ce que le coach a ajouté, dans le muscle le plus représenté, en partant de la fin.
       while (d.items.length > size) { const nb = i => d.items.filter(j => tgOf(j[0]) === tgOf(i[0])).length, l = d.items.filter(i => !d.own.includes(i[0])), x = l.reduce((a, i) => !a || nb(i) >= nb(a) ? i : a, null) || d.items.at(-1); d.items = d.items.filter(i => i !== x); }
-      if (d.items.length < size && !P.is("only")) fill(d.items, d.tgs, size, c, d.seed || 0).forEach(id => d.items.push([id, setsTo(d.set || [], cible(id, d.items.length, c.p))]));
+      if (d.items.length < size && !seuls) fill(d.items, d.tgs, size, c, d.seed || 0).forEach(id => d.items.push([id, setsTo(d.set || [], cible(id, d.items.length, c.p))]));
     }
+    if (P.min && !P.set) tenir(d.items, P.min);
     d.own = d.own.filter(id => d.items.some(i => i[0] === id));
     return shown(P.zones?.length ? F("J'ai adapté la séance pour ménager cette zone : {0}.", P.zones.map(z => T(ctx.ZONES[z])).join(", ")) : F("Voici ta séance : {0} exercices, environ {1} min.", d.items.length, minutes(d.items)));
   }

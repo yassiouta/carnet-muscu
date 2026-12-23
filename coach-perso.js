@@ -228,7 +228,7 @@ window.COACH_PERSO = ctx => {
       for (; i < ok.length; i++) essai([...l, ok[i]], i + 1);
     }; essai([], 0); return best?.l || ok;
   }
-  const semaine = (sp, js) => ctx.planOf(sp, js).map((n, i) => n === "Repos" ? "" : F("{0} : {1}", jourNom(i), T(n))).filter(Boolean);
+  const semaine = (sp, js) => ctx.semaineAVenir(sp, js).filter(x => x.nom !== "Repos").map(x => F("{0} : {1}", jourNom(x.wd), T(x.nom)));
   function planning(P, x, oui, non) {
     const sp = SPLITS.find(s => s.id === S.prefs.split), cur = S.prefs.joursSem?.length ? S.prefs.joursSem : ctx.DEFJ[Math.min(6, +prof().jours || 0)] || []; let js = oui, note = "";
     if (!oui.length && !non.length) {
