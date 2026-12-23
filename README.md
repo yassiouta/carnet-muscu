@@ -6,6 +6,8 @@ Photos et exercices : [free-exercise-db](https://github.com/yuhonas/free-exercis
 
 Filtrer par muscle : toujours passer par `viseMuscle(exercice, muscle)` (`content.js`). « Haut du dos » (`upper back`) est un groupe de l'app, pas un muscle de la base : trapèzes, rhomboïdes, rowings coudes ouverts et arrière d'épaule. Les photos d'un exercice ajouté vont dans `img/ajouts.json` (`"img": "ajouts"`), car les autres packs restent en cache sur les téléphones.
 
+Ordre des deux photos : toujours départ puis arrivée. Les paires rangées à l'envers dans la base sont listées dans `photos-data.js`, et l'app les retourne au chargement ; ne pas modifier les packs `img/*.json`, gardés en cache sur les téléphones.
+
 Photo agrandie (`openZoom` dans `app.js`) : toute photo affichée avec `ph()` s'agrandit au toucher, sauf dans une carte `.mcard` ou `[data-be]`. L'action de la carte (choisir, ouvrir la fiche) reste proposée sous la photo.
 
 Produits de marque et codes-barres : [Open Food Facts](https://world.openfoodfacts.org/) (licence ODbL). C'est la seule partie de la nutrition qui demande internet : chaque produit est lu à la demande et gardé sur le téléphone. Ne pas recopier ces données dans nutrition-aliments.js, sinon la licence s'étend à toute la base. Lecture des codes-barres : voir lib/LICENCES.txt.
