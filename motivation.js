@@ -334,5 +334,5 @@ document.addEventListener("submit", ev => {
     if (nDays(a, b) > 366) return toast(T("Une pause dure un an au maximum")); M().pauses.push({id: uid(), a, b}); closeSheet(); save(); toast(T("Pause enregistrée"));
   }
 });
-return {view, after, home, fin, rappelsHtml, paused, active, goalAt, goalNow, serie, defis, badges};
+return {view, after, home, fin, rappelsHtml, paused, active, goalAt, goalNow, serie, defis, badges, oNom};
 };

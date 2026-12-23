@@ -361,6 +361,17 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 .paok{border:2px solid var(--acc2);border-radius:14px;padding:10px 14px;margin-bottom:12px}
 .paimg{display:grid;place-items:center;aspect-ratio:4/5;max-height:46vh;margin:12px auto;clear:both}.paimg img{display:block;max-width:100%;max-height:46vh;border-radius:14px;border:1px solid var(--line)}
 .paduo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+/* Your Progress Journey */
+.joN{color:var(--acc2);font-weight:700;margin:0 0 6px}.joG{background:var(--soft);color:var(--acc2);white-space:nowrap}
+.joL{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px}.joL b{white-space:nowrap}
+.joB{height:10px;border-radius:99px;background:var(--card2);margin-top:5px;overflow:hidden}.joB i{display:block;height:100%;border-radius:99px;background:var(--mute)}.joB.on i{background:var(--acc2)}
+.joC .parec b{flex:none}.band .joS .big{font-size:22px;white-space:nowrap}
+.joP{margin:0 0 14px}.joP p{overflow-wrap:anywhere;margin:6px 0 12px}
+.joM{border-top:1px solid var(--line)}.joM summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;cursor:pointer;list-style:none}.joM summary::-webkit-details-marker{display:none}.joM summary>b{font-size:17px}
+.joT{list-style:none;margin:0 0 14px;padding:0;padding-inline-start:26px;position:relative}.joT:before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.joT li{position:relative;padding:0 0 18px}.joT li:last-child{padding-bottom:4px}.joT li:before{content:"";position:absolute;inset-inline-start:-25px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc2)}.joT li.deb:before{background:var(--acc2)}
+.joT li>*{display:block}.joT li>b+b,.joT li>.small+b{margin-top:6px}
+
 /* écran d'ouverture : --u = 1 % de la largeur de la photo une fois affichée, pour garder les proportions de l'image d'origine */
 #ouverture{display:none;position:fixed;inset:0;z-index:100;background:#050505;color:#fff;color-scheme:dark;overflow:hidden;direction:ltr;transition:opacity .35s}
 [data-ouv] #ouverture{display:block}[data-ouv]{overflow:hidden}#ouverture.fin{opacity:0;pointer-events:none}
@@ -434,6 +445,8 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 <script src="partage.js"></script>
 <script src="motivation-i18n.js"></script>
 <script src="motivation.js"></script>
+<script src="parcours-i18n.js"></script>
+<script src="parcours.js"></script>
 <script src="langues/langues.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!r) { r = true; location.reload(); } }); }</script>

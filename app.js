@@ -282,7 +282,7 @@ const setsTxt = sets => sets.map(x => (x.t === "w" ? T("éch.") + " " : x.t === 
 
 // ---------- Rendu ----------
 // Écrans sans onglet : celui sous lequel ils sont rangés.
-const PARENT = {splits: "seance", muscles: "plus", nutrition: "plus", complements: "plus", recup: "plus", motivation: "plus", profil: "plus"};
+const PARENT = {splits: "seance", muscles: "plus", nutrition: "plus", complements: "plus", recup: "plus", motivation: "plus", profil: "plus", parcours: "progres"};
 const views = {accueil: vAccueil, plus: vPlus, seance: vSeance, exercices: vExercices, muscles: vMuscles, splits: vSplits, depart: vDepart, parametres: vParametres, coach: vCoach};
 function current() { const h = location.hash.slice(1); return views[h] ? h : "accueil"; }
 function render() {
@@ -362,14 +362,14 @@ const ligne = (attrs, titre, sous) => { const b = attrs.startsWith("href") ? "a"
 const objSous = () => { const p = prof(), o = OBJ[p.objectif], cur = S.poids.at(-1)?.kg; return o ? esc(T(o.nom)) + (p.poidsCible ? " · " + (cur ? W(cur) + " / " : "") + W(p.poidsCible) : "") : T("Prise de muscle, perte de poids ou force"); };
 function suivi() {
   const mo = MO.home();
-  return (mo ? ligne('href="#motivation"', "Motivation", mo) : "") + ligne(prof().objectif ? "data-objv" : "data-obj", "Mon objectif", objSous())
+  return ligne('href="#parcours"', JO.NOM, JO.home()) + (mo ? ligne('href="#motivation"', "Motivation", mo) : "") + ligne(prof().objectif ? "data-objv" : "data-obj", "Mon objectif", objSous())
     + ligne('href="#nutrition"', "Nutrition", NUT.home()) + ligne('href="#recup"', "Récupération", BE.home());
 }
 
 // ---- Plus : tout ce qui n'a pas d'onglet ----
 function vPlus() {
   return `<section class="band"><div class="wrap"><h1>${T("Plus")}</h1></div></section>
-  <section class="wrap sec narrow"><h2>${T("Mon suivi")}</h2><div class="card ligs">${ligne('href="#nutrition"', "Nutrition", T("Journal alimentaire, plats de la semaine et liste de courses."))}${ligne('href="#recup"', "Récupération", T("Sommeil, eau, repos, fatigue, douleurs et mobilité"))}${ligne('href="#motivation"', "Motivation", T("Série, objectifs, défis, badges et rappels"))}${ligne('href="#profil"', "Mon profil sportif", T("Partage et confidentialité"))}</div>
+  <section class="wrap sec narrow"><h2>${T("Mon suivi")}</h2><div class="card ligs">${ligne('href="#parcours"', JO.NOM, JO.home())}${ligne('href="#nutrition"', "Nutrition", T("Journal alimentaire, plats de la semaine et liste de courses."))}${ligne('href="#recup"', "Récupération", T("Sommeil, eau, repos, fatigue, douleurs et mobilité"))}${ligne('href="#motivation"', "Motivation", T("Série, objectifs, défis, badges et rappels"))}${ligne('href="#profil"', "Mon profil sportif", T("Partage et confidentialité"))}</div>
    <h2 style="margin-top:26px">${T("Apprendre")}</h2><div class="card ligs">${ligne('href="#splits"', "Les splits", T("Répartir les muscles sur la semaine"))}${ligne('href="#muscles"', "Guide des muscles", T("Comment travailler chaque muscle"))}${ligne("data-bases", "Les bases pour progresser", F("{0} conseils", CONSEILS.length))}${ligne("data-guide", "Guide de l'application", T("Comment bien utiliser l'app, étape par étape"))}</div>
    <h2 style="margin-top:26px">${T("Application")}</h2><div class="card ligs">${ligne('href="#coach"', "Coach", T("Il prépare ta séance et répond à tes questions"))}${ligne('href="#parametres"', "Paramètres", T("Langue, unités, rappels et sauvegarde"))}</div></section>`;
 }
@@ -914,7 +914,7 @@ function finishWorkout(auto) {
     const defNom = saveDefault(a), free = !a.dl && !defNom && !(a.src || srcOf(a.nom, a.split));
     S.active = null; saveActive(); clearInterval(restT); clearInterval(chronoT); $("#timer").innerHTML = "";
     if (auto) { toast(F("Séance « {0} » oubliée : enregistrée automatiquement", T(s.nom))); render(); return true; }
-    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${fmtDur(s.fin - s.debut)}</div><div><b>${T("Volume")}</b>${W(volOf(s))}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.filter(y => y.t !== "w").length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}${MO.fin(s)}${defNom ? `<p class="small">${F("« {0} » est enregistrée comme ta séance par défaut : la prochaine fois, tu repars de cette version.", esc(defNom))}</p>` : ""}${free ? `<button class="btn ghost wide" data-savedef="${esc(s.id)}" style="margin-bottom:10px">${T("Enregistrer comme séance par défaut")}</button>` : ""}${BE.finSeance(s)}${PA.btn("seance", s.id, "btn ghost wide", "Partager ma séance")}<div style="height:10px"></div><button class="btn wide" data-close>${T("Fermer")}</button>`);
+    openSheet(`<h2 class="ttl">${T("Séance terminée !")}</h2><div class="kpis"><div><b>${T("Durée")}</b>${fmtDur(s.fin - s.debut)}</div><div><b>${T("Volume")}</b>${W(volOf(s))}</div><div><b>${T("Séries")}</b>${done.reduce((x, e) => x + e.sets.filter(y => y.t !== "w").length, 0)}</div></div>${prs.length ? `<p class="pr">${T("Nouveaux records :")} ${prs.map(esc).join(", ")}</p>` : `<p class="mute">${T("Bien joué, continue comme ça.")}</p>`}${JO.fin(s)}${MO.fin(s)}${defNom ? `<p class="small">${F("« {0} » est enregistrée comme ta séance par défaut : la prochaine fois, tu repars de cette version.", esc(defNom))}</p>` : ""}${free ? `<button class="btn ghost wide" data-savedef="${esc(s.id)}" style="margin-bottom:10px">${T("Enregistrer comme séance par défaut")}</button>` : ""}${BE.finSeance(s)}${PA.btn("seance", s.id, "btn ghost wide", "Partager ma séance")}<div style="height:10px"></div><button class="btn wide" data-close>${T("Fermer")}</button>`);
     location.hash = "#progres"; return true;
 }
 
@@ -1224,7 +1224,7 @@ function confirmBox(msg, ok, okLabel = "Confirmer") {
 
 const keepScroll = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 // ---------- Progrès (progres.js) ----------
-const PG = window.PROGRES({$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra: () => EN.volHtml(), share: () => PA.btn("progres", ""), objSem: () => MO.goalNow(), goalAt: w => MO.goalAt(w), joursActifs: (a, b) => MO.active(a, b)});
+const PG = window.PROGRES({$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra: () => EN.volHtml(), parcours: () => `<div class="card ligs" style="margin-top:14px">${ligne('href="#parcours"', JO.NOM, JO.home())}</div>`, share: () => PA.btn("progres", ""), objSem: () => MO.goalNow(), goalAt: w => MO.goalAt(w), joursActifs: (a, b) => MO.active(a, b)});
 views.progres = PG.view; after.progres = PG.after;
 
 // ---------- Événements ----------
@@ -1430,6 +1430,10 @@ views.profil = PA.view;
 // ---------- Motivation (motivation.js) ----------
 const MO = window.MOTIVATION({$, S, T, F, W, TN, UN, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, fromU, roundU, prof, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, histOf, volOf, recOf, e1rm, isPdc, weekStart, wdOf, planOf, SPLITS, BY, JOURS, MOIS, icsFile, regul: PG.regul, calHtml, dlOn: EN.dlOn, reposVoulu: BE.reposVoulu});
 views.motivation = MO.view; after.motivation = MO.after;
+
+// ---------- Your Progress Journey (parcours.js) ----------
+const JO = window.PARCOURS({$, S, T, F, W, TN, UL, UN, KG, LANG, LOC, esc, today, parseDay, fmtNum, toU, saveLocal, render, openSheet, closeSheet, toast, name, volOf, MOIS, badges: () => MO.badges(), objNom: MO.oNom, photos: PG.photos, share: () => PA.btn("progres", "tout")});
+views.parcours = JO.view;
 
 // ---------- Ouverture ----------
 // L'écran est dans index.html pour s'afficher tout de suite. Ses textes anglais viennent de l'image de Yassir et ne se traduisent pas.

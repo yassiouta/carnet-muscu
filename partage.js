@@ -284,7 +284,7 @@ const recevoir = () => openSheet(`<h2 class="ttl">${T("Recevoir un programme")}<
 // ---------- Événements ----------
 const ACT = {
   seance: v => { const s = S.seances.find(x => x.id === v); if (s) openShare("seance", {s}); },
-  profil: () => openShare("profil"), progres: () => openShare("progres"), avap,
+  profil: () => openShare("profil"), progres: v => openShare("progres", v ? {per: v} : {}), avap,
   autoriser: () => { setPriv("photos", true); if (current() === "profil") keepY(render); avap(); },
   per: v => { SH.per = v; $("#sheetIn").querySelectorAll("[data-pa=per]").forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); draw(); },
   envoyer, recevoir, garder, copier,
