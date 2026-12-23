@@ -5,6 +5,9 @@
 
 Cinq exercices du haut du dos (`img/ajouts.json`) utilisent des illustrations de [RepDB](https://repdb.co), offre gratuite : usage commercial permis dans une app, avec un lien visible (« Exercise data by RepDB (repdb.co) », en bas des Paramètres et dans le README). Interdit : republier ces images comme base de données, ou s'en servir pour générer d'autres images par IA. Leurs noms et instructions sont écrits par nous.
 
+## Photo d'ouverture et logo
+`marque/` : image fournie par Yassir, textes retirés de la photo et logo redessiné en vectoriel. Vérifier l'origine et les droits de cette image, et la disponibilité du nom, avant toute vente.
+
 ## Schéma du corps
 Tracés adaptés de [react-body-highlighter](https://github.com/giavinh79/react-body-highlighter) :
 
