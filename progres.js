@@ -2,7 +2,7 @@
 // app.js fournit l'état et les outils (ctx). Les boutons de ce fichier portent data-pg="action" (et data-v), les champs data-pgi.
 // Tout est en kg et en cm dans les données. Les photos sont dans IndexedDB : localStorage est trop petit pour elles.
 window.PROGRES = ctx => {
-const {$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra, share, objSem, goalAt, joursActifs} = ctx;
+const {$, S, T, F, W, TN, UL, UN, UT, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, toU, prof, put, del, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, setsTxt, histOf, volOf, recOf, weekStart, seanceCard, exportData, MOIS, STANDALONE, extra, parcours, share, objSem, goalAt, joursActifs} = ctx;
 const num = v => parseFloat(String(v ?? "").replace(",", ".")) || 0;
 const keepY = fn => { const y = scrollY; fn(); scrollTo(0, y); };
 const ms = d => parseDay(d).getTime();
@@ -68,7 +68,7 @@ async function tx(mode, fn) {
 const sortPh = l => l.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 async function loadPhotos() {
   try { PH = sortPh(await tx("readonly", s => s.getAll())); phErr = false; } catch (e) { console.error(e); phErr = true; }
-  if (PH.length && current() === "progres" && G.tab === "corps" && $("#sheet").hidden) keepY(render);
+  if (PH.length && (current() === "parcours" || current() === "progres" && G.tab === "corps") && $("#sheet").hidden) keepY(render);
 }
 // Réduite à 1000 px et réencodée : environ 150 Ko, et sans les infos de lieu du fichier d'origine.
 async function shrink(file) {
@@ -320,7 +320,7 @@ const TABS = {resume: ["Résumé", resume], corps: ["Corps", corps], perf: ["Per
 function view() {
   const t = TABS[G.tab] ? G.tab : "resume";
   return `<section class="band pgband"><div class="wrap"><div class="row" style="justify-content:space-between"><h1>${T("Mes progrès")}</h1>${share?.() || ""}</div><div class="chips pgtabs">${Object.entries(TABS).map(([k, [n]]) => `<button class="${k === t ? "on" : ""}" data-pg="tab" data-v="${k}" aria-pressed="${k === t}">${T(n)}</button>`).join("")}</div>
-    ${t === "histo" ? "" : perHtml()}${t === "resume" ? boardHtml() : ""}</div></section>${TABS[t][1]()}
+    ${t === "histo" ? "" : perHtml()}${t === "resume" ? boardHtml() + parcours() : ""}</div></section>${TABS[t][1]()}
    ${STANDALONE ? `<section class="wrap sec"><p class="note">${T("Sauvegarde et restauration de tes données :")} <a href="#parametres">${T("Paramètres")}</a></p></section>` : ""}`;
 }
 
@@ -352,5 +352,5 @@ document.addEventListener("submit", ev => {
   if (ev.target.id === "phF") { ev.preventDefault(); savePhoto(); }
 });
 loadPhotos();
-return {view, after, regul, regulJ: j => regul([addD(today(), 1 - j), today()]), askExport, importPhotos, wipe, nPhotos: () => PH.length};
+return {view, after, regul, regulJ: j => regul([addD(today(), 1 - j), today()]), askExport, importPhotos, wipe, nPhotos: () => PH.length, photos: () => PH};
 };
