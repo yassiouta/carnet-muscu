@@ -76,10 +76,12 @@ function canvas() {
   const c = document.createElement("canvas"); c.width = CW; c.height = CH; const g = c.getContext("2d");
   g.direction = AR ? "rtl" : "ltr"; g.fillStyle = "#101112"; g.fillRect(0, 0, CW, CH); g.fillStyle = teinte("--acc"); g.fillRect(0, 0, CW, 14);
   // Logo (mêmes tracés que marque/logo.svg) et nom de l'app, en bas.
-  g.save(); g.translate(AR ? CW - M - 62 : M, CH - 95); g.scale(.064, .064); g.translate(-30, -35);
-  g.fillStyle = "#ffffff"; g.fill(new Path2D("M150 250 285 345 200 735 40 800z"));
-  const d = g.createLinearGradient(230, 110, 530, 470); d.addColorStop(.12, "#ffffff"); d.addColorStop(.8, "#a6dc45"); g.fillStyle = d; g.fill(new Path2D("M275 40Q450 190 560 400L505 545Q370 330 175 180z"));
-  g.fillStyle = "#b0e24f"; g.fill(new Path2D("M530 612 760 40H905L640 692z")); g.fillStyle = "#8fc43a"; g.fill(new Path2D("M930 95 985 800 850 735 815 372z")); g.restore(); g.fillStyle = "#ffffff";
+  g.save(); g.translate(AR ? CW - M - 66 : M, CH - 88); g.scale(.087, .087); g.translate(-247, -389);
+  const deg = (x1, y1, x2, y2, ...s) => { const d = g.createLinearGradient(x1, y1, x2, y2); s.forEach(([o, c]) => d.addColorStop(o, c)); return d; };
+  for (const [f, d] of [[deg(330, 456, 290, 849, [0, "#f4f4f4"], [1, "#a9a9a9"]), "M319 456 424 569 415 566 379 752 247 849z"], ["#acf735", "M415 562 431 571 701 848 676 846z"],
+    [deg(500, 380, 680, 850, [0, "#fafafa"], [.55, "#a6a6a6"], [.72, "#94d42c"], [1, "#b2fa3a"]), "M331 389 450 389 899 848 752 848z"],
+    [deg(985, 389, 925, 846, [0, "#c6ff66"], [.3, "#b0f838"], [1, "#6b9a18"]), "M932 389 1005 389 955 846 863 741 887 541 739 664 681 606z"]]) { g.fillStyle = f; g.fill(new Path2D(d)); }
+  g.restore(); g.fillStyle = "#ffffff";
   g.font = FT(40); txt(g, "Musclario", 82, CH - 54, {start: true});
   return [c, g];
 }
