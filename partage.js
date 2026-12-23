@@ -36,7 +36,7 @@ function view() {
   const p = sp(), pr = prof(), ids = top3().slice(0, 3), last = S.seances[0], split = SPLITS.find(x => x.id === S.prefs.split);
   const act = (a, v, t, d) => `<button class="card pago" data-pa="${a}" data-v="${esc(v)}"><span><b>${T(t)}</b><br><span class="mute small">${d}</span></span><span aria-hidden="true" class="chev">›</span></button>`;
   return `<section class="band"><div class="wrap"><div class="row" style="flex-wrap:nowrap;gap:16px"><span class="paav" aria-hidden="true">${esc(initiale())}</span><div><h1 style="overflow-wrap:anywhere">${esc(p.pseudo || T("Mon profil sportif"))}</h1>${p.bio ? `<p class="mute">${esc(p.bio)}</p>` : ""}</div></div>
-    <div class="stats" style="margin-top:18px"><div class="stat"><div class="big">${S.seances.length}</div><div class="mute small">${T("séances au total")}</div></div>
+    <div class="stats" style="margin-top:18px"><div class="stat"><div class="big">${S.seances.length}</div><div class="mute small">${F("séances au total", S.seances.length)}</div></div>
     <div class="stat"><div class="big">${TN(S.seances.reduce((a, s) => a + volOf(s), 0))}</div><div class="mute small">${T("soulevées au total")}</div></div>
     ${p.depuis ? `<div class="stat"><div class="big">${esc(p.depuis)}</div><div class="mute small">${T("début de la muscu")}</div></div>` : ""}</div>
     ${ids.length ? `<h3 style="margin-top:20px">${T("Mes meilleures séries")}</h3>${ids.map(id => `<div class="parec"><span>${esc(name(id))}</span><b><bdi>${esc(setT(recordOf(id)))}</bdi></b></div>`).join("")}` : ""}</div></section>
@@ -127,7 +127,7 @@ const DRAW = {
     g.font = FT(96); g.fillStyle = teinte("--onacc"); g.textAlign = "center"; g.fillText(o.pseudo ? initiale() : "★", ax, 213);
     titre(g, o.pseudo && p.pseudo ? p.pseudo : T("Mon profil sportif"), 370); if (p.bio) sous(g, iso(p.bio), 430);
     const inf = [o.objectif && OBJ[prof().objectif] ? T("Objectif :") + " " + T(OBJ[prof().objectif].nom) : "", prof().niveau ? T(prof().niveau) : ""].filter(Boolean).join(" · "); if (inf) sous(g, inf, p.bio ? 485 : 430);
-    stats(g, [[String(S.seances.length), T("séances au total")], ...(o.charges ? [[TN(S.seances.reduce((a, s) => a + volOf(s), 0)), T("soulevées au total")]] : []), ...(p.depuis ? [[String(p.depuis), T("début de la muscu")]] : [])], 530);
+    stats(g, [[String(S.seances.length), F("séances au total", S.seances.length)], ...(o.charges ? [[TN(S.seances.reduce((a, s) => a + volOf(s), 0)), T("soulevées au total")]] : []), ...(p.depuis ? [[String(p.depuis), T("début de la muscu")]] : [])], 530);
     if (ids.length) { g.font = FT(52); txt(g, T("Mes meilleures séries"), M, 790, {color: "#ffffff"}); rows(g, ids.map(id => [name(id), setT(recordOf(id))]), 865, 80); }
   },
   progres(g, o) {

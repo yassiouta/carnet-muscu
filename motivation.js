@@ -3,7 +3,7 @@
 // Série, défis et badges sont recalculés depuis l'historique. S.prefs.mot garde seulement ce qui ne s'en déduit pas :
 // goals (objectif selon la date), pauses, objs (objectifs perso), hebdo, vus (badges déjà montrés), cache (carte masquée sur l'accueil).
 window.MOTIVATION = ctx => {
-const {$, S, T, F, W, TN, UN, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, fromU, roundU, prof, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, histOf, volOf, recOf, e1rm, isPdc, weekStart, wdOf, planOf, SPLITS, BY, JOURS, MOIS, regul, calHtml, dlOn, icsFile, reposVoulu} = ctx;
+const {$, S, T, F, W, TN, UN, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, fromU, roundU, prof, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, histOf, volOf, recOf, e1rm, isPdc, weekStart, wdOf, nomsDe, semaineAVenir, SPLITS, BY, JOURS, MOIS, regul, calHtml, dlOn, icsFile, reposVoulu} = ctx;
 const addD = (d, n) => { const x = parseDay(d); x.setDate(x.getDate() + n); return today(x); };
 const nDays = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 864e5) + 1;
 const wk = d => today(weekStart(parseDay(d)));
@@ -229,7 +229,8 @@ function rappelsHtml() {
    <p class="note">${T("Sur iPhone : choisis Calendrier s'il est proposé, sinon « Enregistrer dans Fichiers », puis ouvre le fichier et ajoute les événements. Si tu changes tes horaires, supprime d'abord les anciens événements dans Calendrier.")}</p>`;
 }
 function ics() {
-  const js = S.prefs.joursSem || [], sp = SPLITS.find(x => x.id === S.prefs.split), plan = sp ? planOf(sp) : null, BYD = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+  const js = S.prefs.joursSem || [], sp = SPLITS.find(x => x.id === S.prefs.split), plan = sp && js.length % nomsDe(sp).length === 0 ? Object.fromEntries(semaineAVenir(sp).map(x => [x.wd, x.nom])) : null, // sinon la séance change chaque semaine : titre sans son nom
+    BYD = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
   icsFile(js.map(wd => {
     const [hh, mm] = heure(wd).split(":").map(Number), d = new Date(); d.setHours(hh, mm, 0, 0); d.setDate(d.getDate() + (wd - wdOf(d) + 7) % 7);
     return {uid: wd, d, min: prof().duree || 75, titre: T("Muscu") + (plan ? " : " + T(plan[wd]) : ""), msg: (S.prefs.rapTxt || "").trim(), rrule: "FREQ=WEEKLY;BYDAY=" + BYD[wd], avant: avant()};
