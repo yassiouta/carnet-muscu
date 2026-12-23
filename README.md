@@ -20,7 +20,7 @@ Profil sportif, partage et confidentialité dans `partage.js` : aucun serveur, u
 
 Nom : Noltra. Il est écrit dans `index.html` (titre, `apple-mobile-web-app-title`, `#ouverture`), `manifest.webmanifest`, `app.js` et `partage.js`. L'adresse et les clés `cm:` du stockage ne changent pas, sinon les données des téléphones seraient perdues.
 
-Logo : `marque/logo.svg` (N) et `marque/nom.svg` (nom). Les mêmes tracés sont dans la barre du haut d'`index.html`, où le vert suit la couleur choisie, et dans `partage.js`. Les icônes `icon-*.png` et `apple-touch-icon.png` en sont des rendus.
+Logo : `marque/logo.svg` (N) et `marque/nom.svg` (nom). Les mêmes tracés sont dans la barre du haut d'`index.html`, et dans `partage.js`. Le vert est la couleur de la marque : logo, icône et écran d'ouverture restent verts quelle que soit la couleur choisie dans Paramètres. Les icônes `icon-*.png` et `apple-touch-icon.png` en sont des rendus.
 
 Écran d'ouverture (`#ouverture`) : complet une fois, avec « Get started » (questionnaire) et « Passer ». Aux lancements suivants, la même photo s'affiche environ une seconde. Pas affiché pendant une séance ni avec un lien de programme. Un questionnaire passé garde ses réponses et se reprend depuis l'accueil.
 

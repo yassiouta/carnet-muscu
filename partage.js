@@ -78,8 +78,8 @@ function canvas() {
   // Logo (mêmes tracés que marque/logo.svg) et nom de l'app, en bas.
   g.save(); g.translate(AR ? CW - M - 62 : M, CH - 95); g.scale(.06, .06); g.translate(-100, -95);
   g.fillStyle = "#ffffff"; g.fill(new Path2D("M229 317 372 421 272 857 105 928z"));
-  const d = g.createLinearGradient(330, 170, 800, 620); d.addColorStop(.12, "#ffffff"); d.addColorStop(.8, teinte("--accn")); g.fillStyle = d; g.fill(new Path2D("M376 100Q780 365 1085 753L1004 821Q640 480 267 239z"));
-  g.fillStyle = teinte("--accn"); g.fill(new Path2D("M984 104H1130L1092 642 951 503zM490 533 943 876 899 914Q590 672 490 533z")); g.restore(); g.fillStyle = "#ffffff";
+  const d = g.createLinearGradient(330, 170, 800, 620); d.addColorStop(.12, "#ffffff"); d.addColorStop(.8, "#a6dc45"); g.fillStyle = d; g.fill(new Path2D("M376 100Q780 365 1085 753L1004 821Q640 480 267 239z"));
+  g.fillStyle = "#b0e24f"; g.fill(new Path2D("M984 104H1130L1092 642 951 503zM490 533 943 876 899 914Q590 672 490 533z")); g.restore(); g.fillStyle = "#ffffff";
   g.font = FT(40); txt(g, "Noltra", 82, CH - 54, {start: true});
   return [c, g];
 }
