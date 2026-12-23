@@ -68,13 +68,15 @@ const btn = (a, v, cls = "btn sm ghost", t = "Partager") => `<button class="${cl
 
 // ---------- Images (1080 × 1350) ----------
 const CW = 1080, CH = 1350, M = 72, AR = LANG === "ar";
-const FT = (px, w = 700, cond = true) => `${w} ${px}px ${cond ? '"Barlow Condensed", ' : ""}${AR ? "Cairo, " : ""}Inter, Cairo, sans-serif`;
+// Couleur choisie dans Paramètres.
+const teinte = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const FT = (px, w = 700, cond = true) => `${w} ${px}px ${cond ? 'Lexend, ' : ""}${AR ? "Cairo, " : ""}Lexend, Cairo, sans-serif`;
 const fontsReady = () => Promise.all([FT(80), FT(30, 600, false), FT(30, 400, false)].map(f => document.fonts.load(f, AR ? "Aمرحبا" : "Aé"))).catch(() => {});
 function canvas() {
   const c = document.createElement("canvas"); c.width = CW; c.height = CH; const g = c.getContext("2d");
-  g.direction = AR ? "rtl" : "ltr"; g.fillStyle = "#15171c"; g.fillRect(0, 0, CW, CH); g.fillStyle = "#ff4b2b"; g.fillRect(0, 0, CW, 14);
+  g.direction = AR ? "rtl" : "ltr"; g.fillStyle = "#101112"; g.fillRect(0, 0, CW, CH); g.fillStyle = teinte("--acc"); g.fillRect(0, 0, CW, 14);
   // Haltère du logo et nom de l'app, en bas.
-  const x = AR ? CW - M - 60 : M, y = CH - 78; g.fillRect(x, y, 60, 18); g.fillStyle = "#f4f2ec"; g.fillRect(x - 2, y - 14, 12, 46); g.fillRect(x + 50, y - 14, 12, 46);
+  const x = AR ? CW - M - 60 : M, y = CH - 78; g.fillRect(x, y, 60, 18); g.fillStyle = "#ffffff"; g.fillRect(x - 2, y - 14, 12, 46); g.fillRect(x + 50, y - 14, 12, 46);
   g.font = FT(40); txt(g, "Carnet de muscu", 82, CH - 54, {start: true});
   return [c, g];
 }
@@ -86,22 +88,22 @@ function txt(g, s, x, y, {end, max, color, start} = {}) {
   g.fillText(s, AR ? CW - px : px, y); return g.measureText(s).width;
 }
 // Titre qui rétrécit puis se coupe.
-function titre(g, s, y, px = AR ? 84 : 104) { if (AR) y -= 14; s = iso(s); while (px > 60) { g.font = FT(px); if (g.measureText(s).width <= CW - 2 * M) break; px -= 6; } g.font = FT(px); txt(g, s, M, y, {max: CW - 2 * M, color: "#f4f2ec"}); }
+function titre(g, s, y, px = AR ? 84 : 104) { if (AR) y -= 14; s = iso(s); while (px > 60) { g.font = FT(px); if (g.measureText(s).width <= CW - 2 * M) break; px -= 6; } g.font = FT(px); txt(g, s, M, y, {max: CW - 2 * M, color: "#ffffff"}); }
 function stats(g, l, y) {
   const w = (CW - 2 * M - 24 * (l.length - 1)) / l.length;
-  l.forEach(([v, n], i) => { const x = M + i * (w + 24); g.fillStyle = "#22252d"; g.beginPath(); const rx = AR ? CW - x - w : x; g.roundRect ? g.roundRect(rx, y, w, 170, 24) : g.rect(rx, y, w, 170); g.fill();
+  l.forEach(([v, n], i) => { const x = M + i * (w + 24); g.fillStyle = "#1f2223"; g.beginPath(); const rx = AR ? CW - x - w : x; g.roundRect ? g.roundRect(rx, y, w, 170, 24) : g.rect(rx, y, w, 170); g.fill();
     let px = 76; g.font = FT(px); while (px > 40 && g.measureText(v).width > w - 48) { px -= 4; g.font = FT(px); } txt(g, iso(v), x + 24, y + 86, {color: "#fff"});
-    g.font = FT(28, 400, false); txt(g, n, x + 24, y + 138, {color: "#aab0bc", max: w - 48}); });
+    g.font = FT(28, 400, false); txt(g, n, x + 24, y + 138, {color: "#adb2ae", max: w - 48}); });
 }
 function rows(g, l, y, h) {
   l.forEach(([a, b, c], i) => { const yy = y + i * h;
-    if (i) { g.fillStyle = "#2f333d"; g.fillRect(M, yy - h * .62, CW - 2 * M, 2); }
+    if (i) { g.fillStyle = "#2c2f30"; g.fillRect(M, yy - h * .62, CW - 2 * M, 2); }
     g.font = FT(38, 700, false); const wb = b ? txt(g, val(b), M, yy, {end: true, color: "#fff"}) : 0; let wc = 0;
-    if (c) { g.font = FT(30, 700, false); wc = txt(g, c, M + wb + 18, yy, {end: true, color: "#ff6a4d"}) + 18; }
-    g.font = FT(36, 600, false); txt(g, iso(a), M, yy, {max: CW - 2 * M - wb - wc - 28, color: "#e4e6ea"}); });
+    if (c) { g.font = FT(30, 700, false); wc = txt(g, c, M + wb + 18, yy, {end: true, color: teinte("--accn")}) + 18; }
+    g.font = FT(36, 600, false); txt(g, iso(a), M, yy, {max: CW - 2 * M - wb - wc - 28, color: "#e6e8e6"}); });
 }
-const sous = (g, s, y) => { g.font = FT(36, 400, false); txt(g, s, M, y, {color: "#aab0bc", max: CW - 2 * M}); };
-const signature = (g, o, y) => { if (o.pseudo && sp().pseudo) { g.font = FT(36, 700, false); txt(g, iso(sp().pseudo), M, y, {color: "#ff6a4d", max: CW - 2 * M}); } };
+const sous = (g, s, y) => { g.font = FT(36, 400, false); txt(g, s, M, y, {color: "#adb2ae", max: CW - 2 * M}); };
+const signature = (g, o, y) => { if (o.pseudo && sp().pseudo) { g.font = FT(36, 700, false); txt(g, iso(sp().pseudo), M, y, {color: teinte("--accn"), max: CW - 2 * M}); } };
 
 // Record : la meilleure série de la séance bat toutes les séances d'avant.
 function isRec(e, s) { const old = histOf(e.id).filter(h => h.date < s.date).flatMap(h => h.sets), l = okSets(e); if (!old.length || !l.length) return false; const a = best(l), b = best(old); return (+a.kg || 0) > (+b.kg || 0) || ((+a.kg || 0) === (+b.kg || 0) && +a.reps > +b.reps); }
@@ -116,12 +118,12 @@ const DRAW = {
   },
   profil(g, o) {
     const p = sp(), ids = o.charges ? top3().slice(0, 5) : [];
-    g.fillStyle = "#ff4b2b"; const ax = AR ? CW - M - 80 : M + 80; g.beginPath(); g.arc(ax, 180, 80, 0, 7); g.fill();
-    g.font = FT(96); g.fillStyle = "#fff"; g.textAlign = "center"; g.fillText(o.pseudo ? initiale() : "★", ax, 213);
+    g.fillStyle = teinte("--acc"); const ax = AR ? CW - M - 80 : M + 80; g.beginPath(); g.arc(ax, 180, 80, 0, 7); g.fill();
+    g.font = FT(96); g.fillStyle = teinte("--onacc"); g.textAlign = "center"; g.fillText(o.pseudo ? initiale() : "★", ax, 213);
     titre(g, o.pseudo && p.pseudo ? p.pseudo : T("Mon profil sportif"), 370); if (p.bio) sous(g, iso(p.bio), 430);
     const inf = [o.objectif && OBJ[prof().objectif] ? T("Objectif :") + " " + T(OBJ[prof().objectif].nom) : "", prof().niveau ? T(prof().niveau) : ""].filter(Boolean).join(" · "); if (inf) sous(g, inf, p.bio ? 485 : 430);
     stats(g, [[String(S.seances.length), T("séances au total")], ...(o.charges ? [[TN(S.seances.reduce((a, s) => a + volOf(s), 0)), T("soulevées au total")]] : []), ...(p.depuis ? [[String(p.depuis), T("début de la muscu")]] : [])], 530);
-    if (ids.length) { g.font = FT(52); txt(g, T("Mes meilleures séries"), M, 790, {color: "#f4f2ec"}); rows(g, ids.map(id => [name(id), setT(recordOf(id))]), 865, 80); }
+    if (ids.length) { g.font = FT(52); txt(g, T("Mes meilleures séries"), M, 790, {color: "#ffffff"}); rows(g, ids.map(id => [name(id), setT(recordOf(id))]), 865, 80); }
   },
   progres(g, o) {
     const [a, b] = periode(), inP = d => d >= a && d <= b, l = S.seances.filter(s => inP(s.date)), r = [], fl = AR ? " ← " : " → ";
@@ -143,10 +145,10 @@ const DRAW = {
       const x = AR ? CW - M - w - i * (w + 24) : M + i * (w + 24), k = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
       g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); g.restore();
       // Bande pleine, pas un flou : un flou peut parfois être inversé.
-      if (SH.cache) { g.fillStyle = "#22252d"; g.fillRect(x, y, w, h * SH.cache / 100); }
+      if (SH.cache) { g.fillStyle = "#1f2223"; g.fillRect(x, y, w, h * SH.cache / 100); }
       const kg = o.poids && S.poids.filter(q => Math.abs(parseDay(q.date) - parseDay(p.date)) <= 7 * 864e5).at(-1)?.kg;
-      const cx = M + i * (w + 24); g.font = FT(44); txt(g, T(i ? "Après" : "Avant"), cx, y + h + 60, {color: "#ff6a4d"});
-      g.font = FT(30, 400, false); txt(g, [o.date ? dLong(p.date) : "", kg ? W(kg) : ""].filter(Boolean).map(iso).join(" · "), cx, y + h + 106, {color: "#aab0bc", max: w});
+      const cx = M + i * (w + 24); g.font = FT(44); txt(g, T(i ? "Après" : "Avant"), cx, y + h + 60, {color: teinte("--accn")});
+      g.font = FT(30, 400, false); txt(g, [o.date ? dLong(p.date) : "", kg ? W(kg) : ""].filter(Boolean).map(iso).join(" · "), cx, y + h + 106, {color: "#adb2ae", max: w});
     }
   }
 };
@@ -165,7 +167,7 @@ function openShare(type, extra = {}) {
   const sel = (k, t) => `<label><b>${T(t)}</b><select class="f" data-pasel="${k}">${SH.ph.map(p => `<option value="${esc(p.id)}" ${p.id === SH[k] ? "selected" : ""}>${esc(dLong(p.date))} · ${esc(T("pose:" + p.pose).replace("pose:", ""))}</option>`).join("")}</select></label>`;
   openSheet(`<h2 class="ttl">${T(TITRES[type])}</h2><div class="paimg" id="paImg" aria-live="polite"><p class="mute">${T("Préparation de l'image…")}</p></div>
    ${type === "progres" ? `<div class="seg">${PER.map(([k, t]) => `<button class="chip ${k === SH.per ? "on" : ""}" data-pa="per" data-v="${k}" aria-pressed="${k === SH.per}">${T(t)}</button>`).join("")}</div>` : ""}
-   ${type === "avap" ? `<div class="paduo">${sel("a", "Avant")}${sel("b", "Après")}</div><label style="display:block;margin-top:12px"><b>${T("Cacher le haut des photos (visage)")}</b><input type="range" min="0" max="50" step="5" value="${SH.cache}" data-pasel="cache" style="width:100%;min-height:44px;accent-color:var(--acc)"></label>` : ""}
+   ${type === "avap" ? `<div class="paduo">${sel("a", "Avant")}${sel("b", "Après")}</div><label style="display:block;margin-top:12px"><b>${T("Cacher le haut des photos (visage)")}</b><input type="range" min="0" max="50" step="5" value="${SH.cache}" data-pasel="cache" style="width:100%;min-height:44px;accent-color:var(--acc2)"></label>` : ""}
    <div class="card" style="margin:12px 0"><b>${T("Montrer dans l'image")}</b>${ks.map(k => sw("data-paopt", k, SH.o[k], PRIV[k][1])).join("")}${sp().pseudo ? "" : `<p class="note">${T("Ajoute un pseudo dans ton profil pour signer tes images.")}</p>`}</div>
    ${type === "avap" ? `<label class="pasw paok"><span>${T("C'est moi sur ces photos, j'ai 18 ans ou plus et je veux les partager.")}</span><input type="checkbox" id="paOk"></label>` : ""}
    <div class="list"><button class="btn wide" data-pa="envoyer" id="paGo" disabled>${T(canFiles() ? "Partager l'image" : "Enregistrer l'image")}</button>

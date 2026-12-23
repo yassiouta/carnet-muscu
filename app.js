@@ -306,7 +306,7 @@ function seanceCard(s, open) {
 // ---- Guide ----
 function guideSheet() {
   openSheet(`<h2 class="ttl">${T("Guide de l'application")}</h2><p class="mute">${T("Les étapes pour bien utiliser ton carnet de muscu. Touche « Y aller » pour ouvrir la page correspondante.")}</p>
-   <div class="list" style="margin-top:14px">${window.GUIDE.map(([t, d, v], i) => `<div class="card" style="display:flex;gap:14px"><span class="big" style="font-size:30px;color:var(--acc);flex:none;width:28px">${i + 1}</span><div><h3>${esc(T(t))}</h3><p class="small">${esc(T(d))}</p><a class="btn sm ghost" href="#${v}" data-close>${T("Y aller")}</a></div></div>`).join("")}</div>
+   <div class="list" style="margin-top:14px">${window.GUIDE.map(([t, d, v], i) => `<div class="card" style="display:flex;gap:14px"><span class="big" style="font-size:30px;color:var(--acc2);flex:none;width:28px">${i + 1}</span><div><h3>${esc(T(t))}</h3><p class="small">${esc(T(d))}</p><a class="btn sm ghost" href="#${v}" data-close>${T("Y aller")}</a></div></div>`).join("")}</div>
    <button class="btn wide" data-close style="margin-top:14px">${T("Compris")}</button>`);
 }
 
@@ -316,7 +316,7 @@ function objCard() {
   if (!o) return `<h3>${T("Mon objectif")}</h3><p class="mute">${T("Prendre du muscle, perdre du poids, gagner en force ? Choisis ton objectif : l'app te suggère un programme et des conseils adaptés.")}</p><button class="btn" data-obj>${T("Définir mon objectif")}</button>`;
   const cur = S.poids.at(-1)?.kg, dep = p.poidsDepart, cib = p.poidsCible;
   let bar = "";
-  if (cur && dep && cib && dep !== cib) { const pc = Math.max(0, Math.min(100, (cur - dep) / (cib - dep) * 100)); bar = `<div style="margin:10px 0"><div class="row" style="justify-content:space-between" ><span class="small">${T("Départ")} ${W(dep)}</span><b>${W(cur)}</b><span class="small">${T("Objectif")} ${W(cib)}</span></div><div style="height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${pc}%;background:var(--acc)"></i></div><p class="note">${F("{0} % du chemin parcouru · reste {1}", fmtNum(pc), W(Math.abs(cib - cur)))}</p></div>`; }
+  if (cur && dep && cib && dep !== cib) { const pc = Math.max(0, Math.min(100, (cur - dep) / (cib - dep) * 100)); bar = `<div style="margin:10px 0"><div class="row" style="justify-content:space-between" ><span class="small">${T("Départ")} ${W(dep)}</span><b>${W(cur)}</b><span class="small">${T("Objectif")} ${W(cib)}</span></div><div style="height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${pc}%;background:var(--acc2)"></i></div><p class="note">${F("{0} % du chemin parcouru · reste {1}", fmtNum(pc), W(Math.abs(cib - cur)))}</p></div>`; }
   else if (cib) bar = `<p class="small">${T("Poids visé :")} <b>${W(cib)}</b>${cur ? " · " + T("actuel") + " " + W(cur) : ""}. ${T("Ajoute ton poids dans Progrès pour suivre la courbe.")}</p>`;
   return `<div class="row" style="justify-content:space-between"><h3>${T("Objectif :")} ${esc(T(o.nom))}</h3><button class="btn sm ghost" data-obj>${T("Modifier")}</button></div>${bar}
     <ul style="padding-inline-start:18px;margin:8px 0">${o.conseils.slice(0, 3).map(c => `<li class="small">${esc(T(c))}</li>`).join("")}</ul>
@@ -535,7 +535,7 @@ function vSeance() {
   if (!a) {
     const suivi = SPLITS.find(x => x.id === S.prefs.split);
     return `<section class="band"><div class="wrap"><h1>${T("Nouvelle séance")}</h1><p class="mute">${T("Choisis un point de départ. Tu pourras ajouter, retirer et réordonner les exercices pendant la séance.")}</p>
-      <div class="row" style="margin-top:14px"><a class="btn" href="#coach">${T("Demander au coach")}</a><button class="btn ghost" data-free>${T("Démarrer une séance libre")}</button><button class="btn ghost" data-en="gen">${T("Choisir mes muscles")}</button><button class="btn ghost" data-bnew>${T("+ Créer mon programme")}</button></div><p class="note" style="color:#aab0bc">${T("Créer un programme ne lance pas de séance : tu le prépares, puis tu le démarres quand tu es à la salle.")}</p></div></section>
+      <div class="row" style="margin-top:14px"><a class="btn" href="#coach">${T("Demander au coach")}</a><button class="btn ghost" data-free>${T("Démarrer une séance libre")}</button><button class="btn ghost" data-en="gen">${T("Choisir mes muscles")}</button><button class="btn ghost" data-bnew>${T("+ Créer mon programme")}</button></div><p class="note" style="color:var(--mute)">${T("Créer un programme ne lance pas de séance : tu le prépares, puis tu le démarres quand tu es à la salle.")}</p></div></section>
     ${suivi ? `<section class="wrap sec"><h2>${T("Mon split :")} ${esc(T(suivi.nom))}</h2><p class="mute">${T("Modifie tes séances quand tu veux, sans les démarrer : exercices, séries, charges et répétitions.")}</p>
       <div class="grid">${nomsDe(suivi).map(n => `<div class="card"><h3>${esc(T(n))}${S.prefs.perso?.[persoKey(suivi.id, n)] ? " ★" : ""}</h3>${itemsHtml(splitItems(suivi, n), true)}<div class="row"><button class="btn sm" data-start-split="${suivi.id}" data-nom="${esc(n)}">${T("Démarrer")}</button><button class="btn sm ghost" data-bsplit="${suivi.id}" data-nom="${esc(n)}">${T("Modifier")}</button><button class="btn sm ghost" data-delses="${suivi.id}" data-nom="${esc(n)}">${T("Supprimer")}</button></div></div>`).join("")}</div>
       <button class="btn dark wide" data-addses="${suivi.id}" style="margin-top:14px">${T("+ Ajouter une séance")}</button>${joursNote(suivi)}
@@ -550,7 +550,7 @@ function vSeance() {
     </section>`;
   }
   return `<section class="band"><div class="wrap">
-      <input class="f" id="woName" value="${esc(T(a.nom))}" aria-label="${T("Nom de la séance")}" style="background:#1f2229;border-color:#333743;color:#fff;font:700 28px 'Barlow Condensed',sans-serif;max-width:520px">
+      <input class="f" id="woName" value="${esc(T(a.nom))}" aria-label="${T("Nom de la séance")}" style="background:#ffffff12;border-color:transparent;color:#fff;font:800 22px var(--titre);max-width:520px">
       <div class="row" style="margin-top:12px"><span class="big" id="chrono" style="font-size:30px">0:00</span><span class="mute small" id="woSum"></span><button class="btn sm ghost" data-wu style="margin-inline-start:auto">${T("Échauffement")}</button></div>
       ${a.dl ? `<p class="small" style="margin-top:10px"><b>${T("Séance de décharge")}</b> · ${T("moins de séries, charges à 90 %. Garde de la marge.")}</p>` : ""}
     </div></section>
@@ -727,7 +727,7 @@ function splitHtml(sp) {
 function wizard() {
   const p = prof(); S.wiz = S.wiz || {j: p.jours || 3, n: p.niveau || "Débutant"};
   const id = suggest(S.wiz.j, S.wiz.n), sp = SPLITS.find(x => x.id === id), o = OBJ[p.objectif];
-  return `<section class="wrap sec"><div class="card" style="border:2px solid var(--acc)"><h2>${T("Trouve ton programme")}</h2>
+  return `<section class="wrap sec"><div class="card" style="border:2px solid var(--acc2)"><h2>${T("Trouve ton programme")}</h2>
     <div class="two" style="margin:12px 0"><label><b>${T("Séances par semaine")}</b><select class="f" id="wJ">${[2, 3, 4, 5, 6].map(j => `<option ${S.wiz.j == j ? "selected" : ""}>${j}</option>`).join("")}</select></label>
     <label><b>${T("Niveau")}</b><select class="f" id="wN">${["Débutant", "Intermédiaire", "Avancé"].map(n => `<option value="${n}" ${S.wiz.n === n ? "selected" : ""}>${T(n)}</option>`).join("")}</select></label></div>
     <p class="small mute">${T("Programme conseillé")}</p><h3 style="font-size:30px">${esc(T(sp.nom))}</h3><p>${esc(T(POURQUOI[id]))}</p>
@@ -1030,6 +1030,9 @@ function saveDepart(splitId) {
 }
 
 // ---------- Paramètres ----------
+// Couleur principale : ses teintes sont dans index.html (:root[data-couleur=…]). Le vert est celui de départ.
+const COULEURS = [["", "Vert", "#b5f33d"], ["bleu", "Bleu", "#2563ff"], ["rose", "Rose", "#ff5fa8"], ["orange", "Orange", "#ff8a1f"], ["violet", "Violet", "#7c4dff"]];
+const couleurBtns = () => `<div class="seg">${COULEURS.map(([v, l, c]) => { const on = v === (S.prefs.couleur || ""); return `<button class="chip ${on ? "on" : ""}" data-pref="couleur" data-v="${v}" aria-pressed="${on}"><i class="past" style="background:${c}"></i>${T(l)}</button>`; }).join("")}</div>`;
 const segBtns = (key, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="chip ${String(cur) === String(v) ? "on" : ""}" data-pref="${key}" data-v="${esc(v)}"><bdi>${esc(T(l))}</bdi></button>`).join("")}</div>`;
 function vParametres() {
   const p = prof(), sp = SPLITS.find(x => x.id === S.prefs.split), js = S.prefs.joursSem || [];
@@ -1052,7 +1055,7 @@ function vParametres() {
     <p class="note">${T("Sur iPhone, le son ne sort pas si le mode silencieux est activé ou si l'écran est verrouillé.")}</p>
     <label style="margin-top:14px;display:block"><b>${T("Incrément de charge conseillé")}</b></label>${segBtns("inc", (UL ? [2.5, 5, 10] : [1, 2.5, 5]).map(v => [v, "+" + fmtNum(v) + KG]), incU())}
     <p class="note">${T("Quand tu réussis toutes tes reps, l'app te propose cette charge en plus à la séance suivante.")}</p></div>
-   <div class="card set"><h3>${T("Thème")}</h3>${segBtns("theme", [["", "Automatique"], ["light", "Clair"], ["dark", "Sombre"]], S.prefs.theme || "")}</div>
+   <div class="card set"><h3>${T("Thème")}</h3>${segBtns("theme", [["", "Sombre"], ["light", "Clair"], ["auto", "Automatique"]], S.prefs.theme === "dark" ? "" : S.prefs.theme || "")}<h3 style="margin-top:16px">${T("Couleur")}</h3>${couleurBtns()}</div>
    <div class="card set"><h3>${T("Rappels")}</h3>${MO.rappelsHtml()}<br>${BE.reglages()}</div>
    <div class="card set"><h3>${T("Sauvegarde")}</h3><p class="small">${T("Tes données sont enregistrées seulement sur ce téléphone. Fais une sauvegarde de temps en temps : tu pourras la restaurer si tu changes de téléphone ou si tu effaces les données du navigateur.")}</p>
     <div class="row"><button class="btn sm" data-export>${T("Exporter mes données")}</button><label class="btn sm ghost" style="cursor:pointer">${T("Restaurer une sauvegarde")}<input type="file" id="importF" accept=".json,application/json" hidden></label></div></div>
@@ -1071,9 +1074,17 @@ function setPref(k, v) {
   if (k === "son") S.prefs.son = v === "1";
   if (k === "inc") S.prefs.inc = +v;
   if (k === "theme") { S.prefs.theme = v; applyTheme(); }
+  if (k === "couleur") { S.prefs.couleur = v; applyTheme(); }
   saveLocal(); const y = scrollY; render(); scrollTo(0, y);
 }
-function applyTheme() { const t = S.prefs.theme; if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+// Noir par défaut ; « Automatique » suit le réglage du téléphone.
+const modeClair = matchMedia("(prefers-color-scheme: light)");
+modeClair.addEventListener("change", () => applyTheme());
+function applyTheme() {
+  const t = S.prefs.theme, clair = t === "light" || (t === "auto" && modeClair.matches);
+  if (clair) document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
+  if (S.prefs.couleur) document.documentElement.dataset.couleur = S.prefs.couleur; else delete document.documentElement.dataset.couleur;
+}
 // Rappels : un fichier calendrier (.ics) avec des événements répétés et une alerte.
 // Événement : {uid, d (Date de début), min (durée), titre, msg (texte de l'alerte), rrule, avant (minutes avant l'alerte), libre (n'occupe pas l'agenda)}
 const icsTxt = s => s.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, " ");

@@ -218,7 +218,7 @@ function etape(i) {
    <h2 style="margin-top:12px"><bdi>${esc(mvNom(x.id))}</bdi></h2>${x.c ? `<span class="tag">${T(x.c)}</span>` : ""}
    <p class="small">${esc(window.TRI(MVT[x.id].slice(1)))}</p>
    <div style="text-align:center"><span class="mute small" id="beE"></span><div class="big" id="beT" style="font-size:72px"></div></div>
-   <div class="nprog gros"><i id="beB" style="background:var(--acc)"></i></div>
+   <div class="nprog gros"><i id="beB" style="background:var(--acc2)"></i></div>
    <div class="bectl"><button class="btn ghost" data-be="prec" ${i ? "" : "disabled"}>${T("Précédent")}</button><button class="btn" data-be="pause" id="beP">${T("Pause")}</button><button class="btn ghost" data-be="suiv">${T(n ? "Suivant" : "Terminer")}</button></div>
    ${n ? `<p class="note">${T("Ensuite :")} <bdi>${esc(mvNom(n.id))}</bdi>${n.c ? " · " + T(n.c) : ""}</p>` : ""}</div>`);
   tick();
@@ -258,7 +258,7 @@ const finSeance = s => reco("c", s.exos, "Retour au calme") + `<p class="small">
 
 // ---------- Suivi ----------
 function barres(l, titre, mx, txt, seuil, note) {
-  return `<div class="card set"><b class="small">${T(titre)}</b><div class="bars nbars">${l.map(x => `<button data-be="voir" data-v="${x.d}" aria-label="${esc(parseDay(x.d).toLocaleDateString(LOC(), {day: "numeric", month: "long"}))} : ${x.v ? txt(x.v) : T("Pas noté")}"><i style="height:${Math.min(100, x.v / mx * 100)}%;background:${x.c || "var(--acc)"};${x.v ? "" : "min-height:0"}"></i>${parseDay(x.d).getDate()}</button>`).join("")}${seuil ? `<span class="nseuil" style="bottom:calc(18px + (100% - 18px) * ${seuil / mx})"></span>` : ""}</div>${note ? `<p class="note">${note}</p>` : ""}</div>`;
+  return `<div class="card set"><b class="small">${T(titre)}</b><div class="bars nbars">${l.map(x => `<button data-be="voir" data-v="${x.d}" aria-label="${esc(parseDay(x.d).toLocaleDateString(LOC(), {day: "numeric", month: "long"}))} : ${x.v ? txt(x.v) : T("Pas noté")}"><i style="height:${Math.min(100, x.v / mx * 100)}%;background:${x.c || "var(--acc2)"};${x.v ? "" : "min-height:0"}"></i>${parseDay(x.d).getDate()}</button>`).join("")}${seuil ? `<span class="nseuil" style="bottom:calc(18px + (100% - 18px) * ${seuil / mx})"></span>` : ""}</div>${note ? `<p class="note">${note}</p>` : ""}</div>`;
 }
 function vSuivi() {
   const n = S.beP === 30 ? 30 : 7, l = nuits(n), q = nuits(14), so = l.filter(somOk).map(x => x.som), val = k => l.map(x => x[k]).filter(Boolean), e = l.map(x => etatJour(x.d));
