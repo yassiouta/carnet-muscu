@@ -170,6 +170,7 @@ const packOf = id => (BY[id]?.img || BY[id]?.p?.[0] || "other").replace(/ /g, "-
 function loadPack(p) {
   if (!PACK[p]) PACK[p] = fetch("img/" + p + ".json").then(r => r.json()).then(o => {
     for (const [id, arr] of Object.entries(o)) IMG[id] = arr.map(b64 => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u], {type: "image/webp"})); });
+    for (const id of Object.keys(o)) if (window.PHOTOS_INVERSEES?.has(id)) IMG[id].reverse();
   }).catch(() => { delete PACK[p]; });
   return PACK[p];
 }
