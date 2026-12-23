@@ -12,13 +12,19 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Muscu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try { const p = JSON.parse(localStorage.getItem("cm:prefs")) || {}; if (p.couleur) document.documentElement.dataset.couleur = p.couleur; } catch {}</script>
 <style>
 :root{color-scheme:dark;
 --bg:light-dark(#f4f5f1,#101112);--card:light-dark(#ffffff,#1b1d1e);--card2:light-dark(#e9ebe4,#292c2d);--ink:light-dark(#121314,#ffffff);--mute:light-dark(#595f5b,#adb2ae);
 --line:light-dark(#dee1d8,#2c2f30);--iron:#101112;--chalk:#ffffff;
-/* --acc : aplats vert électrique, toujours avec un texte --onacc. --acc2 : le même vert pour les textes, traits et barres, foncé en thème clair pour rester lisible. */
---acc:#b5f33d;--onacc:#101112;--acc2:light-dark(#4a7000,#b5f33d);--ok:light-dark(#1a8a50,#35d08a);--onok:light-dark(#ffffff,#101112);--soft:light-dark(#edf7d6,#222b12);
---titre:Lexend,Cairo,system-ui,sans-serif;--halo:radial-gradient(75% 100% at 78% 0,#2c3d0c,#101112)}
+/* --acc : aplats de la couleur choisie, toujours avec un texte --onacc. --acc2 : la même couleur pour les textes, traits et barres (--accc sur fond clair, --accn sur fond noir). */
+--acc:#b5f33d;--onacc:#101112;--accc:#4a7000;--accn:#b5f33d;--acc2:light-dark(var(--accc),var(--accn));--sec:light-dark(#b9d67c,#5a7424);--glu:#e0a020;--lip:#3f86c9;--ok:light-dark(#1a8a50,#35d08a);--onok:light-dark(#ffffff,#101112);--soft:light-dark(#edf7d6,#222b12);
+--titre:Lexend,Cairo,system-ui,sans-serif;--halo:radial-gradient(75% 100% at 78% 0,var(--halof),#101112);--halof:#2c3d0c}
+/* autres couleurs au choix dans Paramètres (liste COULEURS dans app.js) */
+:root[data-couleur=bleu]{--acc:#2563ff;--onacc:#ffffff;--accc:#1d4fd8;--accn:#5b93ff;--sec:light-dark(#a9c2ff,#2a4680);--soft:light-dark(#e3ecff,#14213f);--halof:#10275e;--lip:#c56fd6}
+:root[data-couleur=rose]{--acc:#ff5fa8;--onacc:#101112;--accc:#b8156a;--accn:#ff7ab8;--sec:light-dark(#f7a8cd,#833458);--soft:light-dark(#ffe6f1,#331726);--halof:#4a1230}
+:root[data-couleur=orange]{--acc:#ff8a1f;--onacc:#101112;--accc:#9c4a00;--accn:#ff9a3d;--sec:light-dark(#f5bd8a,#80501f);--soft:light-dark(#ffeedd,#302010);--halof:#48260a;--glu:#a98bff}
+:root[data-couleur=violet]{--acc:#7c4dff;--onacc:#ffffff;--accc:#5b2fd6;--accn:#a98bff;--sec:light-dark(#c7b5fa,#4d3a8c);--soft:light-dark(#ece6ff,#221a40);--halof:#2c1a66}
 :root[data-theme=light]{color-scheme:light}
 /* zones toujours noires, même en thème clair */
 header.top,.band,.timer,.mcard,.nong{color-scheme:dark}
@@ -75,6 +81,7 @@ main{min-height:70vh;background:var(--halo) 0 calc(-60px - env(safe-area-inset-t
 .band .stat{background:#ffffff12;border-radius:18px;padding:14px}
 .band .stat .big{color:#fff}
 .chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.past{width:16px;height:16px;border-radius:50%;margin-inline-end:8px;box-shadow:0 0 0 2px #ffffff40}
 .chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .chips .chip{flex:none}
@@ -223,7 +230,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 @media(max-width:700px){.filters.bib{grid-template-columns:1fr 1fr}}
 .infos{margin:14px 0 0}.infos div{display:flex;gap:12px;padding:8px 0}.infos div+div{border-top:1px solid var(--line)}.infos dt{flex:0 0 96px;color:var(--mute);font-size:14px}.infos dd{margin:0;font-weight:600}
 .corps{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.vues{display:flex;gap:8px;flex:1 1 220px;justify-content:center}.vues figure{margin:0;flex:0 1 120px;text-align:center}.vues svg{display:block;width:100%}.vues figcaption{font-size:12px;color:var(--mute);margin-top:4px}
-.vues polygon{fill:light-dark(#d5d8cf,#3a3e3f)}.vues .p,.corps dt .p{fill:var(--acc2);background:var(--acc2)}.vues .s,.corps dt .s{fill:light-dark(#b9d67c,#5a7424);background:light-dark(#b9d67c,#5a7424)}
+.vues polygon{fill:light-dark(#d5d8cf,#3a3e3f)}.vues .p,.corps dt .p{fill:var(--acc2);background:var(--acc2)}.vues .s,.corps dt .s{fill:var(--sec);background:var(--sec)}
 .corps dl{flex:1 1 200px;margin:0;display:grid;gap:12px}.corps dt{font-size:14px;color:var(--mute)}.corps dt i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}.corps dd{margin:2px 0 0;font-weight:600}
 .det{margin:10px 0}.det summary{cursor:pointer;font-weight:600;min-height:28px}.resp{margin:0}.sheet ul.ticks{margin:8px 0}
 /* coach */
@@ -250,7 +257,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 .nplat{display:flex;flex-direction:column;gap:8px}.nplat .btn{align-self:flex-start;margin-top:auto}.nplat .nq{margin:0}
 .nopen{all:unset;cursor:pointer;display:block;width:100%}.nopen:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .nbar{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;margin:6px 0}.nbar i{display:block;height:100%}
-.nbar .p,.nleg .p{background:var(--acc2)}.nbar .g,.nleg .g{background:#e0a020}.nbar .l,.nleg .l{background:#3f86c9}
+.nbar .p,.nleg .p{background:var(--acc2)}.nbar .g,.nleg .g{background:var(--glu)}.nbar .l,.nleg .l{background:var(--lip)}
 .nleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.nleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
 .ntags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.nlib{padding:12px 14px}
 .ning{list-style:none;padding:0;margin:8px 0}.ning li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.ning b{white-space:nowrap}
@@ -316,7 +323,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 /* récupération et bien-être */
 .beq{margin-top:14px}.be5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 4px}
 .be5 button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:17px;padding:0}.be5 button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-.bec{border-inline-start:5px solid var(--line)}.bec.ok{border-inline-start-color:var(--ok)}.bec.moy{border-inline-start-color:#e0a020}.bec.bas{border-inline-start-color:var(--acc2)}
+.bec{border-inline-start:5px solid var(--line)}.bec.ok{border-inline-start-color:var(--ok)}.bec.moy{border-inline-start-color:#e0a020}.bec.bas{border-inline-start-color:#e5484d}
 .bewarn{background:light-dark(#fdf1d6,#33280f);color:light-dark(#6a4700,#f0c465);border-radius:10px;padding:8px 12px;margin-top:8px}
 .beweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}.beweek div{border-radius:10px;padding:8px 1px;text-align:center;border:1.5px solid var(--line);min-height:58px}.beweek b,.beweek span{display:block}.beweek b{font-size:14px}.beweek span{font-size:11px;line-height:1.25;margin-top:3px}
 .beweek .s{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.beweek .r,.beweek .a{background:light-dark(#e7f6ee,#12271c);border-color:var(--ok)}.beweek .p{border:1.5px dashed var(--acc2)}.beweek .l{color:var(--mute)}.beweek .td{outline:2px solid var(--ink);outline-offset:1px}

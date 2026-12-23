@@ -1934,5 +1934,11 @@ for (const [fr, en, ar] of [
   ["Bras tendus, rapproche les omoplates sans plier les coudes.", "Arms straight, bring your shoulder blades together without bending your elbows.", "بذراعين ممدودتين، قرّب لوحي الكتف دون ثني المرفقين."],
   ["Sangles devant toi, bras tendus, corps droit penché en arrière.", "Straps in front of you, arms straight, body straight and leaning back.", "الأحزمة أمامك، الذراعان ممدودتان، والجسم مستقيم ومائل إلى الخلف."],
   ["Monte les bras en Y au-dessus de la tête.", "Raise your arms overhead in a Y.", "ارفع ذراعيك فوق رأسك على شكل Y."],
-  ["Le haut du dos réunit des séries déjà comptées dans dos, trapèzes ou épaules.", "Upper back brings together sets already counted under back, traps or shoulders.", "يجمع أعلى الظهر مجموعات محسوبة أصلًا في الظهر أو الترابيس أو الكتفين."]
+  ["Le haut du dos réunit des séries déjà comptées dans dos, trapèzes ou épaules.", "Upper back brings together sets already counted under back, traps or shoulders.", "يجمع أعلى الظهر مجموعات محسوبة أصلًا في الظهر أو الترابيس أو الكتفين."],
+  ["Couleur", "Colour", "اللون"],
+  ["Vert", "Green", "أخضر"],
+  ["Bleu", "Blue", "أزرق"],
+  ["Rose", "Pink", "وردي"],
+  ["Orange", "Orange", "برتقالي"],
+  ["Violet", "Purple", "بنفسجي"]
 ]) { window.I18N.en[fr] = en; window.I18N.ar[fr] = ar; }

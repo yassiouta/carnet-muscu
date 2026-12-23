@@ -16,7 +16,7 @@ Profil sportif, partage et confidentialité dans `partage.js` : aucun serveur, u
 
 ## Thème
 
-Noir profond (`#101112`) et vert électrique (`#b5f33d`), police Lexend. Les couleurs sont des variables en haut de `index.html`. `--acc` sert aux aplats, toujours avec un texte `--onacc` ; `--acc2` sert aux textes, traits et graphiques, car il devient vert foncé en thème clair. Le thème noir est celui de départ, le clair reste au choix dans Paramètres. L'image de partage (`partage.js`) est dessinée à part, avec ses propres couleurs.
+Noir profond (`#101112`) et vert électrique (`#b5f33d`), police Lexend. Autres couleurs au choix dans Paramètres : bleu, rose, orange, violet. Pour en ajouter une : une ligne `:root[data-couleur=…]` dans `index.html`, une ligne dans `COULEURS` (`app.js`) et son nom traduit. Les couleurs sont des variables en haut de `index.html`. `--acc` sert aux aplats, toujours avec un texte `--onacc` ; `--acc2` sert aux textes, traits et graphiques, car elle est foncée en thème clair. Le thème noir est celui de départ, le clair reste au choix dans Paramètres. L'image de partage (`partage.js`) est dessinée à part et reprend la couleur choisie.
 
 ## Langues
 

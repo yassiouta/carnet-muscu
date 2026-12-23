@@ -68,11 +68,13 @@ const btn = (a, v, cls = "btn sm ghost", t = "Partager") => `<button class="${cl
 
 // ---------- Images (1080 × 1350) ----------
 const CW = 1080, CH = 1350, M = 72, AR = LANG === "ar";
+// Couleur choisie dans Paramètres.
+const teinte = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const FT = (px, w = 700, cond = true) => `${w} ${px}px ${cond ? 'Lexend, ' : ""}${AR ? "Cairo, " : ""}Lexend, Cairo, sans-serif`;
 const fontsReady = () => Promise.all([FT(80), FT(30, 600, false), FT(30, 400, false)].map(f => document.fonts.load(f, AR ? "Aمرحبا" : "Aé"))).catch(() => {});
 function canvas() {
   const c = document.createElement("canvas"); c.width = CW; c.height = CH; const g = c.getContext("2d");
-  g.direction = AR ? "rtl" : "ltr"; g.fillStyle = "#101112"; g.fillRect(0, 0, CW, CH); g.fillStyle = "#b5f33d"; g.fillRect(0, 0, CW, 14);
+  g.direction = AR ? "rtl" : "ltr"; g.fillStyle = "#101112"; g.fillRect(0, 0, CW, CH); g.fillStyle = teinte("--acc"); g.fillRect(0, 0, CW, 14);
   // Haltère du logo et nom de l'app, en bas.
   const x = AR ? CW - M - 60 : M, y = CH - 78; g.fillRect(x, y, 60, 18); g.fillStyle = "#ffffff"; g.fillRect(x - 2, y - 14, 12, 46); g.fillRect(x + 50, y - 14, 12, 46);
   g.font = FT(40); txt(g, "Carnet de muscu", 82, CH - 54, {start: true});
@@ -97,11 +99,11 @@ function rows(g, l, y, h) {
   l.forEach(([a, b, c], i) => { const yy = y + i * h;
     if (i) { g.fillStyle = "#2c2f30"; g.fillRect(M, yy - h * .62, CW - 2 * M, 2); }
     g.font = FT(38, 700, false); const wb = b ? txt(g, val(b), M, yy, {end: true, color: "#fff"}) : 0; let wc = 0;
-    if (c) { g.font = FT(30, 700, false); wc = txt(g, c, M + wb + 18, yy, {end: true, color: "#b5f33d"}) + 18; }
+    if (c) { g.font = FT(30, 700, false); wc = txt(g, c, M + wb + 18, yy, {end: true, color: teinte("--accn")}) + 18; }
     g.font = FT(36, 600, false); txt(g, iso(a), M, yy, {max: CW - 2 * M - wb - wc - 28, color: "#e6e8e6"}); });
 }
 const sous = (g, s, y) => { g.font = FT(36, 400, false); txt(g, s, M, y, {color: "#adb2ae", max: CW - 2 * M}); };
-const signature = (g, o, y) => { if (o.pseudo && sp().pseudo) { g.font = FT(36, 700, false); txt(g, iso(sp().pseudo), M, y, {color: "#b5f33d", max: CW - 2 * M}); } };
+const signature = (g, o, y) => { if (o.pseudo && sp().pseudo) { g.font = FT(36, 700, false); txt(g, iso(sp().pseudo), M, y, {color: teinte("--accn"), max: CW - 2 * M}); } };
 
 // Record : la meilleure série de la séance bat toutes les séances d'avant.
 function isRec(e, s) { const old = histOf(e.id).filter(h => h.date < s.date).flatMap(h => h.sets), l = okSets(e); if (!old.length || !l.length) return false; const a = best(l), b = best(old); return (+a.kg || 0) > (+b.kg || 0) || ((+a.kg || 0) === (+b.kg || 0) && +a.reps > +b.reps); }
@@ -116,8 +118,8 @@ const DRAW = {
   },
   profil(g, o) {
     const p = sp(), ids = o.charges ? top3().slice(0, 5) : [];
-    g.fillStyle = "#b5f33d"; const ax = AR ? CW - M - 80 : M + 80; g.beginPath(); g.arc(ax, 180, 80, 0, 7); g.fill();
-    g.font = FT(96); g.fillStyle = "#101112"; g.textAlign = "center"; g.fillText(o.pseudo ? initiale() : "★", ax, 213);
+    g.fillStyle = teinte("--acc"); const ax = AR ? CW - M - 80 : M + 80; g.beginPath(); g.arc(ax, 180, 80, 0, 7); g.fill();
+    g.font = FT(96); g.fillStyle = teinte("--onacc"); g.textAlign = "center"; g.fillText(o.pseudo ? initiale() : "★", ax, 213);
     titre(g, o.pseudo && p.pseudo ? p.pseudo : T("Mon profil sportif"), 370); if (p.bio) sous(g, iso(p.bio), 430);
     const inf = [o.objectif && OBJ[prof().objectif] ? T("Objectif :") + " " + T(OBJ[prof().objectif].nom) : "", prof().niveau ? T(prof().niveau) : ""].filter(Boolean).join(" · "); if (inf) sous(g, inf, p.bio ? 485 : 430);
     stats(g, [[String(S.seances.length), T("séances au total")], ...(o.charges ? [[TN(S.seances.reduce((a, s) => a + volOf(s), 0)), T("soulevées au total")]] : []), ...(p.depuis ? [[String(p.depuis), T("début de la muscu")]] : [])], 530);
@@ -145,7 +147,7 @@ const DRAW = {
       // Bande pleine, pas un flou : un flou peut parfois être inversé.
       if (SH.cache) { g.fillStyle = "#1f2223"; g.fillRect(x, y, w, h * SH.cache / 100); }
       const kg = o.poids && S.poids.filter(q => Math.abs(parseDay(q.date) - parseDay(p.date)) <= 7 * 864e5).at(-1)?.kg;
-      const cx = M + i * (w + 24); g.font = FT(44); txt(g, T(i ? "Après" : "Avant"), cx, y + h + 60, {color: "#b5f33d"});
+      const cx = M + i * (w + 24); g.font = FT(44); txt(g, T(i ? "Après" : "Avant"), cx, y + h + 60, {color: teinte("--accn")});
       g.font = FT(30, 400, false); txt(g, [o.date ? dLong(p.date) : "", kg ? W(kg) : ""].filter(Boolean).map(iso).join(" · "), cx, y + h + 106, {color: "#adb2ae", max: w});
     }
   }

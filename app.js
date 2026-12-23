@@ -1030,6 +1030,9 @@ function saveDepart(splitId) {
 }
 
 // ---------- Paramètres ----------
+// Couleur principale : ses teintes sont dans index.html (:root[data-couleur=…]). Le vert est celui de départ.
+const COULEURS = [["", "Vert", "#b5f33d"], ["bleu", "Bleu", "#2563ff"], ["rose", "Rose", "#ff5fa8"], ["orange", "Orange", "#ff8a1f"], ["violet", "Violet", "#7c4dff"]];
+const couleurBtns = () => `<div class="seg">${COULEURS.map(([v, l, c]) => { const on = v === (S.prefs.couleur || ""); return `<button class="chip ${on ? "on" : ""}" data-pref="couleur" data-v="${v}" aria-pressed="${on}"><i class="past" style="background:${c}"></i>${T(l)}</button>`; }).join("")}</div>`;
 const segBtns = (key, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="chip ${String(cur) === String(v) ? "on" : ""}" data-pref="${key}" data-v="${esc(v)}"><bdi>${esc(T(l))}</bdi></button>`).join("")}</div>`;
 function vParametres() {
   const p = prof(), sp = SPLITS.find(x => x.id === S.prefs.split), js = S.prefs.joursSem || [];
@@ -1052,7 +1055,7 @@ function vParametres() {
     <p class="note">${T("Sur iPhone, le son ne sort pas si le mode silencieux est activé ou si l'écran est verrouillé.")}</p>
     <label style="margin-top:14px;display:block"><b>${T("Incrément de charge conseillé")}</b></label>${segBtns("inc", (UL ? [2.5, 5, 10] : [1, 2.5, 5]).map(v => [v, "+" + fmtNum(v) + KG]), incU())}
     <p class="note">${T("Quand tu réussis toutes tes reps, l'app te propose cette charge en plus à la séance suivante.")}</p></div>
-   <div class="card set"><h3>${T("Thème")}</h3>${segBtns("theme", [["", "Sombre"], ["light", "Clair"], ["auto", "Automatique"]], S.prefs.theme === "dark" ? "" : S.prefs.theme || "")}</div>
+   <div class="card set"><h3>${T("Thème")}</h3>${segBtns("theme", [["", "Sombre"], ["light", "Clair"], ["auto", "Automatique"]], S.prefs.theme === "dark" ? "" : S.prefs.theme || "")}<h3 style="margin-top:16px">${T("Couleur")}</h3>${couleurBtns()}</div>
    <div class="card set"><h3>${T("Rappels")}</h3>${MO.rappelsHtml()}<br>${BE.reglages()}</div>
    <div class="card set"><h3>${T("Sauvegarde")}</h3><p class="small">${T("Tes données sont enregistrées seulement sur ce téléphone. Fais une sauvegarde de temps en temps : tu pourras la restaurer si tu changes de téléphone ou si tu effaces les données du navigateur.")}</p>
     <div class="row"><button class="btn sm" data-export>${T("Exporter mes données")}</button><label class="btn sm ghost" style="cursor:pointer">${T("Restaurer une sauvegarde")}<input type="file" id="importF" accept=".json,application/json" hidden></label></div></div>
@@ -1071,6 +1074,7 @@ function setPref(k, v) {
   if (k === "son") S.prefs.son = v === "1";
   if (k === "inc") S.prefs.inc = +v;
   if (k === "theme") { S.prefs.theme = v; applyTheme(); }
+  if (k === "couleur") { S.prefs.couleur = v; applyTheme(); }
   saveLocal(); const y = scrollY; render(); scrollTo(0, y);
 }
 // Noir par défaut ; « Automatique » suit le réglage du téléphone.
@@ -1079,6 +1083,7 @@ modeClair.addEventListener("change", () => applyTheme());
 function applyTheme() {
   const t = S.prefs.theme, clair = t === "light" || (t === "auto" && modeClair.matches);
   if (clair) document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
+  if (S.prefs.couleur) document.documentElement.dataset.couleur = S.prefs.couleur; else delete document.documentElement.dataset.couleur;
 }
 // Rappels : un fichier calendrier (.ics) avec des événements répétés et une alerte.
 // Événement : {uid, d (Date de début), min (durée), titre, msg (texte de l'alerte), rrule, avant (minutes avant l'alerte), libre (n'occupe pas l'agenda)}
