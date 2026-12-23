@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101112">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Noltra</title>
+<title>Musclario</title>
 <link href="fonts/fonts.css" rel="stylesheet">
-<link rel="icon" href="icon-192.png?v=noltra">
+<link rel="icon" href="icon-192.png?v=musclario">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=noltra">
-<meta name="apple-mobile-web-app-title" content="Noltra">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=musclario">
+<meta name="apple-mobile-web-app-title" content="Musclario">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try { const p = JSON.parse(localStorage.getItem("cm:prefs")) || {}; if (p.couleur) document.documentElement.dataset.couleur = p.couleur; } catch {}</script>
 <!-- Écran d'ouverture (textes et logique : section « Ouverture » d'app.js). complet : la première fois, avec Get Started. court : la même photo un instant à chaque lancement. -->
@@ -255,7 +255,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 /* coach */
 .coachb{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff14;color:var(--mute);flex:none}
 .coachb svg{width:22px;height:22px}.coachb.on{background:var(--card2);color:var(--acc2)}
-@media(max-width:520px){.coachb{order:2}.top .wrap{gap:6px}.top .logo{font-size:15.5px;gap:6px}}@media(max-width:360px){.top .logo{font-size:13.5px;gap:4px}.top .lang{padding:0 2px}}
+@media(max-width:520px){.coachb{order:2}.top .wrap{gap:6px}.top .logo{font-size:15.5px;gap:6px}.logo img{height:9.4px}}@media(max-width:360px){.top .logo{font-size:13.5px;gap:4px}.top .lang{padding:0 2px}}
 #coLog{display:grid;gap:12px;margin:14px 0 18px}
 .msg{background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px;padding:10px 14px;max-width:94%;justify-self:start;overflow-wrap:anywhere}
 .msg.me{background:var(--acc);color:var(--onacc);border-color:var(--acc);border-radius:16px 4px 16px 16px;justify-self:end;max-width:85%;white-space:pre-wrap}
@@ -381,8 +381,8 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 </style>
 </head>
 <body>
-<div id="ouverture" tabindex="-1" role="dialog" aria-modal="true" aria-label="Noltra"><div class="ouv">
- <div class="ouvh"><img class="m" src="marque/logo.svg" width="207" height="168" alt=""><img class="n" src="marque/nom.svg" width="626" height="62" alt="Noltra"><p lang="en">TRAIN WITH <b>INTENT.</b></p></div>
+<div id="ouverture" tabindex="-1" role="dialog" aria-modal="true" aria-label="Musclario"><div class="ouv">
+ <div class="ouvh"><img class="m" src="marque/logo.svg" width="207" height="165" alt=""><img class="n" src="marque/nom.svg" width="626" height="49" alt="Musclario"><p lang="en">TRAIN WITH <b>INTENT.</b></p></div>
  <div class="ouvb"><ul lang="en">
   <li><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 9v4M6.5 4v14M21.5 4v14M26 9v4M11 11h6"/></svg><span>Plan<br>your workout</span></li>
   <li><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 21v-6M11.5 21V11M17 21V7M22.5 21V1"/></svg><span>Track<br>your progress</span></li>
@@ -391,7 +391,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
   <button class="skip" data-ouvskip data-t="Passer pour l'instant">Passer pour l'instant</button></div>
 </div></div>
 <header class="top"><div class="wrap">
- <a class="logo" href="#accueil"><svg viewBox="100 95 1035 840" aria-hidden="true"><path fill="#c9c9c9" d="M229 317 372 421 272 857 105 928z"/><path fill="url(#lgN)" d="M376 100Q780 365 1085 753L1004 821Q640 480 267 239z"/><path fill="#b0e24f" d="M984 104H1130L1092 642 951 503zM490 533 943 876 899 914Q590 672 490 533z"/><defs><linearGradient id="lgN" gradientUnits="userSpaceOnUse" x1="330" y1="170" x2="800" y2="620"><stop offset=".12" stop-color="#f4f4f4"/><stop offset=".8" stop-color="#a6dc45"/></linearGradient></defs></svg><img src="marque/nom.svg" width="120" height="12" alt="Noltra"></a>
+ <a class="logo" href="#accueil"><svg viewBox="30 35 965 770" aria-hidden="true"><path fill="#c9c9c9" d="M150 250 285 345 200 735 40 800z"/><path fill="url(#lgM)" d="M275 40Q450 190 560 400L505 545Q370 330 175 180z"/><path fill="#b0e24f" d="M530 612 760 40H905L640 692z"/><path fill="#8fc43a" d="M930 95 985 800 850 735 815 372z"/><defs><linearGradient id="lgM" gradientUnits="userSpaceOnUse" x1="230" y1="110" x2="530" y2="470"><stop offset=".12" stop-color="#f4f4f4"/><stop offset=".8" stop-color="#a6dc45"/></linearGradient></defs></svg><img src="marque/nom.svg" width="153" height="12" alt="Musclario"></a>
  <nav class="tabs" id="tabs">
   <a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="Accueil">Accueil</span></a>
   <a href="#seance" data-v="seance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span data-t="Séance">Séance</span></a>

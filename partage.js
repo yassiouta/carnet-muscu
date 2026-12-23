@@ -76,11 +76,11 @@ function canvas() {
   const c = document.createElement("canvas"); c.width = CW; c.height = CH; const g = c.getContext("2d");
   g.direction = AR ? "rtl" : "ltr"; g.fillStyle = "#101112"; g.fillRect(0, 0, CW, CH); g.fillStyle = teinte("--acc"); g.fillRect(0, 0, CW, 14);
   // Logo (mêmes tracés que marque/logo.svg) et nom de l'app, en bas.
-  g.save(); g.translate(AR ? CW - M - 62 : M, CH - 95); g.scale(.06, .06); g.translate(-100, -95);
-  g.fillStyle = "#ffffff"; g.fill(new Path2D("M229 317 372 421 272 857 105 928z"));
-  const d = g.createLinearGradient(330, 170, 800, 620); d.addColorStop(.12, "#ffffff"); d.addColorStop(.8, "#a6dc45"); g.fillStyle = d; g.fill(new Path2D("M376 100Q780 365 1085 753L1004 821Q640 480 267 239z"));
-  g.fillStyle = "#b0e24f"; g.fill(new Path2D("M984 104H1130L1092 642 951 503zM490 533 943 876 899 914Q590 672 490 533z")); g.restore(); g.fillStyle = "#ffffff";
-  g.font = FT(40); txt(g, "Noltra", 82, CH - 54, {start: true});
+  g.save(); g.translate(AR ? CW - M - 62 : M, CH - 95); g.scale(.064, .064); g.translate(-30, -35);
+  g.fillStyle = "#ffffff"; g.fill(new Path2D("M150 250 285 345 200 735 40 800z"));
+  const d = g.createLinearGradient(230, 110, 530, 470); d.addColorStop(.12, "#ffffff"); d.addColorStop(.8, "#a6dc45"); g.fillStyle = d; g.fill(new Path2D("M275 40Q450 190 560 400L505 545Q370 330 175 180z"));
+  g.fillStyle = "#b0e24f"; g.fill(new Path2D("M530 612 760 40H905L640 692z")); g.fillStyle = "#8fc43a"; g.fill(new Path2D("M930 95 985 800 850 735 815 372z")); g.restore(); g.fillStyle = "#ffffff";
+  g.font = FT(40); txt(g, "Musclario", 82, CH - 54, {start: true});
   return [c, g];
 }
 // x compté depuis le bord de départ de la langue (gauche en français, droite en arabe).
@@ -186,7 +186,7 @@ async function draw() {
     await fontsReady(); const [c, g] = canvas(); await DRAW[h.type](g, h.o, h.s);
     const b = await new Promise((ok, ko) => c.toBlob(x => x ? ok(x) : ko(new Error("toBlob")), h.type === "avap" ? "image/jpeg" : "image/png", .9));
     if (n !== seq || h !== SH || !$("#paImg")) return;
-    h.file = new File([b], "noltra-" + h.type + (h.type === "avap" ? ".jpg" : ".png"), {type: b.type});
+    h.file = new File([b], "musclario-" + h.type + (h.type === "avap" ? ".jpg" : ".png"), {type: b.type});
     if (h.url) URL.revokeObjectURL(h.url); h.url = URL.createObjectURL(b);
     $("#paImg").innerHTML = `<img src="${h.url}" alt="${T("Aperçu de l'image à partager")}">`; ready();
   } catch (e) { console.error(e); if (n === seq && $("#paImg")) $("#paImg").innerHTML = `<p>${T("L'image n'a pas pu être créée.")}</p>`; }
