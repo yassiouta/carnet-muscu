@@ -752,7 +752,7 @@ window.I18N.es = {
   "Les bases pour progresser": "Las bases para progresar",
   "Les deux photos alternent : position de départ, puis position d'arrivée.": "Las dos fotos se alternan: posición inicial y posición final.",
   "Les exercices essentiels": "Los ejercicios esenciales",
-  "Les photos montrent le départ puis l'arrivée du mouvement. Touche un exercice pour le choisir.": "Las fotos muestran el inicio y el final del movimiento. Toca un ejercicio para elegirlo.",
+  "Les photos montrent le départ puis l'arrivée du mouvement. Touche une photo pour l'agrandir, ou le nom de l'exercice pour le choisir.": "Las fotos muestran el inicio y el final del movimiento. Toca una foto para ampliarla, o el nombre del ejercicio para elegirlo.",
   "Les splits": "Los splits",
   "Les étapes pour bien utiliser ton carnet de muscu. Touche « Y aller » pour ouvrir la page correspondante.": "Los pasos para usar bien tu diario de entrenamiento. Toca «Ir» para abrir la página correspondiente.",
   "Machine": "Máquina",
@@ -3364,5 +3364,10 @@ window.I18N.es = {
   "Supprimer « {0} » de ton split ? Ton historique est gardé, et tu pourras remettre la séance.": "¿Eliminar «{0}» de tu split? Tu historial se conserva y podrás recuperar la sesión.",
   "Séance supprimée": "Sesión eliminada",
   "Tu as {0} jours d'entraînement par semaine pour {1} séances : elles s'enchaînent d'une semaine à l'autre.": "Tienes {0} días de entrenamiento por semana para {1} sesiones: se encadenan de una semana a otra.",
-  "Changer mes jours": "Cambiar mis días"
+  "Changer mes jours": "Cambiar mis días",
+  "Agrandir la photo": "Ampliar la foto",
+  "Arrivée": "Final",
+  "Choisir cet exercice": "Elegir este ejercicio",
+  "Retirer de la sélection": "Quitar de la selección",
+  "Écarte deux doigts ou touche deux fois la photo pour zoomer.": "Separa dos dedos o toca dos veces la foto para ampliar."
 };

@@ -753,7 +753,7 @@ window.I18N = {
 "Les bases pour progresser": "The basics of progress",
 "Les deux photos alternent : position de départ, puis position d'arrivée.": "The two photos alternate: starting position, then end position.",
 "Les exercices essentiels": "Essential exercises",
-"Les photos montrent le départ puis l'arrivée du mouvement. Touche un exercice pour le choisir.": "The photos show the start and then the end of the movement. Tap an exercise to choose it.",
+"Les photos montrent le départ puis l'arrivée du mouvement. Touche une photo pour l'agrandir, ou le nom de l'exercice pour le choisir.": "The photos show the start and then the end of the movement. Tap a photo to enlarge it, or the exercise name to choose it.",
 "Les splits": "Splits",
 "Les étapes pour bien utiliser ton carnet de muscu. Touche « Y aller » pour ouvrir la page correspondante.": "The steps to get the most out of your training log. Tap \"Go\" to open the matching page.",
 "Machine": "Machine",
@@ -1666,7 +1666,7 @@ window.I18N = {
 "Les bases pour progresser": "أساسيات التقدم",
 "Les deux photos alternent : position de départ, puis position d'arrivée.": "تتناوب الصورتان: وضعية البداية ثم وضعية النهاية.",
 "Les exercices essentiels": "التمارين الأساسية",
-"Les photos montrent le départ puis l'arrivée du mouvement. Touche un exercice pour le choisir.": "تعرض الصور بداية الحركة ثم نهايتها. اضغط على تمرين لاختياره.",
+"Les photos montrent le départ puis l'arrivée du mouvement. Touche une photo pour l'agrandir, ou le nom de l'exercice pour le choisir.": "تعرض الصور بداية الحركة ثم نهايتها. اضغط على الصورة لتكبيرها، أو على اسم التمرين لاختياره.",
 "Les splits": "التقسيمات",
 "Les étapes pour bien utiliser ton carnet de muscu. Touche « Y aller » pour ouvrir la page correspondante.": "خطوات استخدام دفتر تمارينك جيدًا. اضغط «اذهب» لفتح الصفحة المناسبة.",
 "Machine": "آلة",
@@ -1940,5 +1940,10 @@ for (const [fr, en, ar] of [
   ["Bleu", "Blue", "أزرق"],
   ["Rose", "Pink", "وردي"],
   ["Orange", "Orange", "برتقالي"],
-  ["Violet", "Purple", "بنفسجي"]
+  ["Violet", "Purple", "بنفسجي"],
+  ["Agrandir la photo", "Enlarge the photo", "تكبير الصورة"],
+  ["Arrivée", "End", "النهاية"],
+  ["Choisir cet exercice", "Choose this exercise", "اختيار هذا التمرين"],
+  ["Retirer de la sélection", "Remove from selection", "إزالة من الاختيار"],
+  ["Écarte deux doigts ou touche deux fois la photo pour zoomer.", "Pinch or double-tap the photo to zoom in.", "باعد بين إصبعين أو اضغط مرتين على الصورة للتكبير."]
 ]) { window.I18N.en[fr] = en; window.I18N.ar[fr] = ar; }
