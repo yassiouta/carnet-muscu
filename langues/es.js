@@ -754,7 +754,7 @@ window.I18N.es = {
   "Les exercices essentiels": "Los ejercicios esenciales",
   "Les photos montrent le départ puis l'arrivée du mouvement. Touche une photo pour l'agrandir, ou le nom de l'exercice pour le choisir.": "Las fotos muestran el inicio y el final del movimiento. Toca una foto para ampliarla, o el nombre del ejercicio para elegirlo.",
   "Les splits": "Los splits",
-  "Les étapes pour bien utiliser ton carnet de muscu. Touche « Y aller » pour ouvrir la page correspondante.": "Los pasos para usar bien tu diario de entrenamiento. Toca «Ir» para abrir la página correspondiente.",
+  "Les étapes pour bien utiliser l'app. Touche « Y aller » pour ouvrir la page correspondante.": "Los pasos para usar bien tu diario de entrenamiento. Toca «Ir» para abrir la página correspondiente.",
   "Machine": "Máquina",
   "Matériel": "Equipamiento",
   "Meilleure série": "Mejor serie",
@@ -954,14 +954,6 @@ window.I18N.es = {
   "Progression conseillée : +{0}. Tu as réussi toutes tes reps la dernière fois.": "Progresión recomendada: +{0}. Lograste todas tus reps la última vez.",
   "Sauvegarde et restauration de tes données :": "Copia y restauración de tus datos:",
   "Paramètres": "Ajustes",
-  "Bienvenue dans ton carnet de muscu": "Te damos la bienvenida a tu diario de entrenamiento",
-  "On prépare ton programme ?": "¿Preparamos tu programa?",
-  "Réponds à quelques questions (1 minute). L'app te propose ensuite un split adapté, avec ses exercices, que tu pourras modifier à tout moment.": "Responde a unas preguntas (1 minuto). La app te propone después un split adaptado, con sus ejercicios, que podrás modificar en cualquier momento.",
-  "Ton programme selon tes jours disponibles": "Tu programa según tus días disponibles",
-  "Des exercices adaptés à ton matériel et à tes douleurs": "Ejercicios adaptados a tu equipamiento y a tus dolores",
-  "Tes séances enregistrées avec tes derniers poids": "Tus sesiones guardadas con tus últimos pesos",
-  "C'est parti": "Vamos allá",
-  "Passer, je découvre l'app": "Saltar, quiero explorar la app",
   "Parle-nous de toi": "Háblanos de ti",
   "Pour suivre ton poids et adapter les conseils. Tu peux laisser vide.": "Para seguir tu peso y adaptar los consejos. Puedes dejarlo vacío.",
   "ans": "años",
@@ -3369,5 +3361,6 @@ window.I18N.es = {
   "Arrivée": "Final",
   "Choisir cet exercice": "Elegir este ejercicio",
   "Retirer de la sélection": "Quitar de la selección",
-  "Écarte deux doigts ou touche deux fois la photo pour zoomer.": "Separa dos dedos o toca dos veces la foto para ampliar."
+  "Écarte deux doigts ou touche deux fois la photo pour zoomer.": "Separa dos dedos o toca dos veces la foto para ampliar.",
+  "Passer pour l'instant": "Saltar por ahora"
 };

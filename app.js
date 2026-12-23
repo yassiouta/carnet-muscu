@@ -98,7 +98,7 @@ function backupHtml() {
 }
 function exportData(plus) {
   const data = {app: "carnet-muscu", v: 1, date: new Date().toISOString(), seances: S.seances, poids: S.poids, programmes: S.programmes, profil: S.profil, exos: S.exos, mesures: S.mesures, nutri: S.nutri, bien: S.bien, prefs: S.prefs, ...plus};
-  return donner(new File([JSON.stringify(data)], "carnet-muscu-" + today() + ".json", {type: "application/json"})).then(ok => {
+  return donner(new File([JSON.stringify(data)], "noltra-" + today() + ".json", {type: "application/json"})).then(ok => {
     if (!ok) return;
     S.prefs.sauv = today(); saveLocal(); if (current() === "accueil" && $("#sheet").hidden) keepScroll(render);
   });
@@ -355,7 +355,7 @@ function vAccueil() {
 // Un seul encadré à la fois sur l'accueil, le plus important d'abord.
 function conseilDuJour() {
   if (S.active) return "";
-  return sauvHtml() || EN.home() || (S.prefs.onboarded ? "" : `<div class="card soft"><h3>${T("Nouveau : ton programme personnalisé")}</h3><p class="small">${T("Réponds à quelques questions (poids, objectif, jours, matériel) : l'app te propose un split avec ses exercices. Tes séances et tes poids sont conservés.")}</p><div class="row"><button class="btn sm" data-depart="0">${T("Répondre au questionnaire")}</button><button class="btn sm ghost" data-qhide>${T("Plus tard")}</button></div></div>`);
+  return sauvHtml() || EN.home() || (S.prefs.onboarded && S.prefs.onboarded !== "passé" ? "" : `<div class="card soft"><h3>${T("Nouveau : ton programme personnalisé")}</h3><p class="small">${T("Réponds à quelques questions (poids, objectif, jours, matériel) : l'app te propose un split avec ses exercices. Tes séances et tes poids sont conservés.")}</p><div class="row"><button class="btn sm" data-reprendre>${T("Répondre au questionnaire")}</button><button class="btn sm ghost" data-qhide>${T("Plus tard")}</button></div></div>`);
 }
 // Une ligne à toucher : attrs est un lien (href) ou une action (data-…). sous est du HTML déjà échappé.
 const ligne = (attrs, titre, sous) => { const b = attrs.startsWith("href") ? "a" : "button"; return `<${b} class="lig" ${attrs}><span><b>${T(titre)}</b><span class="mute small">${sous}</span></span><span aria-hidden="true" class="chev">›</span></${b}>`; };
@@ -385,7 +385,7 @@ function seanceCard(s, open) {
 
 // ---- Guide ----
 function guideSheet() {
-  openSheet(`<h2 class="ttl">${T("Guide de l'application")}</h2><p class="mute">${T("Les étapes pour bien utiliser ton carnet de muscu. Touche « Y aller » pour ouvrir la page correspondante.")}</p>
+  openSheet(`<h2 class="ttl">${T("Guide de l'application")}</h2><p class="mute">${T("Les étapes pour bien utiliser l'app. Touche « Y aller » pour ouvrir la page correspondante.")}</p>
    <div class="list" style="margin-top:14px">${window.GUIDE.map(([t, d, v], i) => `<div class="card" style="display:flex;gap:14px"><span class="big" style="font-size:30px;color:var(--acc2);flex:none;width:28px">${i + 1}</span><div><h3>${esc(T(t))}</h3><p class="small">${esc(T(d))}</p><a class="btn sm ghost" href="#${v}" data-close>${T("Y aller")}</a></div></div>`).join("")}</div>
    <button class="btn wide" data-close style="margin-top:14px">${T("Compris")}</button>`);
 }
@@ -1024,25 +1024,27 @@ function nextDay(de = 0) {
 }
 
 // ---------- Questionnaire de départ ----------
-const QSTEPS = ["intro", "corps", "objectif", "niveau", "jours", "materiel", "duree", "eviter", "prio", "resultat"];
+// L'étape 0 est l'écran d'ouverture (#ouverture dans index.html).
+const QSTEPS = ["ouverture", "corps", "objectif", "niveau", "jours", "materiel", "duree", "eviter", "prio", "resultat"];
 const NIVD = {"Débutant": "Moins de 6 mois d'entraînement régulier", "Intermédiaire": "De 6 mois à 2 ans d'entraînement", "Avancé": "Plus de 2 ans, tu connais bien les exercices"};
 const OBJD = {masse: "Gagner du muscle et du volume", perte: "Perdre du gras en gardant ton muscle", force: "Soulever plus lourd sur les grands mouvements", recomp: "Prendre du muscle et perdre du gras en même temps", endurance: "Tenir plus longtemps, avec des séries longues", forme: "Être en meilleure santé et te sentir bien"};
-function startDepart(step = 0) {
+function startDepart(step = 1) {
   const p = prof(), cur = S.poids.at(-1)?.kg;
   S.q = {step, d: {poids: cur ? roundU(cur) : "", taille: p.taille || "", age: p.age || "", objectif: p.objectif || "", poidsCible: p.poidsCible ? roundU(p.poidsCible) : "", niveau: p.niveau || "", joursSem: [...(S.prefs.joursSem || DEFJ[p.jours] || [])], materiel: p.materiel || "", duree: p.duree || 60, eviter: [...(p.eviter || [])], prio: [...(p.prio || [])], split: null}};
   if (location.hash === "#depart") render(); else location.hash = "#depart";
+}
+// Reprend le questionnaire là où il a été laissé, ou le commence.
+function reprendreDepart() {
+  const q = S.q || store.get("q", null); if (!q) return startDepart();
+  S.q = q; if (location.hash === "#depart") render(); else location.hash = "#depart";
 }
 const qCard = (k, v, t, sub) => `<button class="choice ${S.q.d[k] === v ? "on" : ""}" data-qset="${k}" data-v="${esc(v)}"><b>${esc(T(t))}</b>${sub ? `<span class="mute small">${esc(T(sub))}</span>` : ""}</button>`;
 const prioBtns = (l, attr) => MUSCLES.filter(m => !EN.CIBLE[m.id][2]).map(m => `<button class="chip big ${l.includes(m.id) ? "on" : ""}" style="font-size:16px" data-${attr}="${m.id}" aria-pressed="${l.includes(m.id)}">${esc(T(m.nom))}</button>`).join("");
 function qNum(k, label, unit, ph) { return `<label><b>${esc(T(label))}</b><span class="unitf"><input class="f" inputmode="decimal" data-qf="${k}" value="${esc(S.q.d[k])}" placeholder="${esc(ph)}"><i>${esc(unit)}</i></span></label>`; }
 function vDepart() {
-  if (!S.q) S.q = store.get("q", null); if (!S.q) startDepart(0);
+  if (!S.q) S.q = store.get("q", null); if (!S.q) startDepart(); S.q.step ||= 1;
   const {step, d} = S.q, k = QSTEPS[step], n = QSTEPS.length - 2;
   let body = "";
-  if (k === "intro") return `<section class="band onb"><div class="wrap narrow"><p class="mute">${T("Bienvenue dans ton carnet de muscu")}</p><h1>${T("On prépare ton programme ?")}</h1>
-    <p>${T("Réponds à quelques questions (1 minute). L'app te propose ensuite un split adapté, avec ses exercices, que tu pourras modifier à tout moment.")}</p>
-    <ul class="ticks"><li>${T("Ton programme selon tes jours disponibles")}</li><li>${T("Des exercices adaptés à ton matériel et à tes douleurs")}</li><li>${T("Tes séances enregistrées avec tes derniers poids")}</li></ul>
-    <div class="row" style="margin-top:20px"><button class="btn" data-qnext>${T("C'est parti")}</button><button class="btn ghost" data-qskip>${T("Passer, je découvre l'app")}</button></div></div></section>`;
   if (k === "corps") body = `<h2>${T("Parle-nous de toi")}</h2><p class="mute">${T("Pour suivre ton poids et adapter les conseils. Tu peux laisser vide.")}</p>
     <div class="seg" style="margin:14px 0">${["kg", "lb"].map(u => `<button class="chip ${UN === u ? "on" : ""}" data-unit="${u}">${u}</button>`).join("")}</div>
     <div class="list">${qNum("poids", "Poids", UN, UL ? "165" : "75")}${qNum("taille", "Taille", "cm", "175")}${qNum("age", "Âge", T("ans"), "25")}</div>`;
@@ -1062,7 +1064,7 @@ function vDepart() {
     <div class="seg" style="margin-top:14px">${prioBtns(d.prio || [], "qprio")}</div>`;
   if (k === "resultat") body = resultHtml();
   return `<section class="wrap narrow sec onb"><div class="qbar"><i style="width:${Math.min(100, step / n * 100)}%"></i></div>
-    <div class="row" style="justify-content:space-between;margin:10px 0 18px"><button class="btn sm ghost" data-qprev>‹ ${T("Retour")}</button><span class="mute small">${k === "resultat" ? T("Ton programme") : F("Question {0} sur {1}", step, n)}</span></div>
+    <div class="row" style="justify-content:space-between;margin:10px 0 18px"><button class="btn sm ghost" data-qprev>‹ ${T("Retour")}</button><span class="mute small">${k === "resultat" ? T("Ton programme") : F("Question {0} sur {1}", step, n)}</span>${k === "resultat" ? "" : `<button class="btn sm ghost" data-qskip>${T("Passer")}</button>`}</div>
     ${body}
     ${k === "resultat" ? "" : `<button class="btn wide" data-qnext style="margin-top:22px">${T("Suivant")}</button>${k === "corps" ? "" : ""}`}</section>`;
 }
@@ -1120,7 +1122,7 @@ function vParametres() {
   return `<section class="band"><div class="wrap"><h1>${T("Paramètres")}</h1></div></section>
   <section class="wrap sec narrow">
    <div class="card set"><div class="row" style="justify-content:space-between"><h3>${T("Mon profil")}</h3>${p.objectif || p.niveau ? `<button class="btn sm" data-depart="1">${T("Modifier mes réponses")}</button>` : ""}</div>
-    ${p.objectif || p.niveau ? `<div class="kpis">${line("Objectif", esc(T(OBJ[p.objectif]?.nom || "")))}${line("Niveau", esc(T(p.niveau || "")))}${line("Poids", S.poids.length ? W(S.poids.at(-1).kg) : "")}${line("Taille", p.taille ? p.taille + " cm" : "")}${line("Âge", p.age ? p.age + " " + T("ans") : "")}${line("Matériel", p.materiel ? esc(T(MATL[p.materiel][0])) : "")}${line("Durée", p.duree ? F("{0} min", p.duree) : "")}${line("Zones à ménager", (p.eviter || []).map(z => esc(T(ZONES[z]))).join(", "))}${line("Muscles prioritaires", (p.prio || []).map(m => esc(EN.mNom(m))).join(", "))}</div>` : `<p class="mute">${T("Réponds au questionnaire pour recevoir un programme adapté.")}</p><button class="btn" data-depart="0">${T("Répondre au questionnaire")}</button>`}
+    ${p.objectif || p.niveau ? `<div class="kpis">${line("Objectif", esc(T(OBJ[p.objectif]?.nom || "")))}${line("Niveau", esc(T(p.niveau || "")))}${line("Poids", S.poids.length ? W(S.poids.at(-1).kg) : "")}${line("Taille", p.taille ? p.taille + " cm" : "")}${line("Âge", p.age ? p.age + " " + T("ans") : "")}${line("Matériel", p.materiel ? esc(T(MATL[p.materiel][0])) : "")}${line("Durée", p.duree ? F("{0} min", p.duree) : "")}${line("Zones à ménager", (p.eviter || []).map(z => esc(T(ZONES[z]))).join(", "))}${line("Muscles prioritaires", (p.prio || []).map(m => esc(EN.mNom(m))).join(", "))}</div>` : `<p class="mute">${T("Réponds au questionnaire pour recevoir un programme adapté.")}</p><button class="btn" data-reprendre>${T("Répondre au questionnaire")}</button>`}
    </div>
    ${PA.settings()}
    <div class="card set"><h3>${T("Programme et jours d'entraînement")}</h3><p class="small">${sp ? T("Split suivi :") + " <b>" + esc(T(sp.nom)) + "</b>" : T("Aucun split suivi.")} <a href="#splits">${T("Changer")}</a></p>
@@ -1140,7 +1142,7 @@ function vParametres() {
    <div class="card set"><h3>${T("Sauvegarde")}</h3><p class="small">${T("Tes données sont enregistrées seulement sur ce téléphone. Fais une sauvegarde de temps en temps : tu pourras la restaurer si tu changes de téléphone ou si tu effaces les données du navigateur.")}</p>
     <div class="row"><button class="btn sm" data-export>${T("Exporter mes données")}</button><label class="btn sm ghost" style="cursor:pointer">${T("Restaurer une sauvegarde")}<input type="file" id="importF" accept=".json,application/json" hidden></label></div></div>
    <div class="card set danger"><h3>${T("Réinitialiser l'application")}</h3><p class="small">${T("Efface toutes tes séances, programmes, poids et réglages de ce téléphone. Tu repars de zéro avec le questionnaire.")}</p><button class="btn sm red" data-reset>${T("Réinitialiser")}</button></div>
-   <p class="note" style="text-align:center">Carnet de muscu<br><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>
+   <p class="note" style="text-align:center">Noltra<br><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>
   </section>`;
 }
 function setPref(k, v) {
@@ -1176,7 +1178,7 @@ async function icsFile(evs, fichier) {
     const ttl = icsTxt(e.titre), msg = icsTxt(e.msg || "");
     return ["BEGIN:VEVENT", "UID:cm-" + e.uid + "-" + uid() + "@carnet-muscu", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART:" + st(e.d), "DTEND:" + st(new Date(e.d.getTime() + e.min * 60000)), "RRULE:" + e.rrule, "SUMMARY:" + ttl, ...(msg ? ["DESCRIPTION:" + msg] : []), "URL:" + location.href.split("#")[0], ...(e.libre ? ["TRANSP:TRANSPARENT"] : []), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + (msg || ttl), "TRIGGER:" + (e.avant ? "-PT" + e.avant + "M" : "PT0M"), "END:VALARM", "END:VEVENT"];
   });
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Carnet de muscu//FR", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Noltra//FR", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
   await donner(new File([ics], fichier, {type: "text/calendar"}));
 }
 // Donne un fichier à la personne. Dans l'app installée sur l'écran d'accueil d'un iPhone, un téléchargement peut ne rien faire :
@@ -1233,11 +1235,15 @@ document.addEventListener("click", ev => {
   if ("close" in d) { if (BLD?.sub) return builder(); closeSheet(); if (t.tagName === "A") return; return; }
   if ("guide" in d) return guideSheet();
   if ("bases" in d) return basesSheet();
+  if ("ouvgo" in d) { fermerOuverture(); return reprendreDepart(); }
+  if ("ouvskip" in d) { if (!S.prefs.onboarded) { S.prefs.onboarded = "passé"; saveLocal(); } fermerOuverture(); if (current() === "accueil") render(); else location.hash = "#accueil"; return; }
+  if ("reprendre" in d) return reprendreDepart();
   if (d.depart !== undefined) return startDepart(+d.depart);
   if ("qhide" in d) { S.prefs.onboarded = "plus tard"; saveLocal(); return render(); }
-  if ("qskip" in d) { S.prefs.onboarded = "passé"; saveLocal(); S.q = null; localStorage.removeItem("cm:q"); location.hash = "#accueil"; return; }
+  // Passé avant la fin : les réponses déjà données sont gardées, et l'accueil propose de reprendre.
+  if ("qskip" in d) { if (!S.prefs.onboarded || S.prefs.onboarded === "passé") { S.prefs.onboarded = "passé"; store.set("q", S.q); } else { S.q = null; localStorage.removeItem("cm:q"); } saveLocal(); location.hash = "#accueil"; return; }
   if ("qnext" in d || "qprev" in d) {
-    if ("qprev" in d) { if (S.q.step <= 1 && S.prefs.onboarded) { S.q = null; localStorage.removeItem("cm:q"); return void history.back(); } S.q.step = Math.max(0, S.q.step - 1); }
+    if ("qprev" in d) { if (S.q.step <= 1 && S.prefs.onboarded) { S.q = null; localStorage.removeItem("cm:q"); return void history.back(); } if (S.q.step <= 1) { store.set("q", S.q); return ouvrirOuverture(); } S.q.step--; }
     else { const err = qValid(); if (err) return toast(T(err)); S.q.step++; if (QSTEPS[S.q.step] === "resultat") S.q.d.split = null; }
     store.set("q", S.q); render(); return scrollTo(0, 0); }
   if (d.qset) { S.q.d[d.qset] = d.qset === "duree" ? +d.v : d.v; store.set("q", S.q); if (d.qset !== "objectif") { S.q.step++; store.set("q", S.q); render(); return scrollTo(0, 0); } return render(); }
@@ -1425,16 +1431,27 @@ views.profil = PA.view;
 const MO = window.MOTIVATION({$, S, T, F, W, TN, UN, KG, LANG, LOC, esc, uid, today, parseDay, fmtNum, fmtDate, fromU, roundU, prof, saveLocal, render, current, openSheet, closeSheet, confirmBox, toast, name, histOf, volOf, recOf, e1rm, isPdc, weekStart, wdOf, planOf, SPLITS, BY, JOURS, MOIS, icsFile, regul: PG.regul, calHtml, dlOn: EN.dlOn, reposVoulu: BE.reposVoulu});
 views.motivation = MO.view; after.motivation = MO.after;
 
+// ---------- Ouverture ----------
+// L'écran est dans index.html pour s'afficher tout de suite. Ses textes anglais viennent de l'image de Yassir et ne se traduisent pas.
+const OUV = $("#ouverture"), derriere = v => document.querySelectorAll("header.top,#app").forEach(x => { x.inert = v; });
+function ouvrirOuverture() { OUV.classList.remove("fin"); document.documentElement.dataset.ouv = "complet"; derriere(true); OUV.focus({preventScroll: true}); }
+function fermerOuverture() {
+  if (document.documentElement.dataset.ouv === "complet") { store.set("bienvenue", 1); try { sessionStorage.setItem("cm:ouv", "1"); } catch {} }
+  derriere(false); OUV.classList.add("fin"); setTimeout(() => { if (OUV.classList.contains("fin")) delete document.documentElement.dataset.ouv; }, 350);
+}
+if (document.documentElement.dataset.ouv === "complet") ouvrirOuverture();
+OUV.addEventListener("click", () => { if (document.documentElement.dataset.ouv === "court") fermerOuverture(); });
+// Lancements suivants : la photo reste au moins 1,3 s, et tant que les exercices chargent.
+const finOuverture = () => { if (document.documentElement.dataset.ouv === "court") setTimeout(fermerOuverture, Math.max(0, 1300 - performance.now())); };
+
 // ---------- Démarrage ----------
 window.claude?.hot?.snapshot?.(() => ({active: S.active}));
 fetch("exercises.json").then(r => r.json()).then(list => {
   EX = list; list.forEach(e => BY[e.id] = e); EN.register();
   const boot = d => { if (d?.active && !S.active) { S.active = d.active; saveActive(); } autoFinish();
-    // Première ouverture : questionnaire de départ (jamais imposé à quelqu'un qui a déjà des données).
-    if (!S.prefs.onboarded && !S.seances.length && !S.profil.length && !S.programmes.length && !S.active && !location.hash) history.replaceState(null, "", "#depart");
-    render(); proteger(); PA.ouvrir(); setInterval(autoFinish, 60000); setTimeout(chargerInstr, 1500); };
+    render(); finOuverture(); proteger(); PA.ouvrir(); setInterval(autoFinish, 60000); setTimeout(chargerInstr, 1500); };
   window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
   setSync(T("Enregistré sur cet appareil"));
   initDb();
-}).catch(() => { $("#app").innerHTML = `<div class="wrap sec"><p>${T("Impossible de charger les exercices. Recharge la page.")}</p></div>`; });
+}).catch(() => { finOuverture(); $("#app").innerHTML = `<div class="wrap sec"><p>${T("Impossible de charger les exercices. Recharge la page.")}</p></div>`; });
 }
