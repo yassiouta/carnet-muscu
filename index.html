@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101112">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Noltra</title>
+<title>Musclario</title>
 <link href="fonts/fonts.css" rel="stylesheet">
-<link rel="icon" href="icon-192.png?v=noltra">
+<link rel="icon" href="icon-192.png?v=musclario2">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=noltra">
-<meta name="apple-mobile-web-app-title" content="Noltra">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=musclario2">
+<meta name="apple-mobile-web-app-title" content="Musclario">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try { const p = JSON.parse(localStorage.getItem("cm:prefs")) || {}; if (p.couleur) document.documentElement.dataset.couleur = p.couleur; } catch {}</script>
 <!-- Écran d'ouverture (textes et logique : section « Ouverture » d'app.js). complet : la première fois, avec Get Started. court : la même photo un instant à chaque lancement. -->
@@ -48,7 +48,7 @@ a{color:var(--acc2)}
 header.top{background:var(--halo) 0 0/100% 380px no-repeat var(--iron);color:var(--chalk);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
 header.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
 .logo{font:800 18px var(--titre);letter-spacing:-.02em;display:flex;align-items:center;gap:8px;color:var(--chalk);text-decoration:none}
-.logo{direction:ltr}.logo svg{flex:none;width:32px;height:26px}.logo img{display:block;height:12px;width:auto}
+.logo{direction:ltr}.logo svg{flex:none;width:36px;height:22px}.logo img{display:block;height:12px;width:auto}
 nav.tabs{display:flex;gap:4px;margin-inline-start:auto}
 nav.tabs a{color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
 nav.tabs a.on{background:var(--acc);color:var(--onacc)}
@@ -255,7 +255,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 /* coach */
 .coachb{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff14;color:var(--mute);flex:none}
 .coachb svg{width:22px;height:22px}.coachb.on{background:var(--card2);color:var(--acc2)}
-@media(max-width:520px){.coachb{order:2}.top .wrap{gap:6px}.top .logo{font-size:15.5px;gap:6px}}@media(max-width:360px){.top .logo{font-size:13.5px;gap:4px}.top .lang{padding:0 2px}}
+@media(max-width:520px){.coachb{order:2}.top .wrap{gap:6px}.top .logo{font-size:15.5px;gap:6px}.logo img{height:9.4px}}@media(max-width:360px){.top .logo{font-size:13.5px;gap:4px}.top .lang{padding:0 2px}}
 #coLog{display:grid;gap:12px;margin:14px 0 18px}
 .msg{background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px;padding:10px 14px;max-width:94%;justify-self:start;overflow-wrap:anywhere}
 .msg.me{background:var(--acc);color:var(--onacc);border-color:var(--acc);border-radius:16px 4px 16px 16px;justify-self:end;max-width:85%;white-space:pre-wrap}
@@ -378,7 +378,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 .ouv{--h:max(100dvh,560px);--u:min(calc(var(--h)*.00563),1.3vw);position:relative;height:var(--h);max-width:calc(var(--h)*.5628);margin:0 auto;background:url(marque/ouverture.webp) 50%/cover no-repeat}
 @media(min-aspect-ratio:57/100){.ouv{mask-image:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}}
 .ouvh{position:absolute;inset:max(9.6%,calc(env(safe-area-inset-top) + 8px)) 0 auto;display:flex;flex-direction:column;align-items:center}
-.ouvh .m{width:calc(var(--u)*22);height:auto}.ouvh .n{width:calc(var(--u)*66.5);height:auto;margin-top:calc(var(--u)*4.2)}
+.ouvh .m{width:calc(var(--u)*29);height:auto}.ouvh .n{width:calc(var(--u)*66.5);height:auto;margin-top:calc(var(--u)*4.2)}
 .ouvh p{margin:calc(var(--u)*4.6) 0 0;font-size:calc(var(--u)*3.2);line-height:1;letter-spacing:.53em;margin-inline-end:-.53em;white-space:nowrap;color:#e4e4e4;font-weight:400}.ouvh p b{color:#b5ea4b;font-weight:600}
 .ouvb{position:absolute;inset:auto 0 0;padding:0 16px max(3.4%,calc(env(safe-area-inset-bottom) + 2px));display:flex;flex-direction:column;align-items:center}
 [data-ouv=court] .ouvb{display:none}
@@ -392,8 +392,8 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 </style>
 </head>
 <body>
-<div id="ouverture" tabindex="-1" role="dialog" aria-modal="true" aria-label="Noltra"><div class="ouv">
- <div class="ouvh"><img class="m" src="marque/logo.svg" width="207" height="168" alt=""><img class="n" src="marque/nom.svg" width="626" height="62" alt="Noltra"><p lang="en">TRAIN WITH <b>INTENT.</b></p></div>
+<div id="ouverture" tabindex="-1" role="dialog" aria-modal="true" aria-label="Musclario"><div class="ouv">
+ <div class="ouvh"><img class="m" src="marque/logo.svg" width="273" height="166" alt=""><img class="n" src="marque/nom.svg" width="626" height="49" alt="Musclario"><p lang="en">TRAIN WITH <b>INTENT.</b></p></div>
  <div class="ouvb"><ul lang="en">
   <li><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 9v4M6.5 4v14M21.5 4v14M26 9v4M11 11h6"/></svg><span>Plan<br>your workout</span></li>
   <li><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 21v-6M11.5 21V11M17 21V7M22.5 21V1"/></svg><span>Track<br>your progress</span></li>
@@ -402,7 +402,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
   <button class="skip" data-ouvskip data-t="Passer pour l'instant">Passer pour l'instant</button></div>
 </div></div>
 <header class="top"><div class="wrap">
- <a class="logo" href="#accueil"><svg viewBox="100 95 1035 840" aria-hidden="true"><path fill="#c9c9c9" d="M229 317 372 421 272 857 105 928z"/><path fill="url(#lgN)" d="M376 100Q780 365 1085 753L1004 821Q640 480 267 239z"/><path fill="#b0e24f" d="M984 104H1130L1092 642 951 503zM490 533 943 876 899 914Q590 672 490 533z"/><defs><linearGradient id="lgN" gradientUnits="userSpaceOnUse" x1="330" y1="170" x2="800" y2="620"><stop offset=".12" stop-color="#f4f4f4"/><stop offset=".8" stop-color="#a6dc45"/></linearGradient></defs></svg><img src="marque/nom.svg" width="120" height="12" alt="Noltra"></a>
+ <a class="logo" href="#accueil"><svg viewBox="247 389 758 460" aria-hidden="true"><defs><linearGradient id="lga" gradientUnits="userSpaceOnUse" x1="330" y1="456" x2="290" y2="849"><stop stop-color="#f4f4f4"/><stop offset="1" stop-color="#a9a9a9"/></linearGradient><linearGradient id="lgb" gradientUnits="userSpaceOnUse" x1="500" y1="380" x2="680" y2="850"><stop stop-color="#fafafa"/><stop offset=".55" stop-color="#a6a6a6"/><stop offset=".72" stop-color="#94d42c"/><stop offset="1" stop-color="#b2fa3a"/></linearGradient><linearGradient id="lgc" gradientUnits="userSpaceOnUse" x1="985" y1="389" x2="925" y2="846"><stop stop-color="#c6ff66"/><stop offset=".3" stop-color="#b0f838"/><stop offset="1" stop-color="#6b9a18"/></linearGradient></defs><path fill="url(#lga)" d="M319 456 424 569 415 566 379 752 247 849z"/><path fill="#acf735" d="M415 562 431 571 701 848 676 846z"/><path fill="url(#lgb)" d="M331 389 450 389 899 848 752 848z"/><path fill="url(#lgc)" d="M932 389 1005 389 955 846 863 741 887 541 739 664 681 606z"/></svg><img src="marque/nom.svg" width="153" height="12" alt="Musclario"></a>
  <nav class="tabs" id="tabs">
   <a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="Accueil">Accueil</span></a>
   <a href="#seance" data-v="seance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span data-t="Séance">Séance</span></a>

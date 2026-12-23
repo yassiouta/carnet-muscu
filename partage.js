@@ -76,11 +76,13 @@ function canvas() {
   const c = document.createElement("canvas"); c.width = CW; c.height = CH; const g = c.getContext("2d");
   g.direction = AR ? "rtl" : "ltr"; g.fillStyle = "#101112"; g.fillRect(0, 0, CW, CH); g.fillStyle = teinte("--acc"); g.fillRect(0, 0, CW, 14);
   // Logo (mêmes tracés que marque/logo.svg) et nom de l'app, en bas.
-  g.save(); g.translate(AR ? CW - M - 62 : M, CH - 95); g.scale(.06, .06); g.translate(-100, -95);
-  g.fillStyle = "#ffffff"; g.fill(new Path2D("M229 317 372 421 272 857 105 928z"));
-  const d = g.createLinearGradient(330, 170, 800, 620); d.addColorStop(.12, "#ffffff"); d.addColorStop(.8, "#a6dc45"); g.fillStyle = d; g.fill(new Path2D("M376 100Q780 365 1085 753L1004 821Q640 480 267 239z"));
-  g.fillStyle = "#b0e24f"; g.fill(new Path2D("M984 104H1130L1092 642 951 503zM490 533 943 876 899 914Q590 672 490 533z")); g.restore(); g.fillStyle = "#ffffff";
-  g.font = FT(40); txt(g, "Noltra", 82, CH - 54, {start: true});
+  g.save(); g.translate(AR ? CW - M - 66 : M, CH - 88); g.scale(.087, .087); g.translate(-247, -389);
+  const deg = (x1, y1, x2, y2, ...s) => { const d = g.createLinearGradient(x1, y1, x2, y2); s.forEach(([o, c]) => d.addColorStop(o, c)); return d; };
+  for (const [f, d] of [[deg(330, 456, 290, 849, [0, "#f4f4f4"], [1, "#a9a9a9"]), "M319 456 424 569 415 566 379 752 247 849z"], ["#acf735", "M415 562 431 571 701 848 676 846z"],
+    [deg(500, 380, 680, 850, [0, "#fafafa"], [.55, "#a6a6a6"], [.72, "#94d42c"], [1, "#b2fa3a"]), "M331 389 450 389 899 848 752 848z"],
+    [deg(985, 389, 925, 846, [0, "#c6ff66"], [.3, "#b0f838"], [1, "#6b9a18"]), "M932 389 1005 389 955 846 863 741 887 541 739 664 681 606z"]]) { g.fillStyle = f; g.fill(new Path2D(d)); }
+  g.restore(); g.fillStyle = "#ffffff";
+  g.font = FT(40); txt(g, "Musclario", 82, CH - 54, {start: true});
   return [c, g];
 }
 // x compté depuis le bord de départ de la langue (gauche en français, droite en arabe).
@@ -186,7 +188,7 @@ async function draw() {
     await fontsReady(); const [c, g] = canvas(); await DRAW[h.type](g, h.o, h.s);
     const b = await new Promise((ok, ko) => c.toBlob(x => x ? ok(x) : ko(new Error("toBlob")), h.type === "avap" ? "image/jpeg" : "image/png", .9));
     if (n !== seq || h !== SH || !$("#paImg")) return;
-    h.file = new File([b], "noltra-" + h.type + (h.type === "avap" ? ".jpg" : ".png"), {type: b.type});
+    h.file = new File([b], "musclario-" + h.type + (h.type === "avap" ? ".jpg" : ".png"), {type: b.type});
     if (h.url) URL.revokeObjectURL(h.url); h.url = URL.createObjectURL(b);
     $("#paImg").innerHTML = `<img src="${h.url}" alt="${T("Aperçu de l'image à partager")}">`; ready();
   } catch (e) { console.error(e); if (n === seq && $("#paImg")) $("#paImg").innerHTML = `<p>${T("L'image n'a pas pu être créée.")}</p>`; }

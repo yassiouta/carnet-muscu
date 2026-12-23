@@ -98,7 +98,7 @@ function backupHtml() {
 }
 function exportData(plus) {
   const data = {app: "carnet-muscu", v: 1, date: new Date().toISOString(), seances: S.seances, poids: S.poids, programmes: S.programmes, profil: S.profil, exos: S.exos, mesures: S.mesures, nutri: S.nutri, bien: S.bien, prefs: S.prefs, ...plus};
-  return donner(new File([JSON.stringify(data)], "noltra-" + today() + ".json", {type: "application/json"})).then(ok => {
+  return donner(new File([JSON.stringify(data)], "musclario-" + today() + ".json", {type: "application/json"})).then(ok => {
     if (!ok) return;
     S.prefs.sauv = today(); saveLocal(); if (current() === "accueil" && $("#sheet").hidden) keepScroll(render);
   });
@@ -1142,7 +1142,7 @@ function vParametres() {
    <div class="card set"><h3>${T("Sauvegarde")}</h3><p class="small">${T("Tes données sont enregistrées seulement sur ce téléphone. Fais une sauvegarde de temps en temps : tu pourras la restaurer si tu changes de téléphone ou si tu effaces les données du navigateur.")}</p>
     <div class="row"><button class="btn sm" data-export>${T("Exporter mes données")}</button><label class="btn sm ghost" style="cursor:pointer">${T("Restaurer une sauvegarde")}<input type="file" id="importF" accept=".json,application/json" hidden></label></div></div>
    <div class="card set danger"><h3>${T("Réinitialiser l'application")}</h3><p class="small">${T("Efface toutes tes séances, programmes, poids et réglages de ce téléphone. Tu repars de zéro avec le questionnaire.")}</p><button class="btn sm red" data-reset>${T("Réinitialiser")}</button></div>
-   <p class="note" style="text-align:center">Noltra<br><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>
+   <p class="note" style="text-align:center">Musclario<br><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>
   </section>`;
 }
 function setPref(k, v) {
@@ -1178,7 +1178,7 @@ async function icsFile(evs, fichier) {
     const ttl = icsTxt(e.titre), msg = icsTxt(e.msg || "");
     return ["BEGIN:VEVENT", "UID:cm-" + e.uid + "-" + uid() + "@carnet-muscu", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART:" + st(e.d), "DTEND:" + st(new Date(e.d.getTime() + e.min * 60000)), "RRULE:" + e.rrule, "SUMMARY:" + ttl, ...(msg ? ["DESCRIPTION:" + msg] : []), "URL:" + location.href.split("#")[0], ...(e.libre ? ["TRANSP:TRANSPARENT"] : []), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + (msg || ttl), "TRIGGER:" + (e.avant ? "-PT" + e.avant + "M" : "PT0M"), "END:VALARM", "END:VEVENT"];
   });
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Noltra//FR", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Musclario//FR", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
   await donner(new File([ics], fichier, {type: "text/calendar"}));
 }
 // Donne un fichier à la personne. Dans l'app installée sur l'écran d'accueil d'un iPhone, un téléchargement peut ne rien faire :
