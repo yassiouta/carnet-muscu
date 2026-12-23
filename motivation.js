@@ -245,7 +245,7 @@ function pauseSheet() {
 }
 
 // ---------- Écran ----------
-const anneau = (v, c) => { const r = 34, p = 2 * Math.PI * r, k = c ? Math.min(1, v / c) : 1; return `<svg class="moA" viewBox="0 0 80 80" role="img" aria-label="${F("{0} séances sur {1} cette semaine", v, c)}"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--moL)" stroke-width="8"/>${k ? `<circle cx="40" cy="40" r="${r}" fill="none" stroke="${k === 1 ? "var(--ok)" : "var(--acc)"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${p * k} ${p}" transform="rotate(-90 40 40)"/>` : ""}<text x="40" y="47" text-anchor="middle" direction="ltr">${v}/${c}</text></svg>`; };
+const anneau = (v, c) => { const r = 34, p = 2 * Math.PI * r, k = c ? Math.min(1, v / c) : 1; return `<svg class="moA" viewBox="0 0 80 80" role="img" aria-label="${F("{0} séances sur {1} cette semaine", v, c)}"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--moL)" stroke-width="8"/>${k ? `<circle cx="40" cy="40" r="${r}" fill="none" stroke="${k === 1 ? "var(--ok)" : "var(--acc2)"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${p * k} ${p}" transform="rotate(-90 40 40)"/>` : ""}<text x="40" y="47" text-anchor="middle" direction="ltr">${v}/${c}</text></svg>`; };
 const semaine = sr => sr.weeks.at(-1) || {n: 0, g: need(wk(today()))};
 function home() {
   syncGoal(); checkObjs(); if (M().cache || S.active) return "";

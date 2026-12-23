@@ -35,3 +35,6 @@ SOFTWARE.```
 Aliments courants et plats : [USDA FoodData Central](https://fdc.nal.usda.gov/), domaine public.
 Produits de marque et codes-barres : [Open Food Facts](https://world.openfoodfacts.org/), licence ODbL, lus à la demande et jamais mélangés à notre base.
 Lecture des codes-barres : voir [lib/LICENCES.txt](lib/LICENCES.txt).
+
+## Polices
+[Lexend](https://github.com/googlefonts/lexend) et [Cairo](https://github.com/Gue3bara/Cairo), licence [SIL Open Font License 1.1](https://openfontlicense.org), servies depuis `fonts/`.
