@@ -178,13 +178,93 @@ function hydrate(root = document) {
   root.querySelectorAll(".ph[data-ex]:not([data-ok])").forEach(el => {
     const id = el.dataset.ex; if (!BY[id]) return;
     el.dataset.ok = 1;
-    if (BY[id].perso) { el.innerHTML = BY[id].photo ? `<img src="${esc(BY[id].photo)}" alt="">` : `<svg viewBox="0 0 24 24" fill="none" stroke="var(--mute)" stroke-width="1.5" class="noph" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>`; return; }
+    if (BY[id].perso) { el.innerHTML = BY[id].photo ? `<img src="${esc(BY[id].photo)}" alt="">` : `<svg viewBox="0 0 24 24" fill="none" stroke="var(--mute)" stroke-width="1.5" class="noph" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>`; if (BY[id].photo) zoomable(el); return; }
     loadPack(packOf(id)).then(() => {
       const a = IMG[id]; if (!a) return;
       el.innerHTML = a.map(u => `<img src="${u}" alt="" loading="lazy">`).join("");
       if (el.closest(".mcard")) el.querySelectorAll("img+img").forEach(i => i.remove());
+      zoomable(el);
     });
   });
+}
+
+// ---------- Photo agrandie ----------
+// Toucher une photo d'exercice l'ouvre en grand, partout sauf sur les cartes qui illustrent autre chose (muscle, routine).
+function zoomable(el) {
+  if (el.closest(".mcard,[data-be]")) return;
+  el.dataset.zoom = "";
+  // Dans une carte cliquable, la photo ne peut pas être un second bouton pour le clavier : la fiche, elle, en a un.
+  if (!el.closest("button")) { el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", T("Agrandir la photo") + " : " + name(el.dataset.ex)); }
+}
+let ZM = null;
+function openZoom(el) {
+  const id = el.dataset.ex, src = [...el.querySelectorAll("img")].map(i => i.src), hote = el.closest("button"), d = hote?.dataset || {};
+  if (!src.length) return;
+  // Le geste d'origine de la carte reste possible depuis la photo agrandie.
+  const act = d.pick ? [pickSel.has(id) ? "Retirer de la sélection" : "Choisir cet exercice", () => hote.click()]
+    : d.alt ? ["Choisir cet exercice", () => hote.click()]
+    : d.open || d.altpref ? ["Fiche complète", () => exSheet(id)] : null;
+  const vues = [["", "Mouvement"], ["a", "Départ"], ["b", "Arrivée"]];
+  $("#zoom").innerHTML = `<div class="zt"><h2>${esc(name(id))}</h2><button class="zx" data-z="x" aria-label="${T("Fermer")}">×</button></div>
+   <div class="zs"><div class="zi">${src.map(u => `<img src="${esc(u)}" alt="" draggable="false">`).join("")}</div></div>
+   <div class="zb">${src.length > 1 ? `<div class="nong zv">${vues.map(([v, n]) => `<button data-z="v" data-v="${v}" class="${v ? "" : "on"}" aria-pressed="${!v}">${T(n)}</button>`).join("")}</div>` : ""}
+   <p>${T("Écarte deux doigts ou touche deux fois la photo pour zoomer.")}</p>${act ? `<button class="btn wide" data-z="act">${T(act[0])}</button>` : ""}</div>`;
+  $("#zoom").setAttribute("aria-label", name(id));
+  ZM = {k: 1, x: 0, y: 0, pts: new Map(), act: act?.[1], retour: hote || el};
+  $("#zoom").hidden = false; document.body.style.overflow = "hidden";
+  ["header.top", "#app", "#sheet", "#timer"].forEach(s => { const n = $(s); if (n) n.inert = true; });
+  $("#zoom .zx").focus();
+}
+function closeZoom() {
+  if (!ZM) return;
+  const r = ZM.retour; ZM = null; $("#zoom").hidden = true; $("#zoom").innerHTML = "";
+  if ($("#sheet").hidden) document.body.style.overflow = "";
+  ["header.top", "#app", "#sheet", "#timer"].forEach(s => { const n = $(s); if (n) n.inert = false; });
+  if (r.isConnected) r.focus({preventScroll: true});
+}
+// Grossit autour du point (px, py) de la zone photo, sans laisser l'image en sortir.
+function zoomTo(k, px, py) {
+  const z = ZM, s = $("#zoom .zs"), w = s.clientWidth, h = s.clientHeight, n = Math.max(1, Math.min(5, k));
+  z.x = px - (px - z.x) * n / z.k; z.y = py - (py - z.y) * n / z.k; z.k = n;
+  z.x = Math.min(0, Math.max(w - w * n, z.x)); z.y = Math.min(0, Math.max(h - h * n, z.y));
+  $("#zoom .zi").style.transform = `translate(${z.x}px,${z.y}px) scale(${n})`;
+}
+{
+  const box = $("#zoom"), pos = ev => { const r = $("#zoom .zs").getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+  box.addEventListener("click", ev => {
+    const t = ev.target.closest("[data-z]"); if (!t || !ZM) return;
+    if (t.dataset.z === "x") return closeZoom();
+    if (t.dataset.z === "act") { const f = ZM.act; closeZoom(); return f(); }
+    $("#zoom .zi").dataset.v = t.dataset.v;
+    box.querySelectorAll("[data-z=v]").forEach(b => { b.classList.toggle("on", b === t); b.setAttribute("aria-pressed", b === t); });
+  });
+  box.addEventListener("pointerdown", ev => {
+    if (!ZM || !ev.target.closest(".zs")) return;
+    ev.target.setPointerCapture?.(ev.pointerId); ZM.pts.set(ev.pointerId, pos(ev));
+    if (ZM.pts.size === 1) ZM.deb = pos(ev); else ZM.deb = null;
+  });
+  box.addEventListener("pointermove", ev => {
+    const p = ZM?.pts.get(ev.pointerId); if (!p) return;
+    const q = pos(ev), autre = [...ZM.pts].find(([i]) => i !== ev.pointerId)?.[1];
+    ZM.pts.set(ev.pointerId, q);
+    if (autre) {
+      const e0 = Math.hypot(p[0] - autre[0], p[1] - autre[1]), e1 = Math.hypot(q[0] - autre[0], q[1] - autre[1]);
+      ZM.x += (q[0] - p[0]) / 2; ZM.y += (q[1] - p[1]) / 2;
+      zoomTo(ZM.k * e1 / (e0 || 1), (q[0] + autre[0]) / 2, (q[1] + autre[1]) / 2);
+    } else if (ZM.k > 1) { ZM.x += q[0] - p[0]; ZM.y += q[1] - p[1]; zoomTo(ZM.k, 0, 0); }
+  });
+  const fin = ev => {
+    if (!ZM?.pts.delete(ev.pointerId) || !ZM.deb || ev.type === "pointercancel") return;
+    const q = pos(ev), dx = q[0] - ZM.deb[0], dy = q[1] - ZM.deb[1], tap = ZM.tap; ZM.deb = null; ZM.tap = null;
+    if (ZM.k === 1 && dy > 90 && dy > Math.abs(dx) * 1.5) return closeZoom();
+    if (Math.hypot(dx, dy) > 10) return;
+    if (tap && ev.timeStamp - tap.t < 350 && Math.hypot(q[0] - tap.p[0], q[1] - tap.p[1]) < 40) return zoomTo(ZM.k > 1 ? 1 : 2.5, ...q);
+    ZM.tap = {t: ev.timeStamp, p: q};
+  };
+  box.addEventListener("pointerup", fin); box.addEventListener("pointercancel", fin);
+  box.addEventListener("wheel", ev => { if (ZM && ev.target.closest(".zs")) { ev.preventDefault(); zoomTo(ZM.k * Math.exp(-ev.deltaY / 300), ...pos(ev)); } }, {passive: false});
+  addEventListener("resize", () => { if (ZM) zoomTo(1, 0, 0); });
+  addEventListener("hashchange", closeZoom);
 }
 
 // ---------- Historique d'un exercice ----------
@@ -679,7 +759,7 @@ function altSheet(baseId, ctx) {
   ALTCTX = ctx; const g = altGroup(baseId), cur = ctx.cur;
   const groups = {}; g.ids.forEach(id => { const k = T(EQC[BY[id]?.q] || "Autre"); (groups[k] = groups[k] || []).push(id); });
   openSheet(`<p class="small mute" style="margin:0">${T("Choisis ton exercice pour")}</p><h2 class="ttl">${esc(T(g.lab))}</h2>
-   <p class="note">${T("Les photos montrent le départ puis l'arrivée du mouvement. Touche un exercice pour le choisir.")}</p>
+   <p class="note">${T("Les photos montrent le départ puis l'arrivée du mouvement. Touche une photo pour l'agrandir, ou le nom de l'exercice pour le choisir.")}</p>
    ${Object.entries(groups).map(([k, ids]) => `<h3 style="margin:14px 0 8px">${esc(k)}</h3><div class="list">${ids.map(id => `<div class="pick ${id === cur ? "sel" : ""}" style="padding:0"><button class="pick" style="border:0;flex:1;background:none" data-alt="${esc(id)}">${ph(id, "anim")}<span><b>${esc(name(id))}</b>${id === cur ? `<br><span class="pr small">${T("Choisi")}</span>` : ""}</span></button><button class="btn sm ghost" style="margin-inline-end:8px" data-open="${esc(id)}">${T("Fiche")}</button></div>`).join("")}</div>`).join("")}`);
 }
 
@@ -1147,6 +1227,7 @@ views.progres = PG.view; after.progres = PG.after;
 
 // ---------- Événements ----------
 document.addEventListener("click", ev => {
+  const photo = ev.target.closest("[data-zoom]"); if (photo) return openZoom(photo);
   const t = ev.target.closest("button,a"); if (!t) { if (ev.target === $("#sheet")) closeSheet(); return; }
   const d = t.dataset, a = S.active;
   if ("close" in d) { if (BLD?.sub) return builder(); closeSheet(); if (t.tagName === "A") return; return; }
@@ -1304,7 +1385,7 @@ document.addEventListener("submit", ev => {
   // Une pesée par jour : une nouvelle saisie remplace celle du même jour.
   put("poids", {id: S.poids.find(x => x.date === date)?.id || uid(), date, kg}); S.poids.sort((a, b) => a.date.localeCompare(b.date)); const y = scrollY; render(); scrollTo(0, y); toast(T("Poids enregistré"));
 });
-document.addEventListener("keydown", ev => { if (ev.target.id === "coQ" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); return say(ev.target.value); } if (ev.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
+document.addEventListener("keydown", ev => { if (ev.target.id === "coQ" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); return say(ev.target.value); } if (ZM) { if (ev.key === "Escape") closeZoom(); return; } if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches?.("[data-zoom]")) { ev.preventDefault(); return openZoom(ev.target); } if (ev.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
 $("#sheet").addEventListener("click", ev => { if (ev.target.id === "sheet") closeSheet(); });
 
 // ---------- Langue : sélecteur, sens d'écriture, menu ----------

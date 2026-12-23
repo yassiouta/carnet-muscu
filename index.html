@@ -123,6 +123,21 @@ tr.done .chk{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .timer .bar{flex:1;height:6px;background:var(--card2);border-radius:3px;overflow:hidden}
 .timer .bar i{display:block;height:100%;background:var(--acc2)}
 .timer button{background:var(--card2);border:0;color:#fff;border-radius:10px;min-height:40px;padding:0 10px;font-weight:600}
+/* photo agrandie (cursor:pointer est aussi ce qui rend la photo touchable sur iPhone) */
+.ph[data-zoom]{cursor:pointer}
+.ph[data-zoom]::after{content:"";position:absolute;right:4px;bottom:4px;width:22px;height:22px;border-radius:50%;background:#101112c9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/15px no-repeat}
+#zoom{position:fixed;inset:0;z-index:70;background:#101112;color:#fff;color-scheme:dark;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overscroll-behavior:contain}
+#zoom[hidden]{display:none}
+.zt{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px}.zt h2{font-size:20px}
+.zx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--card2);color:#fff;font-size:22px}
+.zs{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.zi{position:absolute;inset:0;transform-origin:0 0}
+.zi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.zi img+img{opacity:0;animation:swap 2.4s steps(1) infinite}
+.zi[data-v=a] img+img{animation:none}.zi[data-v=b] img+img{animation:none;opacity:1}
+@media(prefers-reduced-motion:reduce){.zi img+img{animation:none}}
+.zb{padding:8px 16px 16px;width:min(520px,100%);margin:0 auto}.zb p{margin:10px 0;text-align:center;font-size:13px;color:var(--mute)}.zb .zv{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+@media(orientation:landscape) and (max-height:500px){.zt{padding:6px 16px}.zb{display:flex;gap:12px;align-items:center;width:100%;padding:6px 16px 8px}.zb p{display:none}.zb .zv{flex:1}.zb .btn{flex:1}}
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
@@ -363,6 +378,7 @@ select.rs{width:auto;min-height:36px;font-size:14px;font-weight:600;border-radiu
 <main id="app"><div class="wrap sec"><p class="mute">Chargement des exercices…</p></div></main>
 <div id="timer"></div>
 <div class="sheet" id="sheet" hidden><div class="in" id="sheetIn" role="dialog" aria-modal="true"></div></div>
+<div id="zoom" role="dialog" aria-modal="true" hidden></div>
 <script src="content.js"></script>
 <script src="i18n.js"></script>
 <script src="entrainement-i18n.js"></script>
