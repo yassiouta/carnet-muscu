@@ -76,13 +76,14 @@ function canvas() {
   const c = document.createElement("canvas"); c.width = CW; c.height = CH; const g = c.getContext("2d");
   g.direction = AR ? "rtl" : "ltr"; g.fillStyle = "#101112"; g.fillRect(0, 0, CW, CH); g.fillStyle = teinte("--acc"); g.fillRect(0, 0, CW, 14);
   // Logo (mêmes tracés que marque/logo.svg) et nom de l'app, en bas.
-  g.save(); g.translate(AR ? CW - M - 66 : M, CH - 88); g.scale(.087, .087); g.translate(-247, -389);
+  g.save(); g.translate(AR ? CW - M - 52 : M, CH - 91); g.scale(.1, .1);
   const deg = (x1, y1, x2, y2, ...s) => { const d = g.createLinearGradient(x1, y1, x2, y2); s.forEach(([o, c]) => d.addColorStop(o, c)); return d; };
-  for (const [f, d] of [[deg(330, 456, 290, 849, [0, "#f4f4f4"], [1, "#a9a9a9"]), "M319 456 424 569 415 566 379 752 247 849z"], ["#acf735", "M415 562 431 571 701 848 676 846z"],
-    [deg(500, 380, 680, 850, [0, "#fafafa"], [.55, "#a6a6a6"], [.72, "#94d42c"], [1, "#b2fa3a"]), "M331 389 450 389 899 848 752 848z"],
-    [deg(985, 389, 925, 846, [0, "#c6ff66"], [.3, "#b0f838"], [1, "#6b9a18"]), "M932 389 1005 389 955 846 863 741 887 541 739 664 681 606z"]]) { g.fillStyle = f; g.fill(new Path2D(d)); }
+  for (const [f, d] of [[deg(150, 36, 60, 431, [0, "#ffffff"], [.45, "#dcdcde"], [1, "#a4a4a8"]), "M132 36 284 159 266 264 160 178 95 368 0 431z"],
+    [deg(275, 200, 335, 222, [0, "#8f8f94"], [1, "#5d5f62"]), "M284 159 346 210 266 264z"],
+    [deg(515, 20, 310, 185, [0, "#a4f51e"], [.5, "#74d60c"], [1, "#37800f"]), "M515 0V93L346 210 284 159z"],
+    [deg(500, 118, 330, 400, [0, "#9cf21a"], [.45, "#62c40e"], [1, "#2f7410"]), "M515 118V421L440 369V224L321 306 285 277z"]]) { g.fillStyle = f; g.fill(new Path2D(d)); }
   g.restore(); g.fillStyle = "#ffffff";
-  g.font = FT(40); txt(g, "Musclario", 82, CH - 54, {start: true});
+  g.font = FT(40); txt(g, "Musclario", 68, CH - 54, {start: true});
   return [c, g];
 }
 // x compté depuis le bord de départ de la langue (gauche en français, droite en arabe).
